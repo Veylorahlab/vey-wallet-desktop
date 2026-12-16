@@ -17,7 +17,8 @@ props="$here/packaging/sources.properties"
 
 prop() { sed -n "s/^$1=//p" "$props" | head -1 | tr -d '\r'; }
 
-sha_of() { if command -v sha256sum >/dev/null; then sha256sum "$1" | cut -d' ' -f1; else shasum -a 256 "$1" | cut -d' ' -f1; fi; }
+# read from stdin so that no file name (a Windows path has backslashes) ends up in the output
+sha_of() { if command -v sha256sum >/dev/null; then sha256sum < "$1" | cut -d' ' -f1; else shasum -a 256 < "$1" | cut -d' ' -f1; fi; }
 
 fetch_checked() { # url sha256 file
   curl -fsSL --retry 3 "$1" -o "$3"
