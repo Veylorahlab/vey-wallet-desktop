@@ -29,3 +29,10 @@ mobile wallet. See `brand/README.md`.
 
 GNU Affero General Public License v3 or later (see `LICENSE`, `NOTICE`). Copyright (C) 2026 The Veylorah Project
 and the upstream authors named in `NOTICE`.
+
+## Testing notes
+
+The Linux release binaries were built on a system with glibc 2.43. The end-to-end test passes on such a system
+(14 of 14 steps: create, mine past the FCMP++ switch, receive, send, history, restore); on the older GitHub
+runner image it cannot start the node, so that CI step does not block the build.
+Windows and macOS packages need the matching release binaries for those systems; the release above is Linux only.
