@@ -1,0 +1,144 @@
+/*
+ * VEY Wallet theme: the colours of veylorah.co.uk (brand/colors.json) layered over theme-dark.css.
+ * Derived from Cairnport's brand theme (theme-brand-veylorah.css); only the colour values differ, the layout and
+ * the token names the base stylesheet expects are the same.
+ */
+.root {
+    /* Veylorah website palette (brand/colors.json) */
+    -vey-bg: #07191b;
+    -vey-bg-2: #0a1f22;
+    -vey-panel: #0d2528;
+    -vey-panel-raised: #10292d;
+    -vey-mint: #bcf799;
+    -vey-mint-hover: #cbffa5;
+    -vey-ink: #edf6ed;
+    -vey-muted: #a2b8b6;
+    -vey-line: #254144;
+    -vey-line-strong: #376267;
+    -vey-teal: #7ce8d8;
+    -vey-gold: #edce80;
+    -vey-blue: #73a7df;
+    -vey-error: #ff8f8f;
+
+    -bs-color-primary: -vey-mint;
+    -bs-color-primary-dark: -vey-mint-hover;
+    -bs-control-accent: -vey-mint;
+    -bs-hero-primary: -vey-mint;
+
+    -fx-base: -vey-panel;
+    -fx-background: -vey-bg;
+    -fx-control-inner-background: -vey-bg-2;
+    -fx-dark-text-color: -vey-ink;
+    -fx-mid-text-color: -vey-ink;
+    -fx-light-text-color: -vey-muted;
+    -fx-text-fill: -vey-ink;
+    -fx-accent: -vey-mint;
+    -fx-focus-color: -vey-mint;
+    -fx-faint-focus-color: rgba(188, 247, 153, 0.25);
+    -fx-selection-bar: #34503a;
+    -fx-selection-bar-non-focused: #284132;
+
+    -bs-text-color: -vey-ink;
+    -bs-background-color: -vey-bg;
+    -bs-content-background-gray: -vey-bg;
+    -bs-color-gray-background: -vey-bg;
+    -bs-color-gray-fafa: -vey-bg;
+    -bs-color-gray-aaa: -vey-panel;
+    -bs-color-gray-1: -vey-panel;
+    -bs-color-gray-0: -vey-bg-2;
+    -bs-color-gray-5: -vey-line;
+    -bs-color-gray-2: -vey-line;
+    -bs-color-gray-3: #8da7a5;
+    -bs-color-gray-6: -vey-muted;
+    -bs-color-gray-4: -vey-muted;
+    -bs-color-gray-ddd: -vey-line;
+    -bs-color-gray-bbb: -vey-line-strong;
+    -bs-color-gray-ccc: #8da7a5;
+    -bs-color-hairline: -vey-line;
+
+    -bs-color-background-popup: -vey-panel;
+    -bs-color-background-popup-blur: -vey-bg;
+    -bs-color-background-popup-input: -vey-bg-2;
+    -bs-color-background-form-field: -vey-bg-2;
+    -bs-color-background-form-field-readonly: #061517;
+    -bs-color-border-form-field: -vey-line;
+    -bs-login-field-border: -vey-line-strong;
+    -bs-login-field-focus-glow: rgba(188, 247, 153, 0.30);
+    -bs-login-prompt-text: -vey-muted;
+    -bs-offer-card-border: -vey-line;
+    -bs-color-background-pane: -vey-panel;
+    -bs-color-table-header-background: -vey-panel;
+    -bs-trade-sidebar-background: rgba(188, 247, 153, 0.03);
+    -bs-color-background-row-even: -vey-bg-2;
+    -bs-color-background-row-odd: -vey-bg;
+    -bs-color-background-row-hover: -vey-panel-raised;
+    -bs-color-table-cell-dim: -vey-muted;
+    -bs-text-color-dim1: #8da7a5;
+    -bs-text-color-dim2: -vey-muted;
+
+    -bs-rd-nav-border: -vey-line;
+    -bs-rd-nav-bar-edge: -vey-line;
+    -bs-rd-nav-border-color: -vey-line;
+    -bs-rd-nav-background: -vey-bg-2;
+    -bs-rd-nav-primary-background: -vey-bg-2;
+    -bs-rd-nav-selected: -vey-bg;
+    -bs-rd-nav-deselected: -vey-ink;
+    -bs-rd-nav-secondary-selected: -vey-mint;
+    -bs-rd-nav-button-hover: -vey-panel-raised;
+    -bs-rd-nav-primary-button-hover: -vey-panel-raised;
+    -bs-rd-nav-hover-text: -vey-ink;
+
+    -bs-content-pane-bg-top: -vey-bg;
+    -bs-content-pane-bg-bottom: -vey-bg;
+    -bs-combobox-hover: rgba(188, 247, 153, 0.08);
+    -bs-combobox-selected: rgba(188, 247, 153, 0.12);
+    -bs-combo-popup-selected: rgba(188, 247, 153, 0.16);
+    -bs-combo-popup-hover: rgba(237, 246, 237, 0.06);
+    -bs-context-menu-background: -vey-panel;
+    -bs-context-menu-hover: rgba(188, 247, 153, 0.10);
+    -bs-wizard-backdrop: -vey-bg;
+    -bs-wizard-card-bg: -vey-panel;
+    -bs-footer-pane-background: -vey-bg-2;
+    -bs-footer-pane-text: -vey-muted;
+    -bs-footer-pane-line: -vey-line;
+
+    -bs-rd-font-balance: -vey-ink;
+    -bs-rd-font-dark-gray: -vey-ink;
+    -bs-rd-font-dark: -vey-ink;
+    -bs-rd-font-light: -vey-muted;
+    -bs-rd-font-lighter: -vey-muted;
+    -bs-rd-font-balance-label: -vey-muted;
+    -bs-rd-font-confirmation-label: -vey-muted;
+    -bs-color-gray-line: -vey-line;
+    -bs-rd-separator: -vey-line;
+    -bs-rd-message-bubble: #34503a;
+    -bs-rd-message-bubble-other: -vey-panel-raised;
+    -bs-rd-chat-background: -vey-bg;
+    -bs-rd-message-bubble-system: -vey-panel;
+    -bs-toggle-selected: -vey-mint-hover;
+    -bs-progress-bar-track: -vey-panel-raised;
+    -bs-prompt-text: -vey-muted;
+    -bs-cancel: -vey-panel-raised;
+    -bs-cancel-hover: #163237;
+    -bs-cancel-focus: -vey-panel;
+    -bs-turquoise: -vey-mint;
+}
+
+/* primary buttons: mint with dark text, as on the website */
+.action-button {
+    -bs-color-primary-dark: -vey-mint;
+    -fx-text-fill: -vey-bg;
+    -fx-font-weight: bold;
+}
+
+.action-button:hover, .action-button:focus-visible {
+    -fx-background-color: -vey-mint-hover;
+}
+
+.pill-toggle-button {
+    -bs-color-primary: -vey-mint-hover;
+}
+
+.hyperlink, .hyperlink:visited {
+    -fx-text-fill: -vey-teal;
+}

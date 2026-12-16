@@ -1,0 +1,129 @@
+/*
+ * This file is part of VEY Wallet.
+ *
+ * Copyright (C) 2026 The Veylorah Project
+ *
+ * VEY Wallet is free software: you can redistribute it and/or modify it
+ * under the terms of the GNU Affero General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or (at
+ * your option) any later version.
+ *
+ * VEY Wallet is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero General Public
+ * License for more details.
+ *
+ * You should have received a copy of the GNU Affero General Public License
+ * along with VEY Wallet. If not, see <http://www.gnu.org/licenses/>.
+ */
+
+package org.veylorah.wallet.rpc;
+
+import org.veylorah.wallet.core.AppDirs;
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.net.URISyntaxException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+/**
+ * Finds the veylorah-wallet-rpc program. A packaged app carries it in a {@code walletbin} folder next to the app's
+ * jar, and the SHA-256 of every file in that folder is compiled into the app (resource {@code walletbin.sha256}), so a
+ * replaced program is refused. Developers and tests point at their own build with the {@code vey.walletRpc} property
+ * or the VEY_WALLET_RPC environment variable; that one is not checked.
+ */
+public final class WalletBinary {
+
+    public static final String PROGRAM = "veylorah-wallet-rpc";
+    private static final String PIN_RESOURCE = "/org/veylorah/wallet/walletbin.sha256";
+
+    private WalletBinary() {
+    }
+
+    public static Path locate() throws IOException {
+        String override = System.getProperty("vey.walletRpc", System.getenv("VEY_WALLET_RPC"));
+        if (override != null && !override.isBlank()) {
+            Path path = Paths.get(override);
+            if (!Files.isRegularFile(path)) throw new IOException("No wallet service program at " + path);
+            return path;
+        }
+        Path dir = bundledDir();
+        if (dir == null || !Files.isDirectory(dir)) {
+            throw new IOException("This build has no wallet service program (" + PROGRAM + "). "
+                    + "Install a packaged release, or set VEY_WALLET_RPC to the program's path.");
+        }
+        String exe = AppDirs.isWindows() ? PROGRAM + ".exe" : PROGRAM;
+        Path program = null;
+        for (String candidate : new String[]{"bin/" + exe, exe}) {
+            if (Files.isRegularFile(dir.resolve(candidate))) {
+                program = dir.resolve(candidate);
+                break;
+            }
+        }
+        if (program == null) throw new IOException("The wallet service program is missing from " + dir);
+        verifyPins(dir);
+        return program;
+    }
+
+    /** The {@code walletbin} folder beside the jar this class was loaded from, or null when run from class files. */
+    static Path bundledDir() {
+        try {
+            Path location = Paths.get(WalletBinary.class.getProtectionDomain().getCodeSource().getLocation().toURI());
+            Path base = Files.isRegularFile(location) ? location.getParent() : location;
+            return base == null ? null : base.resolve("walletbin");
+        } catch (URISyntaxException | RuntimeException e) {
+            return null;
+        }
+    }
+
+    static Map<String, String> readPins() throws IOException {
+        Map<String, String> pins = new LinkedHashMap<>();
+        try (InputStream in = WalletBinary.class.getResourceAsStream(PIN_RESOURCE)) {
+            if (in == null) return pins;
+            BufferedReader reader = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8));
+            String line;
+            while ((line = reader.readLine()) != null) {
+                line = line.trim();
+                if (line.isEmpty() || line.startsWith("#")) continue;
+                String[] parts = line.split("\\s+", 2);
+                if (parts.length == 2 && parts[0].matches("[0-9a-f]{64}")) pins.put(parts[1].replace("*", ""), parts[0]);
+            }
+        }
+        return pins;
+    }
+
+    static void verifyPins(Path dir) throws IOException {
+        Map<String, String> pins = readPins();
+        if (pins.isEmpty()) throw new IOException("This build carries no checksums for its wallet service program.");
+        for (Map.Entry<String, String> pin : pins.entrySet()) {
+            Path file = dir.resolve(pin.getKey()).normalize();
+            if (!file.startsWith(dir) || !Files.isRegularFile(file)) {
+                throw new IOException("A file of the wallet service is missing: " + pin.getKey());
+            }
+            if (!sha256(file).equals(pin.getValue())) {
+                throw new IOException("A file of the wallet service was changed and is refused: " + pin.getKey());
+            }
+        }
+    }
+
+    public static String sha256(Path file) throws IOException {
+        try (InputStream in = Files.newInputStream(file)) {
+            MessageDigest digest = MessageDigest.getInstance("SHA-256");
+            byte[] buffer = new byte[1 << 16];
+            int n;
+            while ((n = in.read(buffer)) > 0) digest.update(buffer, 0, n);
+            return DigestAuth.hex(digest.digest());
+        } catch (NoSuchAlgorithmException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+}

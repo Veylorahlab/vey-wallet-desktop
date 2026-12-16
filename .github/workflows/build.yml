@@ -1,0 +1,57 @@
+name: build
+on:
+  push:
+    branches: [dev/**, main]
+  pull_request:
+  workflow_dispatch:
+
+env:
+  VEY_RELEASE_URL: https://github.com/Veylorahlab/veylorah/releases/download/v0.19.0.0-fcmp24000/veylorah-v17-24000.tar.gz
+  VEY_RELEASE_SHA256: 4be19e4e5fc9a5f88cae1250e51f84af766d6f3b78ab2e033c909445f93c63ad
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: liberica, java-version: '21', java-package: jdk+fx }
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Fetch and verify the Veylorah release
+        run: scripts/fetch-wallet-service.sh "$VEY_RELEASE_URL" "$VEY_RELEASE_SHA256" "$RUNNER_TEMP/rel"
+      - name: Unit tests
+        run: gradle --no-daemon unitTest
+      - name: End-to-end test on a private testnet (the release needs glibc 2.43, newer than this runner; see README)
+        continue-on-error: true
+        run: |
+          d=$(dirname "$(find "$RUNNER_TEMP/rel" -name veylorahd -path '*bin*' | head -1)")
+          VEY_BIN_DIR="$d" gradle --no-daemon e2eTest
+      - name: Package
+        run: |
+          d=$(dirname "$(dirname "$(find "$RUNNER_TEMP/rel" -name veylorahd -path '*bin*' | head -1)")")
+          gradle --no-daemon packageApp -PwalletBinDir="$d"
+      - uses: actions/upload-artifact@v4
+        with: { name: vey-wallet-linux, path: build/package }
+
+  windows-macos:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, macos-14]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: liberica, java-version: '21', java-package: jdk+fx }
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Unit tests
+        run: gradle --no-daemon unitTest
+      - name: Package (wallet service must be supplied for this platform, see README)
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/walletbin" && echo "placeholder" > "$RUNNER_TEMP/walletbin/README.txt"
+          gradle --no-daemon packageApp -PwalletBinDir="$RUNNER_TEMP/walletbin"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vey-wallet-${{ matrix.os }}
+          path: build/package

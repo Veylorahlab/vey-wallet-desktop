@@ -1,0 +1,49 @@
+{
+  "name": "Veylorah",
+  "source": "https://www.veylorah.co.uk/ (style.css :root, docs.css)",
+  "appName": "VEY Wallet",
+  "ticker": "VEY",
+  "colors": {
+    "bg": "#07191b",
+    "panel": "#0d2528",
+    "panelRaised": "#10292d",
+    "ink": "#edf6ed",
+    "muted": "#a2b8b6",
+    "line": "#254144",
+    "lineStrong": "#376267",
+    "mint": "#bcf799",
+    "teal": "#7ce8d8",
+    "gold": "#edce80",
+    "blue": "#73a7df",
+    "focus": "#ffffff",
+    "logoGround": "#010215"
+  },
+  "derived": {
+    "mintHover": "#cbffa5",
+    "error": "#ff8f8f",
+    "comment": "Not on the website. mintHover is mint at brightness 1.08 (the site's button hover filter); error is the wallet's own warning red."
+  },
+  "roles": {
+    "background": "bg",
+    "surface": "panel",
+    "surfaceRaised": "panelRaised",
+    "text": "ink",
+    "textMuted": "muted",
+    "border": "line",
+    "borderStrong": "lineStrong",
+    "accent": "mint",
+    "onAccent": "bg",
+    "link": "teal",
+    "warning": "gold"
+  },
+  "typography": {
+    "website": "system-ui, -apple-system, sans-serif",
+    "websiteMono": "ui-monospace, monospace",
+    "brandWordmark": { "weight": 800, "letterSpacingPx": 2 }
+  },
+  "logo": {
+    "full": "veylorah-logo.png",
+    "mark": "veylorah-mark.png",
+    "cornerRadiusRatio": 0.15
+  }
+}

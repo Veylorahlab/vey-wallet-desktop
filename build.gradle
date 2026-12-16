@@ -1,0 +1,122 @@
+/*
+ * VEY Wallet: desktop wallet for Veylorah (VEY).
+ *
+ * The build needs nothing from the network but the JDK itself: a JDK 21 that includes JavaFX (BellSoft Liberica
+ * "Full" JDK, the runtime Cairnport ships). scripts/fetch-jdk.sh downloads the pinned build.
+ */
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'org.veylorah'
+version = '1.0.0'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+application {
+    mainClass = 'org.veylorah.wallet.Launcher'
+    applicationName = 'vey-wallet'
+}
+
+def javaHome = file(System.getProperty('java.home'))
+if (!new File(javaHome, 'jmods/javafx.controls.jmod').exists() && !new File(javaHome, 'lib/javafx.controls.jar').exists()
+        && ModuleLayer.boot().findModule('javafx.controls').isEmpty()) {
+    throw new GradleException("This build needs a JDK 21 with JavaFX (Liberica Full JDK). Run scripts/fetch-jdk.sh and set JAVA_HOME; found ${javaHome}")
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.compilerArgs += ['-Xlint:all,-serial,-this-escape,-lossy-conversions', '-Werror']
+}
+
+// SHA-256 of every file of the bundled wallet service; compiled into the app, which refuses anything else.
+def walletBinDir = providers.gradleProperty('walletBinDir').map { file(it) }.orElse(layout.buildDirectory.dir('walletbin').map { it.asFile })
+def pinFile = layout.buildDirectory.file('generated/pins/org/veylorah/wallet/walletbin.sha256')
+
+tasks.register('walletBinPins') {
+    description = 'Writes the checksum list of the wallet service files in walletBinDir.'
+    def dir = walletBinDir
+    def out = pinFile
+    inputs.files(project.fileTree(dir))
+    outputs.file(out)
+    doLast {
+        def root = dir.get()
+        def lines = []
+        if (root.isDirectory()) {
+            root.eachFileRecurse(groovy.io.FileType.FILES) { f ->
+                def md = java.security.MessageDigest.getInstance('SHA-256')
+                f.withInputStream { s -> byte[] buf = new byte[65536]; int n; while ((n = s.read(buf)) > 0) md.update(buf, 0, n) }
+                lines << md.digest().encodeHex().toString() + '  ' + root.toPath().relativize(f.toPath()).toString().replace('\\', '/')
+            }
+        }
+        out.get().asFile.parentFile.mkdirs()
+        out.get().asFile.text = lines.sort().join('\n') + (lines ? '\n' : '')
+    }
+}
+
+sourceSets.main.resources.srcDir(layout.buildDirectory.dir('generated/pins'))
+tasks.named('processResources') { dependsOn 'walletBinPins' }
+
+tasks.named('jar') {
+    manifest {
+        attributes('Main-Class': 'org.veylorah.wallet.Launcher', 'Implementation-Version': project.version)
+    }
+}
+
+def testRun = { String name, String mainClassName, String text ->
+    tasks.register(name, JavaExec) {
+        group = 'verification'
+        description = text
+        classpath = sourceSets.test.runtimeClasspath
+        mainClass = mainClassName
+        workingDir = projectDir
+    }
+}
+testRun('unitTest', 'org.veylorah.wallet.UnitTests', 'Runs the unit tests.')
+testRun('uiTest', 'org.veylorah.wallet.UiTest', 'Opens every screen with fixed data and writes screenshots to docs/screens (needs a display, e.g. xvfb-run).')
+testRun('e2eTest', 'org.veylorah.wallet.EndToEndTest', 'Wallet test against a private Veylorah testnet node (needs VEY_BIN_DIR with veylorahd and veylorah-wallet-rpc).')
+tasks.named('check') { dependsOn 'unitTest' }
+
+// Packaging: an app image (and, with -PinstallerType=deb|msi|dmg..., an installer) made by the JDK's jpackage.
+tasks.register('packageApp', Exec) {
+    group = 'distribution'
+    description = 'Builds the desktop app with its own Java runtime and the wallet service (jpackage).'
+    dependsOn 'jar'
+    def type = providers.gradleProperty('installerType').getOrElse('app-image')
+    def input = layout.buildDirectory.dir('package-input').get().asFile
+    def dest = layout.buildDirectory.dir('package').get().asFile
+    def os = System.getProperty('os.name').toLowerCase()
+    def icon = os.contains('win') ? 'brand/icons/vey-wallet.ico' : os.contains('mac') ? 'brand/icons/vey-wallet.icns' : 'brand/icons/vey-wallet.png'
+    def binDir = walletBinDir
+    doFirst {
+        delete input, dest
+        copy { from tasks.named('jar'); into input }
+        if (!binDir.get().isDirectory()) throw new GradleException("No wallet service files in ${binDir.get()} (see scripts/fetch-wallet-service.sh)")
+        copy { from binDir.get(); into new File(input, 'walletbin') }
+        // jpackage copies file contents only: restore the executable bits
+        fileTree(new File(input, 'walletbin')).each { f -> if (f.parentFile.name in ['bin', 'libexec'] || f.name.startsWith('veylorah-wallet-rpc')) f.setExecutable(true, false) }
+    }
+    def args = [new File(javaHome, 'bin/jpackage').absolutePath,
+                '--type', type,
+                '--name', os.contains('linux') && type != 'app-image' ? 'vey-wallet' : 'VEY Wallet',
+                '--app-version', project.version,
+                '--vendor', 'The Veylorah Project',
+                '--description', 'VEY Wallet: desktop wallet for Veylorah (VEY)',
+                '--copyright', 'Copyright (C) 2026 The Veylorah Project and upstream authors. AGPL-3.0.',
+                '--license-file', file('LICENSE').absolutePath,
+                '--input', input.absolutePath,
+                '--main-jar', tasks.named('jar').get().archiveFileName.get(),
+                '--main-class', 'org.veylorah.wallet.Launcher',
+                '--icon', file(icon).absolutePath,
+                '--java-options', '-Xmx512m',
+                '--add-modules', 'java.base,java.desktop,java.logging,java.net.http,java.naming,jdk.crypto.ec,jdk.unsupported,javafx.base,javafx.graphics,javafx.controls,javafx.swing',
+                '--dest', dest.absolutePath]
+    if (type == 'app-image') args.removeAll(['--license-file', file('LICENSE').absolutePath])
+    if (os.contains('win') && type != 'app-image') args += ['--win-menu', '--win-shortcut', '--win-dir-chooser', '--win-upgrade-uuid', '6d3f0b6e-7c52-4d0a-9b0e-2f5c1f7a8e41']
+    if (os.contains('linux') && type != 'app-image') args += ['--linux-shortcut', '--linux-menu-group', 'Finance', '--linux-app-category', 'utils']
+    commandLine args
+}

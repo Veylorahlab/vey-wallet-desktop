@@ -1,0 +1,19 @@
+/* Veylorah brand colours, the values used on veylorah.co.uk. Same tokens as colors.json. */
+:root {
+    --vey-bg: #07191b;
+    --vey-panel: #0d2528;
+    --vey-panel-raised: #10292d;
+    --vey-ink: #edf6ed;
+    --vey-muted: #a2b8b6;
+    --vey-line: #254144;
+    --vey-line-strong: #376267;
+    --vey-mint: #bcf799;
+    --vey-teal: #7ce8d8;
+    --vey-gold: #edce80;
+    --vey-blue: #73a7df;
+    --vey-focus: #ffffff;
+    --vey-logo-ground: #010215;
+    /* derived, not on the website */
+    --vey-mint-hover: #cbffa5;
+    --vey-error: #ff8f8f;
+}
