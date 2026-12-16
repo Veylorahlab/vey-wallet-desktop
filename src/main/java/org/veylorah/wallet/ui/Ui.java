@@ -72,6 +72,8 @@ final class Ui {
     static Label label(String text, String... styleClasses) {
         Label l = new Label(text);
         l.setWrapText(true);
+        // keeps a wrapped label from being cut off with "…" when its parent is laid out before the width is known
+        l.setMinHeight(Region.USE_PREF_SIZE);
         l.getStyleClass().addAll(styleClasses);
         return l;
     }

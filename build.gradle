@@ -10,7 +10,7 @@ plugins {
 }
 
 group = 'org.veylorah'
-version = '1.0.0'
+version = '1.1.0'
 
 java {
     sourceCompatibility = JavaVersion.VERSION_21
@@ -78,13 +78,16 @@ def testRun = { String name, String mainClassName, String text ->
 }
 testRun('unitTest', 'org.veylorah.wallet.UnitTests', 'Runs the unit tests.')
 testRun('uiTest', 'org.veylorah.wallet.UiTest', 'Opens every screen with fixed data and writes screenshots to docs/screens (needs a display, e.g. xvfb-run).')
+// the screenshots show the thread picker for an 8-thread computer, whatever machine makes them
+tasks.named('uiTest') { jvmArgs '-XX:ActiveProcessorCount=8' }
 testRun('e2eTest', 'org.veylorah.wallet.EndToEndTest', 'Wallet test against a private Veylorah testnet node (needs VEY_BIN_DIR with veylorahd and veylorah-wallet-rpc).')
+testRun('miningE2eTest', 'org.veylorah.wallet.MiningE2ETest', 'Mining test: solo on a private testnet (VEY_BIN_DIR) and pool against a local stand-in pool (VEY_XMRIG).')
 tasks.named('check') { dependsOn 'unitTest' }
 
 // Packaging: an app image (and, with -PinstallerType=deb|msi|dmg..., an installer) made by the JDK's jpackage.
 tasks.register('packageApp', Exec) {
     group = 'distribution'
-    description = 'Builds the desktop app with its own Java runtime and the wallet service (jpackage).'
+    description = 'Builds the desktop app with its own Java runtime, the node, the wallet service and the miner (jpackage). Needs -PwalletBinDir=<folder made by scripts/fetch-binaries.sh>/bundle.'
     dependsOn 'jar'
     def type = providers.gradleProperty('installerType').getOrElse('app-image')
     def input = layout.buildDirectory.dir('package-input').get().asFile
@@ -97,8 +100,8 @@ tasks.register('packageApp', Exec) {
         copy { from tasks.named('jar'); into input }
         if (!binDir.get().isDirectory()) throw new GradleException("No wallet service files in ${binDir.get()} (see scripts/fetch-wallet-service.sh)")
         copy { from binDir.get(); into new File(input, 'walletbin') }
-        // jpackage copies file contents only: restore the executable bits
-        fileTree(new File(input, 'walletbin')).each { f -> if (f.parentFile.name in ['bin', 'libexec'] || f.name.startsWith('veylorah-wallet-rpc')) f.setExecutable(true, false) }
+        // jpackage copies file contents only: restore the executable bits (node, wallet service, miner)
+        fileTree(new File(input, 'walletbin')).each { f -> if (f.parentFile.name in ['bin', 'libexec', 'miner'] && f.name != 'LICENSE' && f.name != 'SOURCE.txt' || f.name.startsWith('veylorah-wallet-rpc')) f.setExecutable(true, false) }
     }
     def args = [new File(javaHome, 'bin/jpackage').absolutePath,
                 '--type', type,
@@ -117,6 +120,11 @@ tasks.register('packageApp', Exec) {
                 '--dest', dest.absolutePath]
     if (type == 'app-image') args.removeAll(['--license-file', file('LICENSE').absolutePath])
     if (os.contains('win') && type != 'app-image') args += ['--win-menu', '--win-shortcut', '--win-dir-chooser', '--win-upgrade-uuid', '6d3f0b6e-7c52-4d0a-9b0e-2f5c1f7a8e41']
+    if (os.contains('mac') && type != 'app-image') {
+        args += ['--mac-package-name', 'VEY Wallet', '--mac-package-identifier', 'org.veylorah.wallet']
+        def signer = providers.gradleProperty('macSigningIdentity').getOrNull()
+        if (signer) args += ['--mac-sign', '--mac-signing-key-user-name', signer]
+    }
     if (os.contains('linux') && type != 'app-image') args += ['--linux-shortcut', '--linux-menu-group', 'Finance', '--linux-app-category', 'utils']
     commandLine args
 }

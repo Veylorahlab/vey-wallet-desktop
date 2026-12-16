@@ -33,6 +33,8 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import org.veylorah.wallet.core.Settings;
 import org.veylorah.wallet.core.WalletBackend;
+import org.veylorah.wallet.mining.MiningController;
+import org.veylorah.wallet.mining.NodeManager;
 
 import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutorService;
@@ -47,6 +49,12 @@ public final class AppContext {
 
     public final WalletBackend wallet;
     public final Settings settings;
+    /** Null in tests that do not mine. */
+    public final MiningController mining;
+    /** The app's own node, or null. */
+    public final NodeManager node;
+    /** The open wallet's main address, kept so that mining continues while the wallet is locked. */
+    public volatile String miningAddress;
     public final StackPane root = new StackPane();
     public final ObjectProperty<WalletBackend.Status> status = new SimpleObjectProperty<>();
     /** Changes whenever wallet data may have changed, so open screens reload. */
@@ -61,8 +69,19 @@ public final class AppContext {
     public boolean synchronous;
 
     public AppContext(WalletBackend wallet, Settings settings) {
+        this(wallet, settings, null, null);
+    }
+
+    public AppContext(WalletBackend wallet, Settings settings, MiningController mining, NodeManager node) {
         this.wallet = wallet;
         this.settings = settings;
+        this.mining = mining;
+        this.node = node;
+    }
+
+    /** Reads the wallet's main address (the wallet must be open). */
+    public void rememberMiningAddress() {
+        run(() -> wallet.addresses().get(0).address(), a -> miningAddress = a, e -> { });
     }
 
     ///////////////////////////////////////////////////////////////////////////////////////////
@@ -110,6 +129,8 @@ public final class AppContext {
 
     public void shutdown() {
         worker.shutdownNow();
+        if (mining != null) mining.close();
+        if (node != null) node.stop();
     }
 
     ///////////////////////////////////////////////////////////////////////////////////////////

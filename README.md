@@ -6,8 +6,22 @@ Create or restore a wallet (the 25-word seed is shown once, with a backup warnin
 with subaddresses, QR codes and `veylorah:` payment links, send with the fee shown before you confirm, browse
 history, keep an address book, choose a local or remote node (with Tor), and lock the wallet with a password.
 
+**Mining:** one button starts mining with this computer, either in a pool (the VEY pool by default) or solo on the
+app's own node, with a live hash rate, a chart, the number of CPU threads to use (Threads: N of M, remembered), and
+options to mine only when idle or on mains power. The first run offers it right after the wallet is created. See
+[docs/mining.md](docs/mining.md), including what to do when antivirus software or macOS Gatekeeper gets in the way.
+
+![Mining screen](docs/screens/17-mining-pool-running.png)
+
 Works with the FCMP++ release v0.19.0.0-fcmp24000 (SHA-256 of the Linux archive
 `4be19e4e5fc9a5f88cae1250e51f84af766d6f3b78ab2e033c909445f93c63ad`). Mainnet switches at block 24,000.
+
+## Install
+
+Installers: `.msi` (Windows), `.dmg` for Apple Silicon and Intel Macs, and `.deb` (Linux), each with its own Java
+runtime, the node, the wallet service and the miner. They are built by the `build` workflow (download them from a run's
+artifacts). The Windows and macOS installers are placeholders until the matching Veylorah release exists; see
+[docs/mining.md](docs/mining.md#what-is-in-the-installers).
 
 ## Build
 
@@ -16,9 +30,18 @@ Needs BellSoft Liberica JDK 21 Full (with JavaFX) and Gradle.
     gradle unitTest
     VEY_BIN_DIR=/path/to/release/bin gradle e2eTest     # private testnet, mines past the FCMP++ switch
     xvfb-run gradle uiTest                              # writes docs/screens
-    gradle packageApp -PwalletBinDir=/path/to/release    # app image with the wallet service bundled
+    VEY_BIN_DIR=/path/to/release/bin VEY_XMRIG=/path/to/xmrig gradle miningE2eTest   # solo and pool mining
+    scripts/fetch-binaries.sh linux-x64 /tmp/vey-bin     # node, wallet service and XMRig, checksums verified
+    gradle packageApp -PwalletBinDir=/tmp/vey-bin/bundle -PinstallerType=deb   # or msi, dmg
 
-The app only starts a wallet service whose files match the checksums compiled into it.
+The app only starts a node, wallet service or miner whose files match the checksums compiled into it. Where those
+programs come from is one file, `packaging/sources.properties`.
+
+## Node
+
+Settings offer a node on this computer (started and stopped by the app) or a remote node. A new install uses the default
+remote node, a placeholder host name set in one constant (`core/Defaults.java`) that the owner must replace, and uses its
+own node whenever the remote one cannot be reached. See [docs/mining.md](docs/mining.md#which-node-the-wallet-uses).
 
 ## Branding
 

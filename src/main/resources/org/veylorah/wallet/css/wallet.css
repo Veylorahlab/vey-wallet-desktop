@@ -269,3 +269,170 @@
 .wallet-card .table-view .placeholder .label {
     -fx-text-fill: -vey-muted;
 }
+
+/* mining screen */
+.mining-big-button {
+    -fx-background-color: radial-gradient(center 50% 35%, radius 90%, #d4ffb8, -vey-mint);
+    -fx-background-radius: 100;
+    -fx-text-fill: -vey-bg;
+    -fx-font-size: 1.25em;
+    -fx-font-weight: bold;
+    -fx-text-alignment: center;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(188, 247, 153, 0.45), 22, 0.1, 0, 0);
+}
+
+.mining-big-button:hover {
+    -fx-background-color: radial-gradient(center 50% 35%, radius 90%, #e4ffd2, -vey-mint-hover);
+}
+
+.mining-big-button-stop, .mining-big-button-stop:hover {
+    -fx-background-color: radial-gradient(center 50% 35%, radius 90%, #163237, -vey-panel-raised);
+    -fx-border-color: -vey-mint;
+    -fx-border-radius: 100;
+    -fx-border-width: 2;
+    -fx-text-fill: -vey-mint;
+    -fx-effect: dropshadow(gaussian, rgba(188, 247, 153, 0.25), 16, 0.1, 0, 0);
+}
+
+.mining-big-button:disabled {
+    -fx-opacity: 0.6;
+}
+
+.mining-status-text {
+    -fx-font-size: 1.15em;
+    -fx-font-weight: bold;
+    -fx-text-fill: -vey-ink;
+}
+
+.mining-status-dot {
+    -fx-font-size: 1.1em;
+}
+
+.mining-dot-on { -fx-text-fill: -vey-mint; }
+.mining-dot-wait { -fx-text-fill: -vey-gold; }
+.mining-dot-off { -fx-text-fill: -vey-line-strong; }
+.mining-dot-error { -fx-text-fill: -vey-error; }
+
+.mining-mode-card {
+    -fx-background-color: -vey-bg-2;
+    -fx-background-radius: 10;
+    -fx-border-color: -vey-line;
+    -fx-border-radius: 10;
+    -fx-padding: 12 14 12 14;
+    -fx-cursor: hand;
+}
+
+.mining-mode-card:hover {
+    -fx-border-color: -vey-line-strong;
+}
+
+.mining-mode-card:selected {
+    -fx-background-color: rgba(188, 247, 153, 0.08);
+    -fx-border-color: -vey-mint;
+    -fx-border-width: 1.5;
+}
+
+.mining-mode-card:disabled {
+    -fx-opacity: 1;
+}
+
+.mining-mode-card:disabled .label {
+    -fx-opacity: 1;
+}
+
+.mining-mode-card:disabled:selected .mining-mode-title {
+    -fx-text-fill: -vey-mint;
+}
+
+.mining-mode-title {
+    -fx-font-weight: bold;
+    -fx-text-fill: -vey-ink;
+}
+
+.mining-mode-text {
+    -fx-text-fill: -vey-muted;
+    -fx-font-size: 0.9em;
+    -fx-text-alignment: left;
+}
+
+.mining-threads-title {
+    -fx-font-size: 1.35em;
+    -fx-font-weight: bold;
+    -fx-text-fill: -vey-mint;
+}
+
+.mining-step-button {
+    -fx-min-width: 36;
+    -fx-font-size: 1.2em;
+    -fx-font-weight: bold;
+}
+
+.mining-slider .track {
+    -fx-background-color: -vey-line-strong;
+    -fx-background-radius: 4;
+}
+
+.mining-slider .thumb {
+    -fx-background-color: -vey-mint;
+    -fx-background-radius: 20;
+    -fx-effect: dropshadow(gaussian, rgba(188, 247, 153, 0.5), 8, 0.1, 0, 0);
+}
+
+.mining-slider .axis {
+    -fx-tick-label-fill: -vey-muted;
+}
+
+.mining-tile {
+    -fx-background-color: -vey-panel;
+    -fx-background-radius: 10;
+    -fx-border-color: -vey-line;
+    -fx-border-radius: 10;
+}
+
+.mining-tile-title {
+    -fx-text-fill: -vey-muted;
+    -fx-font-size: 0.88em;
+}
+
+.mining-tile-value {
+    -fx-font-family: "IBM Plex Mono";
+    -fx-font-size: 1.55em;
+    -fx-font-weight: bold;
+    -fx-text-fill: -vey-mint;
+}
+
+.mining-tile-sub {
+    -fx-text-fill: -vey-muted;
+    -fx-font-size: 0.85em;
+}
+
+.mining-sync-bar > .bar {
+    -fx-background-color: -vey-gold;
+    -fx-background-radius: 4;
+    -fx-background-insets: 0;
+}
+
+.mining-sync-bar > .track {
+    -fx-background-color: -vey-line;
+    -fx-background-radius: 4;
+}
+
+.mining-log {
+    -fx-font-family: "IBM Plex Mono";
+    -fx-font-size: 0.82em;
+}
+
+.mining-log-pane > .title {
+    -fx-background-color: -vey-panel;
+    -fx-text-fill: -vey-ink;
+}
+
+.mining-log-pane > .content {
+    -fx-background-color: -vey-panel;
+    -fx-border-color: -vey-line;
+}
+
+.mining-footer-text {
+    -fx-text-fill: -vey-mint;
+}

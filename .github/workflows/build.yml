@@ -1,57 +1,134 @@
 name: build
 on:
   push:
-    branches: [dev/**, main]
+    branches: [dev/**, main, feat/**]
   pull_request:
   workflow_dispatch:
-
-env:
-  VEY_RELEASE_URL: https://github.com/Veylorahlab/veylorah/releases/download/v0.19.0.0-fcmp24000/veylorah-v17-24000.tar.gz
-  VEY_RELEASE_SHA256: 4be19e4e5fc9a5f88cae1250e51f84af766d6f3b78ab2e033c909445f93c63ad
+    inputs:
+      vey_url_windows:
+        description: 'Veylorah Windows release archive URL (overrides packaging/sources.properties)'
+        required: false
+      vey_sha256_windows:
+        description: 'SHA-256 of that archive'
+        required: false
+      vey_url_macos_arm64:
+        description: 'Veylorah macOS arm64 release archive URL'
+        required: false
+      vey_sha256_macos_arm64:
+        description: 'SHA-256 of that archive'
+        required: false
+      vey_url_macos_x64:
+        description: 'Veylorah macOS x86_64 release archive URL'
+        required: false
+      vey_sha256_macos_x64:
+        description: 'SHA-256 of that archive'
+        required: false
 
 jobs:
-  linux:
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with: { distribution: liberica, java-version: '21', java-package: jdk+fx }
-      - uses: gradle/actions/setup-gradle@v4
-      - name: Fetch and verify the Veylorah release
-        run: scripts/fetch-wallet-service.sh "$VEY_RELEASE_URL" "$VEY_RELEASE_SHA256" "$RUNNER_TEMP/rel"
-      - name: Unit tests
-        run: gradle --no-daemon unitTest
-      - name: End-to-end test on a private testnet (the release needs glibc 2.43, newer than this runner; see README)
-        continue-on-error: true
-        run: |
-          d=$(dirname "$(find "$RUNNER_TEMP/rel" -name veylorahd -path '*bin*' | head -1)")
-          VEY_BIN_DIR="$d" gradle --no-daemon e2eTest
-      - name: Package
-        run: |
-          d=$(dirname "$(dirname "$(find "$RUNNER_TEMP/rel" -name veylorahd -path '*bin*' | head -1)")")
-          gradle --no-daemon packageApp -PwalletBinDir="$d"
-      - uses: actions/upload-artifact@v4
-        with: { name: vey-wallet-linux, path: build/package }
-
-  windows-macos:
+  installer:
+    name: installer (${{ matrix.platform }})
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-2022, macos-14]
+        include:
+          - { platform: linux-x64, os: ubuntu-24.04, type: deb, ext: deb }
+          - { platform: windows-x64, os: windows-2022, type: msi, ext: msi }
+          - { platform: macos-arm64, os: macos-14, type: dmg, ext: dmg }
+          - { platform: macos-x64, os: macos-15-intel, type: dmg, ext: dmg }
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with: { distribution: liberica, java-version: '21', java-package: jdk+fx }
       - uses: gradle/actions/setup-gradle@v4
-      - name: Unit tests
+
+      - name: Unit tests (mining controller, settings, wallet helpers)
+        shell: bash
         run: gradle --no-daemon unitTest
-      - name: Package (wallet service must be supplied for this platform, see README)
+
+      - name: Fetch the node, wallet service and XMRig (checksums verified)
+        shell: bash
+        env:
+          # A manual run can point at newer Windows or macOS releases; otherwise packaging/sources.properties decides.
+          VEY_URL: ${{ matrix.platform == 'windows-x64' && inputs.vey_url_windows || matrix.platform == 'macos-arm64' && inputs.vey_url_macos_arm64 || matrix.platform == 'macos-x64' && inputs.vey_url_macos_x64 || '' }}
+          VEY_SHA256: ${{ matrix.platform == 'windows-x64' && inputs.vey_sha256_windows || matrix.platform == 'macos-arm64' && inputs.vey_sha256_macos_arm64 || matrix.platform == 'macos-x64' && inputs.vey_sha256_macos_x64 || '' }}
+        run: scripts/fetch-binaries.sh "${{ matrix.platform }}" "$RUNNER_TEMP/bin-${{ matrix.platform }}"
+
+      - name: Pool mining test (the real XMRig against a local stand-in pool)
+        if: matrix.platform == 'linux-x64'
+        run: VEY_XMRIG="$RUNNER_TEMP/bin-linux-x64/bundle/miner/xmrig" gradle --no-daemon miningE2eTest
+
+      - name: Wallet and solo mining test on a private testnet (the release needs glibc 2.43, newer than this runner; see README)
+        if: matrix.platform == 'linux-x64'
+        continue-on-error: true
+        run: |
+          VEY_BIN_DIR="$RUNNER_TEMP/bin-linux-x64/bundle/bin" gradle --no-daemon e2eTest miningE2eTest
+
+      - name: Install fakeroot (Linux package tool)
+        if: matrix.platform == 'linux-x64'
+        run: sudo apt-get install -y fakeroot
+
+      - name: Find the WiX tools (Windows installer)
+        if: matrix.platform == 'windows-x64'
+        shell: pwsh
+        run: |
+          $wix = Get-ChildItem "C:\Program Files (x86)" -Directory -Filter "WiX Toolset*" | Select-Object -First 1
+          if ($wix) { Join-Path $wix.FullName "bin" | Out-File -FilePath $env:GITHUB_PATH -Append }
+
+      - name: Import the macOS signing certificate (only when the secrets are set)
+        if: startsWith(matrix.platform, 'macos')
+        shell: bash
+        env:
+          MAC_CERT_P12_BASE64: ${{ secrets.MAC_CERT_P12_BASE64 }}
+          MAC_CERT_PASSWORD: ${{ secrets.MAC_CERT_PASSWORD }}
+        run: |
+          if [ -z "$MAC_CERT_P12_BASE64" ]; then echo "No signing certificate configured: the dmg will be unsigned."; exit 0; fi
+          echo "$MAC_CERT_P12_BASE64" | base64 --decode > "$RUNNER_TEMP/cert.p12"
+          security create-keychain -p ci "$RUNNER_TEMP/ci.keychain"
+          security default-keychain -s "$RUNNER_TEMP/ci.keychain"
+          security unlock-keychain -p ci "$RUNNER_TEMP/ci.keychain"
+          security import "$RUNNER_TEMP/cert.p12" -k "$RUNNER_TEMP/ci.keychain" -P "$MAC_CERT_PASSWORD" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple: -s -k ci "$RUNNER_TEMP/ci.keychain"
+
+      - name: Build the installer
+        shell: bash
+        env:
+          MAC_SIGN_IDENTITY: ${{ secrets.MAC_SIGN_IDENTITY }}
+        run: |
+          args=(--no-daemon packageApp -PwalletBinDir="$RUNNER_TEMP/bin-${{ matrix.platform }}/bundle" -PinstallerType=${{ matrix.type }})
+          if [ -n "${MAC_SIGN_IDENTITY:-}" ] && [[ "${{ matrix.platform }}" == macos-* ]]; then args+=(-PmacSigningIdentity="$MAC_SIGN_IDENTITY"); fi
+          gradle "${args[@]}"
+          ls -la build/package
+
+      - name: Name the installer by platform
         shell: bash
         run: |
-          mkdir -p "$RUNNER_TEMP/walletbin" && echo "placeholder" > "$RUNNER_TEMP/walletbin/README.txt"
-          gradle --no-daemon packageApp -PwalletBinDir="$RUNNER_TEMP/walletbin"
+          mkdir -p dist
+          f=$(ls build/package/*.${{ matrix.ext }} | head -1)
+          base=$(basename "$f" .${{ matrix.ext }} | tr ' ' '-')
+          cp "$f" "dist/${base}-${{ matrix.platform }}.${{ matrix.ext }}"
+          ls -la dist
+
+      - name: Notarise the dmg (only when Apple credentials are set)
+        if: startsWith(matrix.platform, 'macos')
+        shell: bash
+        env:
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
+        run: |
+          if [ -z "${APPLE_ID:-}" ]; then echo "No Apple credentials configured: the dmg is not notarised."; exit 0; fi
+          dmg=$(ls dist/*.dmg | head -1)
+          xcrun notarytool submit "$dmg" --apple-id "$APPLE_ID" --team-id "$APPLE_TEAM_ID" --password "$APPLE_APP_PASSWORD" --wait
+          xcrun stapler staple "$dmg"
+
+      - name: Check what is inside the Linux package
+        if: matrix.platform == 'linux-x64'
+        run: |
+          dpkg -c dist/*.deb | grep -E "walletbin/(bin/veylorahd|bin/veylorah-wallet-rpc|miner/xmrig|miner/LICENSE)"
+
       - uses: actions/upload-artifact@v4
         with:
-          name: vey-wallet-${{ matrix.os }}
-          path: build/package
+          name: vey-wallet-${{ matrix.platform }}
+          path: dist/*
+          if-no-files-found: error

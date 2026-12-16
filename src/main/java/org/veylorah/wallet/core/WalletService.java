@@ -19,6 +19,7 @@
 
 package org.veylorah.wallet.core;
 
+import org.veylorah.wallet.mining.NodeManager;
 import org.veylorah.wallet.rpc.RpcException;
 import org.veylorah.wallet.rpc.WalletRpcClient;
 import org.veylorah.wallet.rpc.WalletRpcProcess;
@@ -50,19 +51,51 @@ public final class WalletService implements WalletBackend {
     private static final Duration LONG = Duration.ofMinutes(30);
 
     private final Settings settings;
+    private final NodeManager ownNode;
     private WalletRpcProcess process;
     private String openName;
     private byte[] passwordSalt;
     private byte[] passwordHash;
 
     public WalletService(Settings settings) {
+        this(settings, null);
+    }
+
+    /** {@code ownNode}: the node this app runs itself, or null when the node is managed outside the app (tests). */
+    public WalletService(Settings settings, NodeManager ownNode) {
         this.settings = settings;
+        this.ownNode = ownNode;
+    }
+
+    /**
+     * Makes sure a node is there for the wallet: starts the app's own node when that is the choice, or when the remote
+     * node cannot be reached. A problem here is not fatal: the wallet then shows "not connected".
+     */
+    private void prepareNode() {
+        if (ownNode == null) return;
+        settings.usingOwnNodeAsFallback = false;
+        boolean own = settings.nodeMode == Settings.NodeMode.LOCAL || settings.remoteHost.isBlank();
+        if (!own && !settings.nodeIsLocal() && settings.proxyAddress() == null
+                && !NodeManager.canConnect(settings.remoteHost, settings.remotePort, Defaults.REMOTE_NODE_PROBE_SECONDS)) {
+            settings.usingOwnNodeAsFallback = true;
+            ownNode.log().note("The remote node " + settings.remoteHost + ":" + settings.remotePort
+                    + " did not answer. Using your own node on this computer instead.");
+            own = true;
+        }
+        if (own) {
+            try {
+                ownNode.ensureRunning();
+            } catch (IOException e) {
+                ownNode.log().note("Your own node could not be started: " + e.getMessage());
+            }
+        }
     }
 
     private synchronized WalletRpcClient rpc() {
         try {
             if (process == null || !process.isAlive()) {
                 openName = null;
+                prepareNode();
                 process = WalletRpcProcess.start(settings);
             }
             return process.client();

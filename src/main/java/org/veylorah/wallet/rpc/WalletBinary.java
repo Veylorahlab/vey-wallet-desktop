@@ -49,28 +49,57 @@ public final class WalletBinary {
     private WalletBinary() {
     }
 
+    public static final String NODE_PROGRAM = "veylorahd";
+    public static final String MINER_PROGRAM = "xmrig";
+
+    private static volatile boolean pinsVerified;
+
     public static Path locate() throws IOException {
-        String override = System.getProperty("vey.walletRpc", System.getenv("VEY_WALLET_RPC"));
+        return locateProgram(PROGRAM, "vey.walletRpc", "VEY_WALLET_RPC", "wallet service", "");
+    }
+
+    /** The node, veylorahd. Override: {@code vey.node} property or VEY_NODE. */
+    public static Path locateNode() throws IOException {
+        return locateProgram(NODE_PROGRAM, "vey.node", "VEY_NODE", "node", "");
+    }
+
+    /** XMRig, kept as a separate program in the {@code miner} folder. Override: {@code vey.miner} or VEY_MINER. */
+    public static Path locateMiner() throws IOException {
+        return locateProgram(MINER_PROGRAM, "vey.miner", "VEY_MINER", "miner", "miner/");
+    }
+
+    /** The licence and source notice that travel with the miner, or null. */
+    public static Path minerNotice(Path miner) {
+        Path dir = miner.getParent();
+        Path licence = dir == null ? null : dir.resolve("LICENSE");
+        return licence != null && Files.isRegularFile(licence) ? licence : null;
+    }
+
+    private static Path locateProgram(String name, String property, String envName, String what, String subDir) throws IOException {
+        String override = System.getProperty(property, System.getenv(envName));
         if (override != null && !override.isBlank()) {
             Path path = Paths.get(override);
-            if (!Files.isRegularFile(path)) throw new IOException("No wallet service program at " + path);
+            if (!Files.isRegularFile(path)) throw new IOException("No " + what + " program at " + path);
             return path;
         }
         Path dir = bundledDir();
         if (dir == null || !Files.isDirectory(dir)) {
-            throw new IOException("This build has no wallet service program (" + PROGRAM + "). "
-                    + "Install a packaged release, or set VEY_WALLET_RPC to the program's path.");
+            throw new IOException("This build has no " + what + " program (" + name + "). "
+                    + "Install a packaged release, or set " + envName + " to the program's path.");
         }
-        String exe = AppDirs.isWindows() ? PROGRAM + ".exe" : PROGRAM;
+        String exe = AppDirs.isWindows() ? name + ".exe" : name;
         Path program = null;
-        for (String candidate : new String[]{"bin/" + exe, exe}) {
+        for (String candidate : new String[]{subDir + "bin/" + exe, subDir + exe}) {
             if (Files.isRegularFile(dir.resolve(candidate))) {
                 program = dir.resolve(candidate);
                 break;
             }
         }
-        if (program == null) throw new IOException("The wallet service program is missing from " + dir);
-        verifyPins(dir);
+        if (program == null) throw new IOException("The " + what + " program is missing from " + dir);
+        if (!pinsVerified) {
+            verifyPins(dir);
+            pinsVerified = true;
+        }
         return program;
     }
 
