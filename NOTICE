@@ -1,0 +1,17 @@
+VEY Wallet
+Copyright (C) 2026 The Veylorah Project
+
+Licensed under the GNU Affero General Public License, version 3 or later (see LICENSE).
+
+The wallet's screens and layout are derived from the built-in wallet of the Cairnport exchange, itself a fork
+of Haveno, which derives from Bisq. Those projects are licensed under the GNU Affero General Public License v3
+and their copyright lines are kept:
+
+  Copyright (C) the Bisq developers
+  Copyright (C) the Haveno developers
+  Copyright (C) the Cairnport authors
+
+Bundled third-party material:
+  - QR Code generator library (io.nayuki.qrcodegen), Copyright (c) Project Nayuki, MIT licence.
+  - IBM Plex Sans and IBM Plex Mono, Copyright IBM Corp., SIL Open Font Licence 1.1 (src/main/resources/fonts/OFL.txt).
+  - The Veylorah logo and colours (brand/) belong to The Veylorah Project.

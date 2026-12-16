@@ -1,0 +1,4878 @@
+@font-face {
+    src: url("/fonts/IBMPlexSans-Regular.ttf");
+}
+@font-face {
+    src: url("/fonts/IBMPlexSans-Bold.ttf");
+}
+@font-face {
+    src: url("/fonts/IBMPlexSans-Medium.ttf");
+}
+@font-face {
+    src: url("/fonts/IBMPlexSans-Light.ttf");
+}
+@font-face {
+    src: url("/fonts/IBMPlexMono-Regular.ttf");
+}
+.root {
+    -fx-font-size: 13;
+}
+
+.root:dir(ltr){
+    -fx-font-family: "IBM Plex Sans";
+}
+
+/********************************************************************************************************************
+ *                                                                                                                  *
+ * General                                                                                                          *
+ *                                                                                                                  *
+ ********************************************************************************************************************/
+/* Text */
+.error-text {
+    -fx-text-fill: -bs-rd-error-red;
+}
+
+.error {
+    -fx-accent: -bs-rd-error-red;
+}
+
+.success-text {
+    -fx-text-fill: -bs-color-primary;
+}
+
+.highlight, .highlight-static, .highlight.label .glyph-icon  {
+    -fx-text-fill: -fx-accent;
+    -fx-fill: -fx-accent;
+}
+
+.highlight:hover,
+.button-badge:hover .highlight {
+    -fx-text-fill: -bs-text-color;
+    -fx-fill: -bs-text-color;
+}
+
+.info {
+    -fx-text-fill: -bs-color-primary;
+    -fx-fill: -bs-color-primary;
+}
+
+.info:hover {
+    -fx-text-fill: -bs-color-gray-6;
+    -fx-fill: -bs-color-gray-6;
+}
+
+.sub-info {
+    -fx-text-fill: -bs-color-gray-4;
+    -fx-fill: -bs-color-gray-4;
+}
+
+.headline-label {
+    -fx-font-weight: bold;
+    -fx-font-size: 1.692em;
+}
+
+.warning-box {
+    -fx-background-color: -bs-yellow-light;
+    -fx-spacing: 6;
+    -fx-alignment: center;
+}
+
+.warning {
+    -fx-text-fill: -bs-yellow;
+    -fx-fill: -bs-yellow;
+}
+
+.warning:hover {
+    -fx-text-fill: -bs-color-gray-6;
+    -fx-fill: -bs-color-gray-6;
+}
+
+.zero-decimals {
+    -fx-text-fill: -bs-color-gray-3;
+}
+
+.confirmation-label {
+    -fx-font-size: 1.077em;
+    -fx-text-fill: -bs-rd-font-confirmation-label;
+}
+
+.confirmation-value {
+    -fx-font-size: 1.077em;
+    -fx-font-family: "IBM Plex Mono";
+    -fx-text-fill: -bs-rd-font-dark-gray;
+}
+
+.lock-icon {
+    -fx-fill: -bs-text-color;
+}
+
+.confirmation-text-field-as-label:readonly {
+    -fx-background-color: transparent !important;
+    -fx-font-size: 1.077em;
+    -fx-font-family: "IBM Plex Mono";
+    -fx-padding: 0 !important;
+    -fx-border-width: 0;
+    -fx-text-fill: -bs-rd-font-dark-gray !important;
+}
+
+.confirmation-text-field-as-label-icon {
+}
+
+/* Other UI Elements */
+.separator *.line {
+    -fx-border-style: solid;
+    -fx-border-width: 0 0 1 0;
+    -fx-border-color: -bs-rd-separator-dark;
+}
+
+.separator:vertical *.line {
+    -fx-border-width: 0 1 0 0;
+}
+
+.jfx-progress-bar > .bar,
+.jfx-progress-bar:indeterminate > .bar {
+    -fx-background-color: -bs-color-primary;
+}
+
+.jfx-progress-bar.error > .bar,
+.jfx-progress-bar:indeterminate.error > .bar {
+    -fx-background-color: -bs-rd-error-red;
+}
+
+.jfx-progress-bar > .track {
+    -fx-background-color: -bs-progress-bar-track;
+}
+
+.jfx-spinner {
+    -jfx-radius: 10;
+}
+
+.jfx-spinner:indeterminate .arc,
+.jfx-spinner:determinate .arc {
+    -fx-stroke: -bs-color-primary;
+}
+
+.busyanimation .text.percentage {
+    -fx-fill: null;
+}
+
+.jfx-button, .action-button {
+    -fx-background-color: -bs-color-gray-bbb;
+    -fx-text-fill: -bs-rd-font-dark-gray;
+    -fx-font-size: 0.923em;
+    -fx-font-weight: normal;
+    -fx-background-radius: 999;
+    -fx-border-radius: 999;
+    -fx-min-height: 32;
+    -fx-padding: 0 40 0 40;
+    -fx-effect: dropshadow(gaussian, -bs-text-color-transparent, 2, 0, 0, 0, 1);
+    -fx-cursor: hand;
+    -jfx-disable-visual-focus: true;
+}
+
+.jfx-button > .jfx-rippler {
+    -jfx-rippler-disabled: true;
+}
+
+/* show a static pressed tint within each button's background shape */
+.jfx-button:armed > .jfx-rippler {
+    -fx-background-color: rgba(0, 0, 0, 0.16);
+    -fx-background-radius: inherit;
+    -fx-background-insets: inherit;
+}
+
+.jfx-button:hover, .jfx-button:focus-visible {
+    -fx-background-color: derive(-bs-color-gray-2, -10%);
+}
+
+.action-button:hover, .action-button:focus-visible {
+    -fx-background-color: derive(-bs-color-primary-dark, -10%);
+}
+
+.action-button {
+    -bs-color-primary-dark: #1d4ed8;
+    -fx-background-color: -bs-color-primary-dark;
+    -fx-text-fill: -bs-background-color;
+}
+
+.action-button.compact-button, .compact-button  {
+    -fx-padding: 0 15 0 15;
+}
+
+.table-cell .jfx-button {
+    -fx-padding: 0 7 0 7;
+}
+
+.tiny-button,
+.action-button.tiny-button {
+    -fx-font-size: 0.769em;
+    -fx-pref-height: 20;
+    -fx-padding: 3 8 3 8;
+    -fx-border-radius: 5;
+}
+
+.text-button {
+    -fx-background-color: transparent;
+    -fx-underline: true;
+    -fx-padding: 0 10 0 10;
+    -fx-pref-height: 28;
+    -fx-min-height: -fx-pref-height;
+}
+
+.text-button:hover {
+    -fx-text-fill: -bs-text-color;
+    -fx-background-color: transparent;
+    -fx-underline: false;
+}
+
+.jfx-checkbox {
+    -jfx-checked-color: -bs-color-primary;
+    -fx-font-size: 0.692em;
+}
+
+.jfx-check-box {
+    -jfx-checked-color: -bs-control-accent;
+}
+
+.jfx-radio-button {
+    -jfx-selected-color: -bs-control-accent;
+}
+
+.jfx-check-box .box,
+.jfx-check-box:indeterminate .box,
+.jfx-check-box:indeterminate:selected .box {
+    -fx-border-radius: 0;
+    -fx-border-width: 1;
+    -fx-pref-width: 12;
+    -fx-pref-height: 12;
+}
+
+.jfx-check-box .mark,
+.jfx-check-box .indeterminate-mark {
+    -fx-border-radius: 0;
+    -fx-border-width: 1;
+}
+
+.jfx-combo-box, .jfx-text-field, .jfx-text-area, .jfx-password-field, .toggle-button-no-slider {
+    -fx-padding: 7 14 7 14;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-border-color: transparent;
+}
+
+.jfx-combo-box {
+    -fx-background-color: -bs-color-background-form-field;
+}
+
+.input-line, .input-focused-line {
+    -fx-background-color: transparent;
+    visibility: hidden;
+    -fx-max-height: 0;
+}
+
+.jfx-text-field {
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-background-color: -bs-color-background-form-field;
+}
+
+.jfx-text-field.label-float .prompt-container {
+    -fx-translate-y: 0px;
+}
+
+.jfx-text-field.filled.label-float .prompt-container,
+.jfx-text-field.label-float:focused .prompt-container,
+.jfx-combo-box.filled.label-float .prompt-container,
+.jfx-combo-box.label-float:focused .prompt-container,
+.jfx-password-field.filled.label-float .prompt-container,
+.jfx-password-field.label-float:focused .prompt-container {
+    -fx-translate-x: -14px;
+    -fx-translate-y: -5.5px;
+}
+
+.jfx-combo-box .arrow-button {
+    -fx-background-radius: 0 8 8 0;
+    -fx-border-radius: 0 8 8 0;
+    -fx-padding: 0 0 0 10;
+}
+
+.jfx-combo-box:hover {
+    -fx-cursor: hand;
+}
+
+.jfx-combo-box:editable:hover {
+    -fx-cursor: null;
+}
+
+.jfx-combo-box .arrow-button:hover {
+    -fx-cursor: hand;
+}
+
+.jfx-combo-box > .list-cell {
+    -fx-text-fill: -bs-text-color;
+    -fx-font-family: "IBM Plex Sans Medium";
+}
+
+/* TODO: otherwise combo box with "odd" class is opacity 0.4? */
+.jfx-combo-box > .list-cell:odd, .jfx-combo-box > .list-cell:even {
+    -fx-opacity: 1.0;
+}
+
+.jfx-combo-box > .list-cell,
+.jfx-combo-box > .text-field {
+    -fx-padding: 0 !important;
+}
+
+.jfx-combo-box > .arrow-button > .arrow {
+    -fx-background-color: null;
+    -fx-border-color: -bs-color-gray-line;
+    -fx-shape: "M 0 0 l 3.5 4 l 3.5 -4";
+}
+
+/* filter inputs are pills like the filter toggles */
+.filter-pill {
+    -fx-padding: 5 14 5 14;
+    -fx-background-radius: 999;
+    -fx-border-radius: 999;
+}
+
+.filter-pill > .arrow-button {
+    -fx-background-radius: 0 999 999 0;
+    -fx-border-radius: 0 999 999 0;
+}
+
+.filter-pill.jfx-text-field {
+    -fx-padding: 5 14 5 36; /* room for the search icon */
+}
+
+.filter-pill > .filter-icon {
+    -fx-fill: -bs-rd-font-lighter;
+}
+
+/* Context menus: rounded card with a soft hover tint on items */
+.context-menu {
+    -fx-min-width: 190;
+    -fx-padding: 5;
+    -fx-background-color: -bs-context-menu-background;
+    -fx-background-insets: 0;
+    -fx-background-radius: 9;
+    -fx-border-color: -bs-color-border-form-field;
+    -fx-border-width: 1;
+    -fx-border-radius: 9;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.35), 35, 0, 0, 10);
+}
+
+.context-menu .menu-item {
+    -fx-padding: 8 10;
+    -fx-background-radius: 6;
+}
+
+.context-menu .menu-item .label {
+    -fx-text-fill: -bs-text-color;
+    -fx-font-size: 13.5;
+}
+
+.context-menu .menu-item:focused {
+    -fx-background-color: -bs-context-menu-hover;
+}
+
+.context-menu .menu-item,
+.context-menu .menu-item * {
+    -fx-cursor: hand;
+}
+
+.context-menu .menu-item:disabled,
+.context-menu .menu-item:disabled * {
+    -fx-cursor: default;
+}
+
+.context-menu .separator {
+    -fx-padding: 4;
+}
+
+.context-menu .separator .line {
+    -fx-border-color: -bs-color-gray-1;
+    -fx-border-width: 1 0 0 0;
+}
+
+.combo-box-popup {
+    -fx-background-color: -bs-color-background-pane;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-padding: 5;
+}
+
+.combo-box-popup .scroll-pane {
+    -fx-background-color: -bs-color-background-pane;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-padding: 5;
+}
+
+.combo-box-popup > .list-view {
+    -fx-background-color: -bs-color-background-pane;
+    -fx-border-color: -bs-color-border-form-field;
+    -fx-translate-y: 4;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-padding: 5;
+}
+
+/* Hide scroll bar end buttons, otherwise showing as small tick marks; side padding keeps the bar's breadth */
+.combo-box-popup .scroll-bar:vertical .increment-button,
+.combo-box-popup .scroll-bar:vertical .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0 5 0 5;
+}
+
+.combo-box-popup .scroll-bar:horizontal .increment-button,
+.combo-box-popup .scroll-bar:horizontal .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 5 0 5 0;
+}
+
+.combo-box-popup .scroll-bar:vertical .increment-arrow,
+.combo-box-popup .scroll-bar:vertical .decrement-arrow,
+.combo-box-popup .scroll-bar:horizontal .increment-arrow,
+.combo-box-popup .scroll-bar:horizontal .decrement-arrow {
+    -fx-shape: null;
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+/* Rounds the first and last list cells to create full round illusion */
+.combo-box-popup .list-cell:first-child {
+    -fx-background-radius: 8 8 0 0;
+}
+.combo-box-popup .list-cell:last-child {
+    -fx-background-radius: 0 0 8 8;
+}
+
+.combo-box-popup .list-cell:hover {
+    -fx-background-radius: 8;
+}
+
+/* Hand over every node the pointer can land on inside the popup: the list-view chain, each cell, AND
+   every node the cell factory puts in a cell (label/text, currency icon, offer pill). macOS does not
+   reliably resolve the cursor from an ancestor, so the picked node itself must carry it. Never set it
+   on the popup root - that breaks cursor resolution for the whole popup. */
+.combo-box-popup > .list-view,
+.combo-box-popup > .list-view > .virtual-flow,
+.combo-box-popup > .list-view > .virtual-flow > .clipped-container,
+.combo-box-popup > .list-view > .virtual-flow > .clipped-container > .sheet,
+.combo-box-popup .list-cell,
+.combo-box-popup .list-cell * {
+    -fx-cursor: hand;
+}
+
+.combo-box-popup .scroll-bar,
+.combo-box-popup .scroll-bar * {
+    -fx-cursor: default;
+}
+
+/* Modena's popup cell padding at descendant scope (so the skin's off-sheet measuring cells match
+   rendered cells and the control width fits the popup exactly), plus right breathing room for rows. */
+.combo-box-popup .list-cell {
+    -fx-padding: 4 8 4 5;
+}
+
+/* Nav price pulldown rows keep modena's flush right edge. */
+#price-feed-combo .combo-box-popup .list-cell {
+    -fx-padding: 4 0 4 5;
+}
+
+/* Selected row: soft tint pill only, no blue accent edge. */
+.combo-box-popup > .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell:filled:selected,
+.combo-box-popup > .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell:filled:selected:hover {
+    -fx-background: -bs-combo-popup-selected;
+    -fx-background-color: -bs-combo-popup-selected;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+}
+
+.combo-box-popup > .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell:filled:hover {
+    -fx-background: -bs-combo-popup-hover;
+    -fx-background-color: -bs-combo-popup-hover;
+    -fx-background-radius: 8;
+}
+
+
+/* list view */
+.list-view .list-cell {
+    -fx-background-color: -bs-background-color;
+}
+.list-view .list-cell:odd {
+    -fx-background-color: derive(-bs-background-color, -5%);
+}
+.list-view .list-cell:even {
+    -fx-background-color: derive(-bs-background-color, 5%);
+}
+.list-view .list-cell:hover {
+    -fx-background: -bs-combo-popup-hover;
+    -fx-background-color: -bs-combo-popup-hover;
+}
+.list-view .list-cell:selected,
+.table-view .table-cell:selected {
+    -fx-background: -fx-accent;
+    -fx-background-color: -fx-selection-bar;
+}
+
+.number-column.table-cell {
+    -fx-background-color: -bs-background-color;
+}
+
+/* keyboard focus ring for icon controls made focusable for accessibility */
+.a11y-focusable:focus-visible {
+    -fx-effect: dropshadow(gaussian, -bs-color-primary, 6, 0.5, 0, 0);
+}
+
+.list-view:focused,
+.tree-view:focused,
+.table-view:focused,
+.tree-table-view:focused,
+.table-view:focused,
+tree-table-view:focused {
+    -fx-background-insets: 0;
+}
+.list-view:focused {
+    -fx-background-color: -bs-color-primary;
+    -fx-background-insets: 0;
+}
+
+/* Selected rows */
+.list-view:focused > .virtual-flow > .clipped-container > .sheet > .list-cell:filled:selected,
+.tree-view:focused > .virtual-flow > .clipped-container > .sheet > .tree-cell:filled:selected,
+.table-view:focused > .virtual-flow > .clipped-container > .sheet > .table-row-cell:filled:selected,
+.tree-table-view:focused > .virtual-flow > .clipped-container > .sheet > .tree-table-row-cell:filled:selected,
+.table-view:focused > .virtual-flow > .clipped-container > .sheet > .table-row-cell .table-cell:selected,
+.tree-table-view:focused > .virtual-flow > .clipped-container > .sheet > .tree-table-row-cell .tree-table-cell:selected {
+    -fx-background-insets: 0;
+}
+
+/* Selected when control is not focused */
+.list-cell:filled:selected,
+.tree-cell:filled:selected,
+.table-row-cell:filled:selected,
+.tree-table-row-cell:filled:selected,
+.table-row-cell:filled > .table-cell:selected,
+.tree-table-row-cell:filled > .tree-table-cell:selected {
+    -fx-background-insets: 0;
+}
+
+/* preferences currency lists */
+.list-view.preferences-currency-list,
+.list-view.preferences-currency-list:focused {
+    -fx-background-color: -bs-background-color;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+    -fx-border-color: -bs-color-border-form-field;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-padding: 4;
+}
+
+.list-view.preferences-currency-list:focused {
+    -fx-border-color: -bs-color-primary;
+}
+
+.list-view.preferences-currency-list .list-cell {
+    /* keep long names from pushing the remove button outside the viewport */
+    -fx-pref-width: 0;
+    -fx-padding: 7 10 7 10;
+    -fx-background-radius: 4;
+}
+
+.preferences-currency-list .preferences-currency-remove {
+    -fx-opacity: 0;
+    -fx-padding: 0;
+    -fx-min-width: 24;
+    -fx-max-width: 24;
+    -fx-min-height: 24;
+    -fx-max-height: 24;
+}
+
+.preferences-currency-list .list-cell:hover .preferences-currency-remove,
+.preferences-currency-list .preferences-currency-remove:focused {
+    -fx-opacity: 1;
+}
+
+/* combo box list view */
+.combo-box .list-view .list-cell:odd {
+    -fx-background-color: -bs-color-background-pane;
+}
+.combo-box .list-view .list-cell:even {
+    -fx-background-color: -bs-color-background-pane;
+}
+
+.jfx-text-field-top-label {
+    -fx-text-fill: -bs-color-gray-dim;
+}
+
+.jfx-text-field:readonly, .hyperlink-with-icon {
+    -fx-background-color: -bs-color-background-form-field-readonly;
+}
+
+.jfx-text-field:readonly > .input-line {
+    -fx-background-color: transparent;
+}
+
+.jfx-text-field:readonly > .input-focused-line {
+    -fx-background-color: transparent;
+}
+
+.jfx-text-field:disabled > .input-line {
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+}
+
+.jfx-text-field:disabled > .input-focused-line {
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+}
+
+#info-field {
+    -fx-prompt-text-fill: -bs-text-color;
+}
+
+.jfx-password-field {
+    -fx-background-color: -bs-color-background-form-field;
+}
+
+.jfx-password-field > .input-line {
+    -fx-translate-x: -0.333333em;
+}
+
+.jfx-combo-box:error,
+.jfx-text-field:error {
+    -fx-text-fill: -bs-rd-error-red;
+}
+
+.jfx-text-field .error-label, .jfx-password-field .error-label, .jfx-text-area .error-label {
+    -fx-text-fill: -bs-rd-error-red;
+    -fx-font-size: 0.692em;
+    -fx-padding: -0.5em 0 0 0;
+}
+
+.jfx-text-field .error-icon, .jfx-password-field .error-icon, .jfx-text-area .error-icon {
+    -fx-text-fill: -bs-rd-error-red;
+    -fx-font-size: 1em;
+}
+
+/* informational note below an input, matching the error label's rendered size but neutral */
+.field-info-label {
+    -fx-text-fill: -bs-rd-font-light;
+    -fx-font-size: 0.962em;
+}
+
+.offer-input {
+    -fx-background-color: -bs-color-background-form-field;
+    -fx-border-color: -bs-color-border-form-field;
+    -fx-pref-height: 43;
+    -fx-pref-width: 310;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-alignment: center;
+}
+
+.offer-input:hover {
+    -fx-border-color: -bs-color-gray-4;
+}
+
+.offer-input:focused {
+    -fx-border-color: -bs-color-primary;
+}
+
+.offer-input:error {
+    -fx-border-color: -bs-rd-error-red;
+}
+
+.offer-input .text-field {
+    -fx-alignment: center-right;
+    -fx-pref-height: 44;
+    -fx-font-size: 1.385em;
+    -fx-background-radius: 8 0 0 8;
+    -fx-border-radius: 8 0 0 8;
+    -fx-background-color: -bs-color-background-form-field;
+    /* pin insets so modena's :focused insets don't bleed the fill over the box border */
+    -fx-background-insets: 0;
+    -fx-border-color: transparent;
+}
+
+.offer-input > .input-label {
+    -fx-font-size: 0.769em;
+    -fx-font-family: "IBM Plex Sans Medium";
+    -fx-text-fill: -bs-color-gray-6;
+    -fx-min-width: 45;
+    -fx-padding: 8;
+    -fx-alignment: center;
+    -fx-background-radius: 999;
+    -fx-border-radius: 999;
+    -fx-background-color: -bs-color-gray-aaa;
+}
+
+.offer-input .icon {
+    -fx-padding: 10;
+}
+
+.offer-input-readonly {
+    -fx-background-color: -bs-color-gray-1;
+    -fx-border-width: 0;
+    -fx-pref-width: 300;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+}
+
+.offer-input-readonly .text-field {
+    -fx-alignment: center-right;
+    -fx-font-size: 1em;
+    -fx-background-color: -bs-color-gray-1;
+    -fx-border-width: 0;
+}
+
+.offer-input-readonly .text-field > .input-line {
+    -fx-background-color: transparent;
+}
+
+.offer-input-readonly > .input-label {
+    -fx-font-size: 0.769em;
+    -fx-font-family: "IBM Plex Sans Medium";
+    -fx-text-fill: -bs-color-gray-6;
+    -fx-min-width: 30;
+    -fx-padding: 8;
+    -fx-alignment: center;
+}
+
+.offer-input-readonly .icon {
+    -fx-padding: 3;
+}
+
+.jfx-badge .badge-pane {
+    -fx-background-color: -bs-red;
+    -fx-background-radius: 15;
+    -fx-pref-width: 15;
+    -fx-pref-height: 15;
+}
+
+.jfx-badge.new .badge-pane {
+    -fx-pref-width: 30;
+}
+
+.jfx-badge.auto-conf .badge-pane {
+    -fx-background-color: -vey-orange;
+    -fx-pref-width: -1;
+    -fx-padding: -1 10 0 10;
+}
+
+.jfx-badge .badge-pane .label {
+    -fx-font-weight: bold;
+    -fx-font-size: 0.692em;
+    -fx-text-fill: -bs-background-color;
+}
+
+.jfx-badge {
+    -fx-padding: -2 0 0 0;
+    -fx-border-insets: 0 0 0 0;
+}
+
+.pill-toggle-button {
+    -bs-pill-toggle-color: -bs-color-primary;
+    -fx-background-color: transparent;
+    -fx-padding: 6;
+    -fx-graphic-text-gap: 8;
+    -fx-alignment: center-left;
+    -fx-text-fill: -bs-rd-font-dark-gray;
+    -fx-cursor: hand;
+}
+
+.pill-toggle-button:disabled {
+    -fx-opacity: 0.4;
+}
+
+.pill-toggle-track {
+    -fx-min-width: 32;
+    -fx-pref-width: 32;
+    -fx-max-width: 32;
+    -fx-min-height: 18;
+    -fx-pref-height: 18;
+    -fx-max-height: 18;
+    -fx-background-color: -bs-color-gray-2;
+    -fx-background-radius: 9;
+}
+
+.pill-toggle-selected-track {
+    -fx-background-color: -bs-pill-toggle-color;
+    -fx-background-radius: 9;
+}
+
+.pill-toggle-thumb {
+    -fx-min-width: 14;
+    -fx-pref-width: 14;
+    -fx-max-width: 14;
+    -fx-min-height: 14;
+    -fx-pref-height: 14;
+    -fx-max-height: 14;
+    -fx-background-color: white;
+    -fx-background-radius: 7;
+}
+
+.pill-toggle-button:hover .pill-toggle-track {
+    -fx-background-color: derive(-bs-color-gray-2, -6%);
+}
+
+.pill-toggle-button:hover .pill-toggle-selected-track {
+    -fx-background-color: derive(-bs-pill-toggle-color, -6%);
+}
+
+.pill-toggle-button:focus-visible .pill-toggle-track {
+    -fx-border-color: -bs-hero-primary;
+    -fx-border-width: 1.5;
+    -fx-border-insets: -3;
+    -fx-border-radius: 12;
+}
+
+.pill-toggle-button:armed .pill-toggle-thumb {
+    -fx-scale-x: 0.94;
+    -fx-scale-y: 0.94;
+}
+
+.jfx-text-area {
+    -fx-background-color: -bs-color-background-form-field;
+    -fx-padding: 9 9 9 9;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+}
+
+.jfx-text-area:readonly {
+    -fx-background-color: transparent;
+}
+
+.jfx-text-area > .input-line {
+    -fx-translate-x: -0.333333em;
+}
+
+.text-area .viewport {
+    -fx-background-color: transparent;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+}
+
+.wallet-seed-words {
+    -fx-font-family: "IBM Plex Mono";
+}
+
+.wallet-seed-words .content,
+.wallet-seed-words:focused .content {
+    -fx-padding: 12 6;
+}
+
+.jfx-date-picker {
+    -jfx-default-color: -bs-color-primary;
+}
+
+.jfx-date-picker {
+    -fx-padding: 0.333333em 0em 0.333333em 0em;
+}
+
+.jfx-date-picker .jfx-text-field .jfx-text-area > .input-line {
+    -fx-translate-x: 0em;
+    -fx-background-color: transparent;
+}
+
+.jfx-date-picker .jfx-text-field .jfx-text-area > .input-focused-line {
+    -fx-translate-x: 0em;
+    -fx-background-color: transparent;
+}
+
+.jfx-date-picker > .arrow-button > .arrow {
+    -fx-shape: "M320 384h128v128h-128zM512 384h128v128h-128zM704 384h128v128h-128zM128 768h128v128h-128zM320 768h128v128h-128zM512 768h128v128h-128zM320 576h128v128h-128zM512 576h128v128h-128zM704 576h128v128h-128zM128 576h128v128h-128zM832 0v64h-128v-64h-448v64h-128v-64h-128v1024h960v-1024h-128zM896 960h-832v-704h832v704z";
+    -fx-background-color: -jfx-default-color;
+    -fx-background-insets: 0;
+    -fx-padding: 10;
+}
+
+.jfx-date-picker > .arrow-button > .jfx-svg-glyph {
+    -fx-background-color: -jfx-default-color;
+}
+
+/* calendar popup of date pickers, matching the app surfaces in both themes */
+.date-picker-popup {
+    -fx-background-color: -bs-color-gray-3, -bs-color-gray-0;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 8, 7;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.3), 16, 0, 0, 4);
+}
+
+.date-picker-popup > .month-year-pane {
+    -fx-background-color: transparent;
+    -fx-padding: 8 8 2 8;
+}
+
+.date-picker-popup .spinner .button {
+    -fx-background-color: transparent;
+}
+
+.date-picker-popup .spinner .left-arrow,
+.date-picker-popup .spinner .right-arrow {
+    -fx-background-color: -bs-color-gray-6;
+}
+
+.date-picker-popup .spinner .button:hover .left-arrow,
+.date-picker-popup .spinner .button:hover .right-arrow {
+    -fx-background-color: -bs-color-primary;
+}
+
+.date-picker-popup .spinner .label {
+    -fx-text-fill: -bs-rd-font-dark;
+}
+
+.date-picker-popup .calendar-grid {
+    -fx-background-color: transparent;
+    -fx-padding: 6;
+}
+
+.date-picker-popup .day-name-cell {
+    -fx-text-fill: -bs-color-gray-6;
+}
+
+.date-picker-popup .day-cell {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6;
+    -fx-border-color: transparent;
+    -fx-text-fill: -bs-rd-font-dark;
+    -fx-cursor: hand;
+}
+
+.date-picker-popup .day-cell:hover {
+    -fx-background-color: -bs-color-gray-1;
+}
+
+.date-picker-popup .day-cell.today {
+    -fx-border-color: -bs-color-primary;
+    -fx-border-radius: 6;
+}
+
+.date-picker-popup .day-cell.selected {
+    -fx-background-color: rgba(28, 96, 220, 0.12);
+    -fx-text-fill: -bs-color-primary;
+    -fx-font-family: "IBM Plex Sans Medium";
+}
+
+.date-picker-popup .day-cell.previous-month,
+.date-picker-popup .day-cell.next-month {
+    -fx-text-fill: -bs-color-gray-4;
+}
+
+/* calendar icon opening the popup from a text field (GUIUtil.wrapWithCalendarPicker) */
+.calendar-picker-icon {
+    -fx-fill: -bs-login-prompt-text;
+}
+
+.calendar-picker-button:hover .calendar-picker-icon {
+    -fx-fill: -bs-color-primary;
+}
+
+.scroll-bar {
+    -fx-background-color: -bs-background-color;
+    -fx-background-radius: 0;
+}
+
+.scroll-bar:horizontal .track,
+.scroll-bar:vertical .track {
+    -fx-background-color: -bs-color-background-pane;
+    -fx-border-color: -bs-color-background-pane;
+    -fx-background-radius: 0;
+}
+
+.scroll-bar:vertical .track-background,
+.scroll-bar:horizontal .track-background {
+    -fx-background-color: -bs-color-background-pane;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+}
+
+.scroll-bar:horizontal .thumb {
+    -fx-background-color: -bs-color-gray-2;
+    -fx-background-insets: 2 0 2 0;
+    -fx-background-radius: 3;
+}
+
+.scroll-bar:vertical .thumb {
+    -fx-background-color: -bs-color-gray-2;
+    -fx-background-insets: 0 2 0 2;
+    -fx-background-radius: 3;
+}
+
+.scroll-bar:horizontal .thumb:hover,
+.scroll-bar:vertical .thumb:hover {
+    -fx-background-color: -bs-color-gray-ccc;
+}
+
+.scroll-bar:horizontal .thumb:pressed,
+.scroll-bar:vertical .thumb:pressed {
+    -fx-background-color: -bs-color-gray-ddd;
+}
+
+/* Hide scroll bar end buttons, otherwise showing as small tick marks; side padding keeps the bar's breadth */
+.scroll-bar:vertical .increment-button,
+.scroll-bar:vertical .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0 5 0 5;
+}
+
+.scroll-bar:horizontal .increment-button,
+.scroll-bar:horizontal .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 5 0 5 0;
+}
+
+.scroll-bar:horizontal .increment-arrow,
+.scroll-bar:vertical .increment-arrow,
+.scroll-bar:horizontal .decrement-arrow,
+.scroll-bar:vertical .decrement-arrow {
+    -fx-shape: null;
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.scroll-bar:vertical:focused,
+.scroll-bar:horizontal:focused {
+    -fx-background-color: -bs-color-background-pane;
+}
+
+/* Behavior */
+.show-hand {
+    -fx-cursor: hand;
+}
+
+.hide-focus {
+    -fx-focus-color: transparent;
+}
+
+/* Font */
+.very-small-text {
+    -fx-font-size: 0.692em;
+}
+
+.small-text {
+    -fx-font-size: 0.769em;
+}
+
+.medium-text {
+    -fx-font-size: 0.846em;
+}
+
+.normal-text {
+    -fx-font-size: 0.923em;
+}
+
+.default-text {
+    -fx-font-size: 13;
+}
+
+.bold-text,
+.bold-text .text {
+    -fx-font-weight: bold;
+}
+
+/* Splash */
+#splash {
+    -fx-background-color: -bs-background-color;
+}
+
+/* tinted while the first-run wizard is showing so its card reads as a floating panel */
+#splash.startup-wizard-backdrop {
+    -fx-background-color: -bs-wizard-backdrop;
+}
+
+/* startup sync progress: slim flat pill in the hero accent */
+.splash-progress {
+    -fx-indeterminate-bar-length: 120;
+    -fx-indeterminate-bar-escape: true;
+    -fx-indeterminate-bar-flip: true;
+    -fx-indeterminate-bar-animation-time: 1.8;
+}
+
+.splash-progress > .track {
+    -fx-background-color: -bs-progress-bar-track;
+    -fx-background-insets: 0;
+    -fx-background-radius: 3;
+}
+
+.splash-progress > .bar {
+    -fx-background-color: -bs-hero-primary;
+    -fx-background-insets: 0;
+    -fx-background-radius: 3;
+    -fx-padding: 3;
+}
+
+/* soft glow that sweeps beyond the track edges while progress is unknown */
+.splash-progress:indeterminate > .bar {
+    -fx-background-color: linear-gradient(to right, transparent, -bs-hero-primary 35%, -bs-hero-primary 65%, transparent);
+}
+
+/* Main UI */
+#base-content-container {
+    -fx-background-color: -bs-color-gray-background;
+}
+
+.content-pane {
+    -fx-background-color: linear-gradient(-bs-content-pane-bg-top 0%, -bs-content-pane-bg-bottom 100%);
+}
+
+/* Top gap below the nav applies to the outer content container only, not the nested
+   content grids, whose own padding would otherwise be overridden by this rule. */
+#application-container > .content-pane {
+    -fx-padding: 17 0 0 0;
+}
+
+#footer-pane {
+    -fx-background-color: -bs-footer-pane-background;
+    -fx-font-size: 0.923em;
+    -fx-text-fill: -bs-footer-pane-text;
+}
+
+#footer-pane-line {
+    -fx-background: -bs-footer-pane-line;
+}
+
+#headline-label {
+    -fx-font-weight: bold;
+    -fx-font-size: 1.385em;
+}
+
+/* Main navigation */
+.top-navigation {
+    -fx-background-color: -bs-rd-nav-background;
+    -fx-border-width: 0 0 1 0;
+    -fx-border-color: -bs-rd-nav-bar-edge;
+    -fx-background-radius: 0;
+    -fx-border-radius: 0;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.12), 8, 0, 0, 2);
+}
+
+.top-navigation .separator:vertical .line {
+    -fx-border-color: transparent transparent transparent transparent;
+    -fx-border-width: 1;
+    -fx-border-insets: 0 0 0 1;
+}
+
+.nav-logo {
+    -fx-max-width: 172;
+    -fx-min-width: 155;
+}
+
+.nav-primary {
+    -fx-background-color: -bs-rd-nav-primary-background;
+    -fx-border-width: 0 0 0 0;
+    -fx-border-color: -bs-rd-nav-primary-border;
+    -fx-background-radius: 999;
+    -fx-border-radius: 999;
+    -fx-padding: 7 0 7 20;
+}
+
+.nav-secondary {
+    -fx-padding: 0 3 0 0;
+}
+
+.portfolio-header,
+.funds-header,
+.support-header {
+    -fx-background-color: -bs-color-gray-background;
+    -fx-border-color: transparent transparent -bs-rd-tab-border transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.portfolio-header .jfx-tab-pane .tab-header-background,
+.funds-header .jfx-tab-pane .tab-header-background,
+.support-header .jfx-tab-pane .tab-header-background {
+    -fx-border-width: 0;
+}
+
+.portfolio-header .jfx-tab-pane .tab-header-area .tab-down-button,
+.funds-header .jfx-tab-pane .tab-header-area .tab-down-button,
+.support-header .jfx-tab-pane .tab-header-area .tab-down-button {
+    -fx-background-color: -bs-rd-font-light;
+}
+
+.portfolio-header-controls,
+.funds-header-controls,
+.support-header-controls {
+    -fx-padding: 0 0 0 15;
+}
+
+.portfolio-header-controls .jfx-text-field,
+.funds-header-controls .jfx-text-field,
+.support-header-controls .jfx-text-field {
+    -fx-padding: 5 12 5 34; /* room for the search icon */
+}
+
+.portfolio-header-separator,
+.funds-header-separator,
+.support-header-separator {
+    -fx-padding: 0 12;
+}
+
+.nav-separator {
+    -fx-max-width: 1;
+    -fx-min-width: 1;
+    -fx-border-color: transparent transparent transparent -bs-rd-separator-dark;
+    -fx-border-width: 1;
+    -fx-border-insets: 0 0 0 1;
+}
+
+.nav-spacer {
+    -fx-max-width: 10;
+    -fx-min-width: 10;
+}
+
+
+.jfx-badge > .nav-button,
+.jfx-badge > .nav-secondary-button,
+.nav-notification > .nav-button,
+.nav-notification > .nav-secondary-button {
+    -fx-translate-y: 1;
+}
+
+.nav-button {
+    -fx-cursor: hand;
+    -fx-background-color: transparent;
+    -fx-background-insets: 0; /* pin single-fill pill; modena's focus-dependent insets shift its height */
+    -fx-padding: 7 15;
+    -fx-background-radius: 999;
+    -fx-border-radius: 999;
+}
+
+.trade-update-dot,
+.support-update-dot {
+    -fx-fill: -bs-red;
+}
+
+.nav-unread-dot,
+.tab-unread-dot {
+    -fx-fill: -bs-red;
+    -fx-stroke: -bs-rd-nav-unread-dot-stroke;
+    -fx-stroke-width: 1.5;
+}
+
+.tab-unread-dot {
+    -fx-stroke: -bs-color-gray-background;
+}
+
+.nav-primary .nav-unread-dot {
+    -fx-translate-x: 4;
+    -fx-translate-y: -4;
+}
+
+.nav-count-badge {
+    -fx-font-size: 10px;
+    -fx-font-family: "IBM Plex Sans";
+    -fx-font-weight: bold;
+    -fx-min-width: 17;
+    -fx-min-height: 17;
+    -fx-max-height: 17;
+    -fx-padding: 0 4 0 4;
+    -fx-alignment: center;
+    -fx-text-fill: white;
+    -fx-background-color: -bs-rd-nav-unread-dot-stroke, -bs-rd-nav-badge-neutral;
+    -fx-background-insets: 0, 1.5;
+    -fx-background-radius: 999;
+}
+
+.nav-count-badge:unread {
+    -fx-background-color: -bs-rd-nav-unread-dot-stroke, -bs-red;
+}
+
+.nav-secondary .nav-unread-dot {
+    -fx-stroke: -bs-content-pane-bg-top;
+}
+
+.nav-button .text {
+    -fx-font-size: 0.95em;
+    -fx-font-weight: 500;
+    -fx-fill: -bs-rd-nav-deselected;
+}
+
+.nav-button-japanese .text {
+    -fx-font-size: 1em;
+}
+
+.nav-button:selected {
+    -fx-background-color: -bs-background-color;
+    -fx-effect: dropshadow(gaussian, -bs-text-color-transparent, 4, 0, 0, 0, 2);
+}
+
+.top-navigation .nav-button:hover {
+    -fx-background-color: -bs-rd-nav-button-hover;
+}
+
+.nav-primary .nav-button:hover {
+    -fx-background-color: -bs-rd-nav-primary-button-hover;
+}
+
+.nav-button:selected .text {
+    -fx-fill: -bs-rd-nav-selected;
+}
+
+.nav-secondary-button {
+    -fx-cursor: hand;
+    -fx-background-color: transparent;
+    -fx-padding: 8 2 8 2;
+    -fx-border-insets: 0 12 1 12;
+    -fx-border-color: transparent;
+    -fx-border-width: 0 0 1px 0;
+}
+
+.nav-secondary-button .text {
+    -fx-font-size: 0.95em;
+    -fx-font-weight: 500;
+    -fx-fill: -bs-rd-nav-secondary-deselected;
+}
+
+.nav-secondary-button-japanese .text {
+    -fx-font-size: 1em;
+}
+
+.nav-secondary-button:selected {
+    -fx-border-color: transparent transparent -bs-rd-nav-secondary-selected transparent;
+    -fx-border-width: 0 0 1px 0;
+}
+
+.nav-secondary-button:hover {
+}
+
+.nav-secondary-button:selected .text {
+    -fx-fill: -bs-rd-nav-secondary-selected;
+}
+
+.nav-balance-box {
+    -fx-spacing: 1;
+}
+
+/* balance boxes navigate to their funds tab; hover pill drawn via insets to avoid layout shift */
+.nav-balance-box-clickable {
+    -fx-cursor: hand;
+}
+
+.nav-balance-box-clickable:hover {
+    -fx-background-color: -bs-rd-nav-button-hover;
+    -fx-background-insets: 10 -8 10 -8;
+    -fx-background-radius: 12;
+}
+
+.nav-balance-display {
+    -fx-alignment: center-left;
+    -fx-text-fill: -bs-rd-font-balance;
+    -fx-font-size: 1.04em;
+}
+
+.nav-price-balance {
+    -fx-background-color: -bs-rd-nav-background;
+    -fx-background-radius: 999;
+    -fx-border-radius: 999;
+    -fx-padding: 0 20 0 20;
+}
+
+.nav-price-balance .separator:vertical .line {
+    -fx-border-color: transparent transparent transparent -bs-rd-separator-dark;
+    -fx-border-width: 1;
+    -fx-border-insets: 0 0 0 1;
+}
+
+.nav-price-balance .jfx-combo-box {
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+    -fx-pref-width: 180;
+}
+
+.nav-price-balance .jfx-combo-box > .input-line {
+    -fx-pref-height: 0px;
+}
+
+.nav-balance-label {
+    -fx-font-size: 0.769em;
+    -fx-alignment: center-left;
+    -fx-text-fill: -bs-rd-font-balance-label;
+    -fx-padding: 0;
+}
+
+#nav-alert-label {
+    -fx-font-weight: bold;
+    -fx-alignment: center;
+    -fx-font-size: 0.846em;
+    -fx-text-fill: -bs-background-color;
+}
+
+.text-field {
+    -fx-prompt-text-fill: derive(-bs-prompt-text, -30%);
+}
+
+.login-password-field {
+    -fx-background-color: -bs-login-field-border, -fx-control-inner-background;
+    -fx-background-insets: 0, 1.5;
+    -fx-background-radius: 8, 6.5;
+    -fx-padding: 10 13 10 13;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+    -fx-prompt-text-fill: -bs-login-prompt-text;
+}
+
+.login-password-field:focused {
+    -fx-background-color: -bs-color-primary, -fx-control-inner-background;
+    -fx-background-insets: 0, 1.5;
+    -fx-background-radius: 8, 6.5;
+    -fx-effect: dropshadow(gaussian, -bs-login-field-focus-glow, 10, 0, 0, 0);
+}
+
+.login-password-field.validation-error,
+.login-password-field.validation-error:focused {
+    -fx-background-color: -bs-rd-error-red, -fx-control-inner-background;
+    -fx-effect: none;
+}
+
+/*******************************************************************************
+ *                                                                             *
+ * User agreement (startup wizard and TacWindow)                               *
+ *                                                                             *
+ ******************************************************************************/
+
+/* floating card framing the wizard pages and their modal-style footer */
+.wizard-card {
+    -fx-background-color: -bs-wizard-card-bg;
+    -fx-background-radius: 10;
+    -fx-border-color: -bs-color-gray-1;
+    -fx-border-radius: 10;
+    -fx-padding: 24 28 12 28;
+    -fx-effect: dropshadow(gaussian, -bs-wizard-card-shadow, 24, 0, 0, 6);
+}
+
+/* outline pulldowns like the wizard fields so they stand out from the card */
+.wizard-card .jfx-combo-box {
+    -fx-border-color: -bs-login-field-border;
+}
+
+.startup-wizard-footer-label {
+    -fx-font-size: 0.9em;
+    -fx-text-fill: -bs-color-gray-6;
+}
+
+/* multi-line counterpart of .login-password-field; the .text-area prefix outranks the
+   global .text-area rules that would otherwise re-add a square border and prompt color */
+.text-area.wizard-text-area {
+    -fx-background-color: -bs-login-field-border, -fx-control-inner-background;
+    -fx-background-insets: 0, 1.5;
+    -fx-background-radius: 8, 6.5;
+    -fx-border-color: transparent;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+    -fx-prompt-text-fill: -bs-login-prompt-text;
+}
+
+.text-area.wizard-text-area:focused {
+    -fx-background-color: -bs-color-primary, -fx-control-inner-background;
+    -fx-background-insets: 0, 1.5;
+    -fx-background-radius: 8, 6.5;
+    -fx-effect: dropshadow(gaussian, -bs-login-field-focus-glow, 10, 0, 0, 0);
+}
+
+.text-area.wizard-text-area.validation-error,
+.text-area.wizard-text-area.validation-error:focused {
+    -fx-background-color: -bs-rd-error-red, -fx-control-inner-background;
+    /* keep the square .text-area.validation-error border rule from adding a second border */
+    -fx-border-color: transparent;
+    -fx-effect: none;
+}
+
+.wizard-text-area .scroll-pane,
+.wizard-text-area .scroll-pane .viewport {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.wizard-text-area .scroll-pane .content {
+    -fx-background-color: transparent;
+    -fx-background-radius: 6.5;
+    -fx-padding: 6 10 6 10;
+}
+
+.tac-agreement-root {
+    -fx-background-color: transparent;
+}
+
+/* the card draws its own shadow; keep the light-mode popup shadow off the logo above it */
+.tac-agreement-root.popup-dropshadow {
+    -fx-effect: none;
+}
+
+/* styled like .wizard-card so both agreement surfaces share one look */
+.tac-agreement-window {
+    -fx-font-size: 0.9em;
+    -fx-background-color: -bs-wizard-card-bg;
+    -fx-background-radius: 10;
+    -fx-border-color: -bs-color-gray-1;
+    -fx-border-radius: 10;
+    -fx-effect: dropshadow(gaussian, -bs-wizard-card-shadow, 24, 0, 0, 6);
+}
+
+.tac-agreement-title-bar {
+    -fx-background-color: -bs-color-gray-0;
+    -fx-background-radius: 10 10 0 0;
+    -fx-min-height: 40;
+    -fx-pref-height: 40;
+    -fx-padding: 0 12 0 12;
+    -fx-border-color: transparent transparent -bs-rd-separator transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.tac-agreement-title {
+    -fx-font-size: 1.28em;
+    -fx-font-family: "IBM Plex Sans Medium";
+    -fx-text-fill: -bs-rd-font-dark;
+}
+
+.wizard-header-icon-box {
+    -fx-background-color: rgba(28, 96, 220, 0.10);
+    -fx-background-radius: 28;
+    -fx-min-height: 50;
+    -fx-pref-height: 50;
+    -fx-max-height: 50;
+}
+
+.wizard-header-icon {
+    -fx-fill: -bs-color-primary;
+}
+
+.wizard-header-title {
+    -fx-font-size: 1.18em;
+    -fx-font-family: "IBM Plex Sans Medium";
+    -fx-text-fill: -bs-color-primary;
+}
+
+.wizard-header-subtitle {
+    -fx-font-size: 0.92em;
+    -fx-text-fill: -bs-rd-font-dark;
+}
+
+.wizard-header-divider {
+    -fx-background-color: -bs-color-primary;
+    -fx-min-height: 1;
+    -fx-pref-height: 1;
+    -fx-max-height: 1;
+}
+
+.wizard-choice-card {
+    -fx-background-color: -bs-wizard-card-bg;
+    -fx-background-radius: 8;
+    -fx-border-color: -bs-color-gray-3;
+    -fx-border-radius: 8;
+    -fx-border-width: 1.5;
+    -fx-padding: 16 18 16 18;
+    -fx-cursor: hand;
+}
+
+.wizard-choice-card:hover,
+.wizard-choice-card:focused {
+    -fx-border-color: -bs-color-gray-4;
+}
+
+.wizard-choice-card:selected {
+    -fx-border-color: -bs-color-primary;
+    -fx-background-color: rgba(28, 96, 220, 0.06);
+}
+
+.wizard-choice-card:selected:focused {
+    -fx-effect: dropshadow(gaussian, -bs-login-field-focus-glow, 10, 0, 0, 0);
+}
+
+.wizard-choice-card-icon-box {
+    -fx-background-color: rgba(28, 96, 220, 0.08);
+    -fx-background-radius: 22;
+    -fx-min-width: 44;
+    -fx-pref-width: 44;
+    -fx-max-width: 44;
+    -fx-min-height: 44;
+    -fx-pref-height: 44;
+    -fx-max-height: 44;
+}
+
+.wizard-choice-card-icon,
+.wizard-choice-card-check {
+    -fx-fill: -bs-color-primary;
+}
+
+.wizard-choice-card-title {
+    -fx-font-size: 1.02em;
+    -fx-font-family: "IBM Plex Sans Medium";
+    -fx-text-fill: -bs-rd-font-dark;
+}
+
+.wizard-choice-card-badge {
+    -fx-background-color: rgba(28, 96, 220, 0.12);
+    -fx-background-radius: 9;
+    -fx-padding: 1 8 2 8;
+    -fx-font-size: 0.75em;
+    -fx-font-family: "IBM Plex Sans Medium";
+    -fx-text-fill: -bs-color-primary;
+}
+
+.wizard-choice-card-body {
+    -fx-font-size: 0.92em;
+    -fx-text-fill: -bs-color-gray-6;
+}
+
+.wizard-progress-dot {
+    -fx-background-color: -bs-color-gray-3;
+    -fx-background-radius: 4;
+    -fx-min-width: 8;
+    -fx-pref-width: 8;
+    -fx-max-width: 8;
+    -fx-min-height: 8;
+    -fx-pref-height: 8;
+    -fx-max-height: 8;
+}
+
+.wizard-progress-dot-active {
+    -fx-background-color: -bs-color-primary;
+}
+
+.wizard-search-icon {
+    -fx-fill: -bs-login-prompt-text;
+}
+
+/* the .list-view prefix outranks the theme rules that would re-add a square border */
+.list-view.wizard-currency-list,
+.list-view.wizard-currency-list:focused {
+    -fx-background-color: -bs-color-gray-0;
+    -fx-background-radius: 8;
+    -fx-background-insets: 0;
+    -fx-padding: 4;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.list-view.wizard-currency-list .list-cell,
+.list-view.wizard-currency-list .list-cell:odd,
+.list-view.wizard-currency-list .list-cell:even {
+    -fx-background-color: transparent;
+    -fx-background-radius: 6;
+    -fx-padding: 7 14 7 14;
+    -fx-text-fill: -bs-rd-font-dark;
+    -fx-cursor: hand;
+}
+
+.list-view.wizard-currency-list .list-cell:filled:hover {
+    -fx-background-color: -bs-color-gray-1;
+}
+
+.list-view.wizard-currency-list .list-cell:filled:selected,
+.list-view.wizard-currency-list .list-cell:filled:selected:hover {
+    -fx-background-color: rgba(28, 96, 220, 0.12);
+    -fx-text-fill: -bs-color-primary;
+    -fx-font-family: "IBM Plex Sans Medium";
+}
+
+.wizard-currency-list .scroll-bar,
+.wizard-currency-list .scroll-bar .track,
+.wizard-currency-list .scroll-bar .track-background,
+.wizard-currency-list .scroll-bar .increment-button,
+.wizard-currency-list .scroll-bar .decrement-button {
+    -fx-background-color: -bs-color-gray-0;
+    -fx-border-color: -bs-color-gray-0;
+}
+
+.wizard-currency-list .scroll-bar .thumb {
+    -fx-background-color: -bs-color-gray-3;
+}
+
+.wizard-currency-list .scroll-bar .thumb:hover {
+    -fx-background-color: -bs-color-gray-4;
+}
+
+.wizard-currency-list .scroll-bar .increment-arrow,
+.wizard-currency-list .scroll-bar .decrement-arrow {
+    -fx-background-color: -bs-color-gray-0;
+}
+
+.tac-agreement-risk-detail-row {
+    -fx-padding: 8 24 8 24;
+}
+
+.tac-agreement-risk-detail-icon-box {
+    -fx-background-color: rgba(28, 96, 220, 0.08);
+    -fx-background-radius: 22;
+    -fx-min-width: 44;
+    -fx-pref-width: 44;
+    -fx-max-width: 44;
+    -fx-min-height: 44;
+    -fx-pref-height: 44;
+    -fx-max-height: 44;
+}
+
+.tac-agreement-risk-detail-icon {
+    -fx-fill: -bs-color-primary;
+}
+
+.tac-agreement-risk-detail-title {
+    -fx-font-size: 0.98em;
+    -fx-font-family: "IBM Plex Sans Medium";
+    -fx-text-fill: -bs-rd-font-dark;
+}
+
+.tac-agreement-risk-detail-body {
+    -fx-font-size: 0.94em;
+    -fx-text-fill: -bs-rd-font-dark;
+}
+
+.tac-agreement-separator {
+    -fx-background-color: -bs-rd-separator;
+    -fx-min-height: 1;
+    -fx-pref-height: 1;
+    -fx-max-height: 1;
+}
+
+.tac-agreement-legal-scroll-pane {
+    -fx-background-color: -bs-color-gray-0;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+    -fx-padding: 0;
+}
+
+.tac-agreement-legal-scroll-pane .viewport {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+}
+
+.tac-agreement-legal-scroll-content {
+    -fx-background-color: transparent;
+    -fx-padding: 14 16 14 16;
+}
+
+.tac-agreement-legal-scroll-pane .scroll-bar,
+.tac-agreement-legal-scroll-pane .scroll-bar .track,
+.tac-agreement-legal-scroll-pane .scroll-bar .track-background,
+.tac-agreement-legal-scroll-pane .scroll-bar .increment-button,
+.tac-agreement-legal-scroll-pane .scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.tac-agreement-legal-scroll-pane .scroll-bar .thumb {
+    -fx-background-color: -bs-color-gray-3;
+}
+
+.tac-agreement-legal-scroll-pane .scroll-bar .thumb:hover {
+    -fx-background-color: -bs-color-gray-4;
+}
+
+.tac-agreement-legal-scroll-pane .scroll-bar .increment-arrow,
+.tac-agreement-legal-scroll-pane .scroll-bar .decrement-arrow {
+    -fx-background-color: transparent;
+}
+
+.tac-agreement-legal-section-number,
+.tac-agreement-legal-section-title {
+    -fx-font-family: "IBM Plex Sans Medium";
+    -fx-text-fill: -bs-rd-font-dark;
+}
+
+.tac-agreement-legal-section-number {
+    -fx-min-width: 18;
+    -fx-pref-width: 18;
+}
+
+.tac-agreement-legal-section-body {
+    -fx-line-spacing: 1;
+    -fx-text-fill: -bs-rd-font-dark;
+}
+
+.tac-agreement-acknowledgment {
+    -fx-background-color: rgba(28, 96, 220, 0.07);
+    -fx-background-radius: 4;
+    -fx-padding: 10 16 10 16;
+}
+
+.tac-agreement-acknowledgment-icon {
+    -fx-fill: -bs-color-primary;
+}
+
+.tac-agreement-acknowledgment-text {
+    -fx-text-fill: -bs-rd-font-dark;
+}
+
+.tac-agreement-footer-separator {
+    -fx-background-color: -bs-rd-separator;
+    -fx-min-height: 1;
+    -fx-pref-height: 1;
+    -fx-max-height: 1;
+}
+
+.tac-agreement-footer {
+    -fx-padding: 6 0 8 0;
+}
+
+.tac-agreement-secondary-button {
+    -fx-font-size: 0.9em;
+    -fx-pref-height: 34;
+    -fx-min-height: 34;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-border-color: -bs-color-gray-3;
+    -fx-border-width: 1;
+    -fx-padding: 0 18 0 18;
+    /* keep the pinned flat look on keyboard focus; the JFoenix overlay would tint from the text fill */
+    -jfx-disable-visual-focus: true;
+}
+
+.tac-agreement-secondary-button.tac-agreement-reject-button,
+.tac-agreement-secondary-button.tac-agreement-reject-button:hover,
+.tac-agreement-secondary-button.tac-agreement-reject-button:focused,
+.tac-agreement-secondary-button.tac-agreement-reject-button:armed,
+.tac-agreement-secondary-button.tac-agreement-reject-button:pressed {
+    -fx-text-fill: -bs-rd-error-red;
+    -fx-border-color: -bs-rd-error-red;
+    -fx-background-color: -bs-wizard-card-bg;
+}
+
+.tac-agreement-secondary-button.tac-agreement-back-button {
+    -fx-text-fill: -bs-rd-font-dark;
+    -fx-background-color: -bs-wizard-card-bg;
+}
+
+.action-button.tac-agreement-action-button {
+    -fx-font-size: 0.9em;
+    -fx-pref-height: 34;
+    -fx-min-height: 34;
+    -fx-background-radius: 6;
+    -fx-padding: 0 28 0 28;
+}
+
+.text-area {
+    -fx-prompt-text-fill: derive(-bs-prompt-text, -30%);
+}
+
+#label-url {
+    -fx-cursor: hand;
+    -fx-text-fill: -bs-color-blue-0;
+    -fx-underline: true;
+}
+
+/** Confirmation Indicator */
+.progress-indicator > .determinate-indicator > .indicator {
+    -fx-background-color: -fx-control-inner-background;
+    -fx-border-color: -fx-box-border;
+    -fx-border-width: 1;
+    -fx-padding: 0.166667em; /* 2px */
+}
+
+/*******************************************************************************
+ *                                                                             *
+ * Icons                                                                       *
+ *                                                                             *
+ ******************************************************************************/
+.icon, .icon:hover,
+.peer-info-icon, .peer-info-icon * {
+    -fx-cursor: hand;
+}
+
+.hidden-icon-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+    /* fixed square so the rounded hover background renders as a circle */
+    -fx-min-width: 32;
+    -fx-max-width: 32;
+    -fx-min-height: 32;
+    -fx-max-height: 32;
+}
+
+#icon-button {
+    -fx-cursor: hand;
+    -fx-background-color: transparent;
+}
+
+.chat-icon {
+    -fx-fill: transparent;
+    -fx-stroke: -bs-color-gray-6;
+    -fx-stroke-width: 1.35;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+.chat-icon-button, .chat-icon-button * {
+    -fx-cursor: hand;
+}
+.chat-badge:hover .chat-icon,
+.chat-icon-button:hover .chat-icon,
+.chat-icon-button:focus-visible .chat-icon {
+    -fx-stroke: -fx-accent;
+}
+
+.chat-badge .badge-pane,
+.chat-count {
+    -fx-background-color: -bs-red;
+    -fx-background-radius: 999;
+    -fx-min-width: 16;
+    -fx-pref-width: -1;
+    -fx-min-height: 16;
+    -fx-pref-height: 16;
+    -fx-max-height: 16;
+    -fx-padding: 0 3;
+    -fx-alignment: center;
+}
+.table-view .table-row-cell .table-cell .chat-badge .badge-pane .label,
+.chat-count {
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -bs-white;
+}
+.chat-badge .badge-pane {
+    -fx-min-width: 13;
+    -fx-min-height: 13;
+    -fx-pref-height: 13;
+    -fx-max-height: 13;
+    -fx-padding: 0 2;
+    -fx-border-color: -bs-color-background-row-even;
+    -fx-border-width: 1;
+    -fx-border-insets: -1;
+    -fx-border-radius: 999;
+}
+.chat-badge > Group {
+    -fx-translate-x: 7;
+    -fx-translate-y: -3;
+}
+.table-row-cell:odd .chat-badge .badge-pane {
+    -fx-border-color: -bs-color-background-row-odd;
+}
+.table-row-cell:filled:hover .chat-badge .badge-pane {
+    -fx-border-color: -bs-color-background-row-hover;
+}
+.table-row-cell:filled:selected .chat-badge .badge-pane {
+    -fx-border-color: -fx-selection-bar;
+}
+
+.copy-icon-disputes {
+    -fx-text-fill: -bs-background-color;
+}
+
+.copy-icon-disputes.label .glyph-icon {
+    -fx-fill: -bs-background-color;
+}
+
+.copy-icon:hover {
+    -fx-text-fill: -bs-text-color;
+}
+
+.transaction-address-copy .glyph-icon {
+    -fx-fill: -bs-color-gray-dim;
+}
+
+.transaction-address-copy:hover .glyph-icon,
+.transaction-address-copy:focused .glyph-icon {
+    -fx-fill: -fx-accent;
+}
+
+.received-funds-icon {
+    -fx-text-fill: -bs-green-soft;
+}
+
+.sent-funds-icon {
+    -fx-text-fill: -bs-red-soft;
+}
+
+.version {
+    -fx-text-fill: -bs-text-color;
+    -fx-underline: false;
+    -fx-cursor: null;
+}
+
+.version-new {
+    -fx-text-fill: -bs-rd-error-red;
+    -fx-underline: true;
+    -fx-cursor: hand;
+}
+
+.alert {
+    -fx-text-fill: -bs-rd-error-red;
+}
+
+.icon {
+    -fx-fill: -bs-text-color;
+}
+
+.opaque-icon {
+    -fx-fill: -bs-color-gray-bbb;
+    -fx-opacity: 1;
+}
+
+.opaque-icon-character {
+    -fx-font-size: 3em;
+    -fx-text-fill: -bs-color-gray-bbb;
+    -fx-padding: 24 2 0 2;
+}
+
+.opaque-icon-character.small {
+    -fx-font-size: 1em;
+    -fx-padding: 27 2 0 2;
+}
+
+.alert-icon {
+    -fx-fill: -bs-rd-error-red;
+    -fx-cursor: hand;
+}
+
+.close-icon {
+    -fx-fill: -bs-text-color;
+}
+
+.close-icon:hover {
+    -fx-fill: -fx-accent;
+}
+
+.tooltip-icon {
+    -fx-fill: -bs-text-color;
+}
+
+.link-icon {
+    -fx-fill: -bs-color-gray-ccc;
+}
+
+.link-icon:hover {
+    -fx-fill: -fx-accent;
+}
+
+/*******************************************************************************
+ *                                                                             *
+ * Tooltip                                                                     *
+ *                                                                             *
+ ******************************************************************************/
+.tooltip {
+    -fx-background: -bs-background-color;
+    -fx-text-fill: -bs-text-color;
+    -fx-background-color: -bs-background-color;
+    -fx-background-radius: 6px;
+    -fx-background-insets: 0;
+    -fx-padding: 0.667em 0.75em 0.667em 0.75em; /* 10px */
+    -fx-effect: dropshadow(three-pass-box, -bs-text-color-transparent, 10, 0, 0, 3);
+    -fx-font-size: 0.85em;
+}
+
+/* transient notice callout; bordered so it stands out on same-color backgrounds */
+.tooltip.notice-tooltip {
+    -fx-background-color: -bs-color-background-pane;
+    -fx-border-color: -bs-color-primary;
+    -fx-border-width: 1;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-padding: 10 16 10 14;
+    -fx-font-size: 0.923em;
+    -fx-graphic-text-gap: 8;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.35), 16, 0, 0, 4);
+}
+
+.notice-tooltip-icon {
+    -fx-fill: -bs-color-primary;
+}
+
+/* Same style like non editable textfield. But textfield spans a whole column in a grid, so we use generally
+textfield */
+#label-with-background {
+    -fx-background-color: -bs-color-gray-fafa;
+    -fx-border-radius: 4;
+    -fx-padding: 4 4 4 4;
+}
+
+#funds-confidence {
+    -fx-progress-color: -bs-color-gray-dim;
+    -fx-max-width: 20;
+    -fx-max-height: 20;
+}
+
+#vey-confidence {
+    -fx-progress-color: -vey-orange;
+    -fx-max-width: 20;
+    -fx-max-height: 20;
+}
+
+.hyperlink,
+.hyperlink.force-underline .text,
+.hyperlink:hover,
+.hyperlink:visited,
+.hyperlink:hover:visited,
+.hyperlink:focused {
+    -fx-border-style: none;
+    -fx-border-width: 0px;
+    -fx-underline: true;
+    -fx-text-fill: -bs-rd-font-dark;
+    -fx-fill: -bs-rd-font-dark;
+}
+
+.hyperlink.no-underline {
+    -fx-underline: false;
+}
+
+.hyperlink:hover {
+    -fx-text-fill: -bs-text-color;
+    -fx-fill: -bs-text-color;
+}
+
+.hyperlink:hover,
+.hyperlink:hover:visited {
+    -fx-underline: false;
+}
+
+.hyperlink.highlight,
+.hyperlink.highlight .text.hyperlink.no-underline {
+    -fx-text-fill: -fx-accent;
+    -fx-fill: -fx-accent;
+}
+
+.hyperlink.error {
+     -fx-text-fill: -bs-rd-error-red;
+     -fx-fill: -bs-rd-error-red;
+}
+
+/*******************************************************************************
+ *                                                                             *
+ * Table                                                                       *
+ *                                                                             *
+ ******************************************************************************/
+.table-view .table-row-cell:even .table-cell {
+    -fx-background-color: -bs-color-background-row-even;
+    -fx-border-color: -bs-color-background-row-even;
+}
+.table-view .table-row-cell:odd .table-cell {
+    -fx-background-color: -bs-color-background-row-odd;
+    -fx-border-color: -bs-color-background-row-odd;
+}
+.table-view .table-row-cell.row-faded .table-cell .text {
+    -fx-fill: -bs-color-table-cell-dim;
+}
+.cell-faded {
+    -fx-opacity: 0.4;
+}
+.table-view .table-row-cell:filled:hover .table-cell {
+    -fx-background: -bs-combo-popup-hover;
+    -fx-background-color: -bs-combo-popup-hover;
+    -fx-border-color: transparent;
+}
+.table-view .table-row-cell:selected .table-cell {
+    -fx-background: -fx-accent;
+    -fx-background-color: -fx-selection-bar;
+    -fx-border-color: -fx-selection-bar;
+}
+.table-row-cell {
+    -fx-border-color: -bs-background-color;
+}
+.table-row-cell:empty, .table-row-cell:empty:even, .table-row-cell:empty:odd {
+    -fx-background-color: -bs-background-color;
+    -fx-min-height: 36;
+}
+.offer-table .table-row-cell {
+    -fx-background: -fx-accent;
+    -fx-background-color: -bs-color-gray-6;
+}
+
+.table-view .table-cell {
+    -fx-alignment: center-left;
+    -fx-padding: 6 0 4 0;
+    -fx-text-fill: -bs-text-color;
+    /*-fx-padding: 3 0 2 0;*/
+}
+
+.table-view .table-cell.avatar-column {
+    -fx-alignment: center;
+    -fx-padding: 6 0 4 0;
+}
+
+/* edge columns carry the table's side indentation */
+.table-view .table-cell.first-column {
+    -fx-padding: 6 0 4 15;
+}
+
+.table-view .table-cell.last-column {
+    -fx-padding: 6 15 4 0;
+}
+
+.table-view .table-cell.first-column.last-column {
+    -fx-padding: 6 15 4 15;
+}
+
+.table-view .column-header.avatar-column {
+    -fx-padding: 0;
+}
+
+.table-view .column-header.first-column {
+    -fx-padding: 0 0 0 15;
+}
+
+.table-view .column-header.last-column {
+    -fx-padding: 0 15 0 0;
+}
+
+.table-view .column-header.first-column.last-column {
+    -fx-padding: 0 15 0 15;
+}
+
+/* avatar edge columns need less indentation as their centered content carries its own slack */
+.table-view .table-cell.avatar-column.first-column {
+    -fx-padding: 6 0 4 5;
+}
+
+.table-view .table-cell.avatar-column.last-column {
+    -fx-padding: 6 5 4 0;
+}
+
+.table-view .table-cell.avatar-column.first-column.last-column {
+    -fx-padding: 6 5 4 5;
+}
+
+.table-view .column-header.avatar-column.first-column {
+    -fx-padding: 0 0 0 5;
+}
+
+.table-view .column-header.avatar-column.last-column {
+    -fx-padding: 0 5 0 0;
+}
+
+.table-view .column-header.avatar-column.first-column.last-column {
+    -fx-padding: 0 5 0 5;
+}
+
+.table-view .column-header.avatar-column .label {
+    -fx-alignment: center;
+}
+
+.number-column.table-cell {
+    -fx-font-size: 1em;
+    -fx-padding: 0 0 0 0;
+}
+
+.table-view .filler {
+    -fx-background-color: transparent;
+}
+
+.table-view {
+    -fx-control-inner-background-alt: -fx-control-inner-background;
+    -fx-padding: 0;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: -bs-color-table-header-background;
+    -fx-border-color: -bs-color-hairline;
+    -fx-border-width: 0 0 1 0;
+}
+
+.table-view .column-header .label {
+    -fx-alignment: center-left;
+    -fx-font-weight: normal;
+    -fx-font-size: 0.923em;
+    -fx-padding: 6 0 6 0;
+    -fx-text-fill: -bs-text-color;
+}
+
+.table-view .column-header {
+    -fx-border-color: transparent;
+    -fx-background-color: -bs-color-table-header-background;
+}
+
+/* horizontal scrollbars are never needed and are flickering at scaling so lets turn them off */
+.table-view > .scroll-bar:horizontal {
+    -fx-opacity: 0;
+}
+
+/* invisible-background bar as in combo popups: just the pill thumb, full travel except the bottom inset that keeps it clear of the table's rounded clip */
+.table-view > .virtual-flow > .scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-padding: 0 0 3 0;
+}
+
+.table-view > .virtual-flow > .scroll-bar:vertical .track,
+.table-view > .virtual-flow > .scroll-bar:vertical .track-background {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+/* offer cards are lighter than the default table background; use the even-row color so the transparent scrollbar lane blends with the rows */
+.offer-book-card .table-view {
+    -fx-background-color: -bs-color-background-row-even;
+}
+
+.offer-table .table-row-cell {
+    -fx-border-color: -bs-background-color;
+    -fx-table-cell-border-color: -bs-background-color;
+}
+
+.table-row-cell {
+    -fx-border-width: 0 0 1 0;
+    -fx-border-color: -bs-color-gray-0;
+    -fx-table-cell-border-color: -bs-background-color;
+}
+
+.table-row-cell:selected {
+    -fx-border-width: 0 0 1 0;
+    -fx-table-cell-border-color: transparent;
+}
+
+.table-row-cell:empty {
+    -fx-border-width: 0;
+    -fx-background-color: -bs-background-color;
+    -fx-table-cell-border-color: transparent;
+}
+
+.table-view .table-row-cell:selected .table-row-cell:row-selection .table-row-cell:cell-selection .text {
+    -fx-fill: -bs-text-color;
+}
+
+.table-view .table-row-cell:selected .button .text {
+    -fx-fill: -bs-text-color;
+}
+
+/* Take-offer buttons keep white text on their colored fill in all row states; without
+   an always-matching rule the fill resets to black once the row is deselected. */
+.table-view .table-row-cell #buy-button .text,
+.table-view .table-row-cell #sell-button .text {
+    -fx-fill: -bs-white;
+}
+
+.table-view .table-row-cell .copy-icon .text,
+.table-view .table-row-cell .copy-icon .text:hover {
+    -fx-fill: -fx-accent;
+}
+
+.table-view .table-row-cell:selected .copy-icon .text {
+    -fx-fill: -bs-text-color;
+}
+
+.table-view .table-row-cell:selected .copy-icon .text:hover {
+    -fx-fill: -bs-text-color;
+}
+
+.table-view .table-row-cell:selected .hyperlink .text {
+    -fx-fill: -bs-text-color;
+    -fx-border-style: none;
+    -fx-border-width: 0px;
+}
+
+.table-view .table-row-cell .hyperlink .text {
+    -fx-fill: -bs-rd-font-dark;
+    -fx-border-style: none;
+    -fx-border-width: 0px;
+}
+
+.table-view .table-row-cell .hyperlink .text:hover,
+.table-view .table-row-cell:selected .hyperlink .text:hover {
+    -fx-fill: -bs-text-color;
+    -fx-border-style: none;
+    -fx-border-width: 0px;
+}
+
+.table-view .table-row-cell .hyperlink:hover,
+.table-view .table-row-cell .hyperlink:hover:visited {
+    -fx-underline: false;
+    -fx-border-style: none;
+    -fx-border-width: 0px;
+}
+
+.table-view .table-row-cell .hyperlink:focused {
+    -fx-border-style: none;
+    -fx-border-width: 0px;
+}
+
+.table-view.large-rows {
+    -fx-fixed-cell-size: 40px;
+}
+
+.table-view.offer-table {
+    -fx-background-radius: 0 0 10 10;
+    -fx-border-radius: 0 0 10 10;
+    /* Card supplies the outer border; drop the table's own frame so it doesn't
+       double up as a second line above the column headers (light mode). */
+    -fx-box-border: transparent;
+}
+
+/* Soft card wrapping each order table so the two panels read as distinct. */
+.offer-book-card {
+    -fx-background-color: -bs-color-background-pane;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-color: -bs-offer-card-border;
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.08), 14, 0, 0, 3);
+}
+
+/* Send funds — centered compose card with a balance readout and fiat estimates. */
+.send-card {
+    -fx-background-color: -bs-color-background-pane;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-color: -bs-offer-card-border;
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.08), 18, 0, 0, 4);
+    -fx-padding: 30 36 34 36;
+}
+
+.send-hero-title {
+    -fx-font-size: 1.462em;
+    -fx-font-family: "IBM Plex Sans Medium";
+    -fx-text-fill: -bs-text-color;
+}
+
+.send-balance-label {
+    -fx-font-size: 0.923em;
+    -fx-text-fill: -bs-color-gray-6;
+}
+
+.send-balance-amount {
+    -fx-font-size: 1.769em;
+    -fx-font-family: "IBM Plex Sans Medium";
+    -fx-text-fill: -bs-text-color;
+}
+
+.send-balance-fiat {
+    -fx-font-size: 1.077em;
+    -fx-text-fill: -bs-color-gray-6;
+}
+
+.send-feedback {
+    -fx-font-size: 0.9em;
+    -fx-text-fill: -bs-color-gray-6;
+}
+
+.send-feedback-error {
+    -fx-text-fill: -bs-rd-error-red;
+}
+
+.send-currency-toggle {
+    -fx-font-family: "IBM Plex Sans Medium";
+    -fx-text-fill: -bs-color-gray-6;
+    -fx-font-size: 0.923em;
+    -fx-padding: 2 8 2 8;
+    -fx-background-color: -bs-color-background-pane;
+    -fx-border-color: -bs-color-gray-4;
+    -fx-border-width: 0.5;
+    -fx-border-radius: 4;
+}
+
+.send-currency-toggle:hover {
+    -fx-text-fill: -bs-color-primary;
+    -fx-border-color: -bs-color-primary;
+}
+
+.send-max-link {
+    -fx-font-family: "IBM Plex Sans Medium";
+    -fx-text-fill: -bs-color-primary;
+    -fx-padding: 0 2 0 2;
+}
+
+.send-max-link:hover {
+    -fx-underline: true;
+}
+
+.send-field-label {
+    -fx-font-size: 0.923em;
+    -fx-text-fill: -bs-color-gray-6;
+}
+
+.send-address-field {
+    -fx-font-family: "IBM Plex Mono";
+    -fx-font-size: 0.923em;
+    -fx-padding: 8 34 8 14; /* one line matches the amount field's height, with room for the check */
+}
+
+.send-valid-check {
+    -fx-fill: -bs-rd-green-dark;
+}
+
+/* Withdraw confirmation — hero amount over an inset detail sheet. */
+.confirm-send-icon {
+    -fx-background-color: linear-gradient(to bottom right, rgba(28, 96, 220, 0.18), rgba(28, 96, 220, 0.06));
+    -fx-background-radius: 25;
+}
+
+.confirm-send-icon .glyph-icon {
+    -fx-fill: -bs-color-primary;
+}
+
+.confirm-send-title {
+    -fx-font-size: 1.231em;
+    -fx-font-family: "IBM Plex Sans Medium";
+    -fx-text-fill: -bs-text-color;
+}
+
+.confirm-send-amount {
+    -fx-font-size: 2.154em;
+    -fx-font-family: "IBM Plex Sans Medium";
+    -fx-text-fill: -bs-text-color;
+}
+
+.confirm-send-fiat {
+    -fx-font-size: 1.077em;
+    -fx-text-fill: -bs-color-gray-6;
+}
+
+.confirm-send-sheet {
+    -fx-background-color: -bs-confirm-sheet-background;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-color: -bs-offer-card-border;
+    -fx-border-width: 1;
+    -fx-padding: 16 18 16 18;
+}
+
+.confirm-send-row-label {
+    -fx-font-size: 0.923em;
+    -fx-text-fill: -bs-color-gray-6;
+}
+
+.confirm-send-row-value {
+    -fx-font-size: 0.923em;
+    -fx-text-fill: -bs-text-color;
+}
+
+.confirm-send-row-fiat {
+    -fx-font-size: 0.846em;
+    -fx-text-fill: -bs-color-gray-6;
+}
+
+.confirm-send-total {
+    -fx-font-family: "IBM Plex Sans Medium";
+}
+
+.confirm-send-address {
+    -fx-font-family: "IBM Plex Mono";
+    -fx-font-size: 0.846em;
+    -fx-text-fill: -bs-text-color;
+}
+
+.confirm-send-divider {
+    -fx-background-color: -bs-offer-card-border;
+    -fx-min-height: 1;
+    -fx-pref-height: 1;
+    -fx-max-height: 1;
+}
+
+.confirm-send-copy .glyph-icon {
+    -fx-fill: -bs-color-gray-6;
+}
+
+.confirm-send-copy:hover .glyph-icon {
+    -fx-fill: -bs-color-primary;
+}
+
+.confirm-send-cancel {
+    -fx-background-color: transparent;
+    -fx-text-fill: -bs-color-gray-6;
+    -fx-font-family: "IBM Plex Sans Medium";
+    -fx-cursor: hand;
+    -fx-padding: 6 16 6 16;
+}
+
+.confirm-send-cancel:hover {
+    -fx-text-fill: -bs-text-color;
+}
+
+/* Transaction notes and confirmation status in the detail sheet. */
+.tx-note-add {
+    -fx-background-color: transparent;
+    -fx-background-insets: -1 0 0 0; /* cover the divider so the hover tint's top edge is even */
+    -fx-background-radius: 0 0 9 9;
+    -fx-text-fill: -bs-color-primary;
+    -fx-font-family: "IBM Plex Sans Medium";
+    -fx-graphic-text-gap: 8;
+    -fx-padding: 13 18;
+    -fx-cursor: hand;
+}
+
+.tx-note-add .glyph-icon {
+    -fx-fill: -bs-color-primary;
+}
+.tx-note-add:hover {
+    -fx-background-color: rgba(35, 92, 188, 0.07);
+}
+.tx-note-save {
+    -fx-padding: 5 14;
+}
+
+/* keep the scrollbar background from covering the editor's rounded outline */
+.tx-note-editor .scroll-bar,
+.tx-note-editor .scroll-bar .track,
+.tx-note-editor .scroll-bar .track-background {
+    -fx-background-color: transparent;
+}
+
+.tx-note-editor .scroll-bar .track {
+    -fx-border-color: transparent;
+}
+
+.tx-status {
+    -fx-background-color: rgba(194, 124, 14, 0.12);
+    -fx-background-radius: 999;
+    -fx-padding: 2 10 2 7;
+    -fx-graphic-text-gap: 6;
+    -fx-font-size: 0.923em;
+    -fx-text-fill: #c27c0e;
+}
+
+.tx-status .progress-indicator {
+    -fx-progress-color: #c27c0e;
+    -fx-translate-y: -0.5; /* ring art sits half a pixel low in its box */
+}
+.tx-status:confirmed {
+    -fx-background-color: rgba(62, 163, 74, 0.12);
+    -fx-text-fill: -bs-rd-green-dark;
+}
+.tx-status:confirmed .glyph-icon {
+    -fx-fill: -bs-rd-green-dark;
+}
+.tx-status:failed {
+    -fx-background-color: rgba(204, 51, 51, 0.12);
+    -fx-text-fill: -bs-rd-error-red;
+}
+.tx-status:failed .glyph-icon {
+    -fx-fill: -bs-rd-error-red;
+}
+
+/* Withdraw success — green check badge over the same detail sheet. */
+.tx-sent-icon {
+    -fx-background-color: linear-gradient(to bottom right, rgba(62, 163, 74, 0.20), rgba(62, 163, 74, 0.07));
+    -fx-background-radius: 25;
+}
+
+.tx-sent-icon .glyph-icon {
+    -fx-fill: -bs-rd-green-dark;
+}
+
+.table-view.offer-table .column-header.first-column {
+    -fx-background-radius: 0;
+    -fx-border-radius: 0;
+}
+
+.table-view.offer-table .column-header.last-column {
+    -fx-background-radius: 0;
+    -fx-border-radius: 0;
+}
+
+.table-view.offer-table .table-row-cell {
+    -fx-background: -fx-accent;
+    -fx-background-color: -bs-color-gray-6;
+}
+
+/* Match the row background to its cells so sub-pixel column snapping on window resize
+   can't expose the contrasting row fill as a flickering line on the row's right edge. */
+.table-view.offer-table .table-row-cell:even {
+    -fx-background-color: -bs-color-background-row-even;
+}
+.table-view.offer-table .table-row-cell:odd {
+    -fx-background-color: -bs-color-background-row-odd;
+}
+.table-view.offer-table .table-row-cell:selected {
+    -fx-background-color: -fx-selection-bar;
+}
+
+/* Full-row hover tint incl. the filler edge; cell borders go transparent so the translucent tint
+   can't stack into a grid outline. Theme overrides supply the final hover color. */
+.table-view.offer-table .table-row-cell:filled:hover {
+    -fx-background-color: -bs-combo-popup-hover;
+}
+.table-view.offer-table .table-row-cell:filled:hover .table-cell {
+    -fx-background: -bs-combo-popup-hover;
+    -fx-background-color: -bs-combo-popup-hover;
+    -fx-border-color: transparent;
+}
+
+/* Rows act on click (navigate, select); set the hand on every pickable node
+   (ancestor-only is unreliable on macOS) and restore the default over empty rows. */
+.table-view.offer-table .table-row-cell,
+.table-view.offer-table .table-row-cell *,
+.table-view.clickable-rows .table-row-cell,
+.table-view.clickable-rows .table-row-cell * {
+    -fx-cursor: hand;
+}
+.table-view.offer-table .table-row-cell:empty,
+.table-view.offer-table .table-row-cell:empty *,
+.table-view.clickable-rows .table-row-cell:empty,
+.table-view.clickable-rows .table-row-cell:empty * {
+    -fx-cursor: default;
+}
+
+/* Rows at the price of the offer in focus on the depth chart take a dim bar on the left edge. The card in the
+   selectors outranks the theme's hover and selection rules. */
+.offer-book-card .table-view.offer-table .table-row-cell:linked-sibling:even .table-cell.first-column {
+    -fx-background-color: -bs-color-row-sibling-bar, -bs-color-background-row-even;
+    -fx-background-insets: 0, 0 0 0 2;
+}
+.offer-book-card .table-view.offer-table .table-row-cell:linked-sibling:odd .table-cell.first-column {
+    -fx-background-color: -bs-color-row-sibling-bar, -bs-color-background-row-odd;
+    -fx-background-insets: 0, 0 0 0 2;
+}
+
+/* A new offer's row glows as strongly as the color which the view animates on it is bright. */
+.table-view.offer-table .table-row-cell:new-offer:even {
+    -fx-background-color: -bs-color-background-row-even, ladder(-bs-new-offer-glow, transparent 0%, -bs-color-row-new-offer 100%);
+    -fx-background-insets: 0;
+}
+.table-view.offer-table .table-row-cell:new-offer:odd {
+    -fx-background-color: -bs-color-background-row-odd, ladder(-bs-new-offer-glow, transparent 0%, -bs-color-row-new-offer 100%);
+    -fx-background-insets: 0;
+}
+.table-view.offer-table .table-row-cell:new-offer .table-cell {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+/* The hover stays with an offer while the book moves its rows, so the row under the pointer keeps its plain colors
+   and :linked marks the hovered offer. */
+.offer-book-card .table-view.offer-table .table-row-cell:hover:even {
+    -fx-background-color: -bs-color-background-row-even;
+}
+.offer-book-card .table-view.offer-table .table-row-cell:hover:odd {
+    -fx-background-color: -bs-color-background-row-odd;
+}
+.offer-book-card .table-view.offer-table .table-row-cell:hover:even .table-cell {
+    -fx-background-color: -bs-color-background-row-even;
+    -fx-border-color: -bs-color-background-row-even;
+}
+.offer-book-card .table-view.offer-table .table-row-cell:hover:odd .table-cell {
+    -fx-background-color: -bs-color-background-row-odd;
+    -fx-border-color: -bs-color-background-row-odd;
+}
+
+/* The row of the offer in focus, and the selected row which keeps it there, take the hover tint and a bar on the left edge. */
+.offer-book-card .table-view.offer-table .table-row-cell:filled:linked,
+.offer-book-card .table-view.offer-table .table-row-cell:filled:selected {
+    -fx-background-color: -bs-color-background-row-hover;
+}
+.offer-book-card .table-view.offer-table .table-row-cell:filled:linked .table-cell,
+.offer-book-card .table-view.offer-table .table-row-cell:filled:selected .table-cell {
+    -fx-background: -bs-color-background-row-hover;
+    -fx-background-color: -bs-color-background-row-hover;
+    -fx-border-color: transparent;
+}
+.offer-book-card .table-view.offer-table .table-row-cell:linked .table-cell.first-column,
+.offer-book-card .table-view.offer-table .table-row-cell:filled:selected .table-cell.first-column {
+    -fx-background-color: -bs-color-row-linked-bar, -bs-color-background-row-hover;
+    -fx-background-insets: 0, 0 0 0 2;
+}
+
+.offer-book-card .table-view.offer-table .table-row-cell .table-cell .offer-percent {
+    -fx-text-fill: -bs-rd-font-lighter;
+    -fx-font-size: 0.885em;
+    -fx-padding: 0 0 0 8;
+}
+
+.offer-book-card .table-view.offer-table .table-row-cell .table-cell .offer-instant-tag {
+    -fx-text-fill: -bs-rd-font-lighter;
+    -fx-font-size: 11px;
+    -fx-border-color: -bs-offer-card-border;
+    -fx-border-radius: 3;
+    -fx-padding: 0 5 0 5;
+}
+
+.offer-table .offer-terms-icon {
+    -fx-fill: -bs-rd-font-lighter;
+}
+
+/* The card with an offer's payment details and terms: a tooltip drawn inside the view, so that it stays in the window. */
+.offer-terms-card {
+    -fx-background-color: -bs-context-menu-background;
+    -fx-border-color: -bs-color-border-form-field;
+    -fx-border-radius: 6;
+}
+
+.offer-terms-card .label {
+    -fx-text-fill: -bs-text-color;
+}
+
+.offer-terms-card .offer-terms-more {
+    -fx-text-fill: -bs-rd-font-lighter;
+    -fx-padding: 4 0 0 0;
+}
+
+.offer-table-top {
+    -fx-background-color: -bs-color-background-pane;
+    -fx-padding: 15 15 5 15;
+    -fx-background-radius: 10 10 0 0;
+    -fx-border-radius: 10 10 0 0;
+    -fx-border-width: 0 0 0 0;
+}
+
+.offer-table-top .label {
+    -fx-text-fill: -bs-text-color;
+    -fx-font-size: 1.1em;
+    -fx-font-weight: bold;
+}
+
+.offer-table-top .jfx-button {
+    -fx-pref-width: 260px;
+    -fx-min-height: 30px;
+    -fx-max-height: 30px;
+    -fx-padding: 0 25 0 25;
+}
+
+/*******************************************************************************
+ *                                                                             *
+ * Icons                                                                       *
+ *                                                                             *
+ ******************************************************************************/
+
+#non-clickable-icon {
+    -fx-text-fill: -bs-color-gray-4;
+}
+
+.delete-icon {
+    -fx-fill: -bs-red;
+}
+
+.delete {
+    -fx-text-fill: -bs-rd-error-red;
+    -fx-fill: -bs-rd-error-red;
+}
+
+.delete:hover {
+    -fx-text-fill: -bs-text-color;
+    -fx-fill: -bs-text-color;
+}
+
+.warn-icon {
+    -fx-text-fill: -bs-yellow;
+    -fx-fill: -bs-yellow;
+}
+
+.warn-icon:hover {
+    -fx-text-fill: -bs-yellow;
+    -fx-fill: -bs-yellow;
+}
+
+.error-icon {
+    -fx-text-fill: -bs-rd-error-red;
+    -fx-fill: -bs-rd-error-red;
+}
+
+.error-icon:hover {
+    -fx-text-fill: -bs-rd-error-red;
+    -fx-fill: -bs-rd-error-red;
+}
+
+
+/*******************************************************************************
+ *                                                                             *
+ * Images                                                                      *
+ *                                                                             *
+ ******************************************************************************/
+.qr-code-pane {
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.2), 12, 0, 0, 3);
+}
+
+.deposit-hero-title {
+    -fx-font-size: 1.462em;
+    -fx-font-family: "IBM Plex Sans Medium";
+    -fx-text-fill: -bs-text-color;
+}
+
+.deposit-balance-amount {
+    -fx-font-size: 1.769em;
+    -fx-font-family: "IBM Plex Sans Medium";
+    -fx-text-fill: -bs-text-color;
+}
+
+.deposit-balance-fiat {
+    -fx-font-size: 1.077em;
+    -fx-text-fill: -bs-color-gray-6;
+}
+
+/* incoming funds row links to transactions; hover pill drawn via insets to avoid layout shift */
+.deposit-incoming {
+    -fx-cursor: hand;
+}
+
+.deposit-incoming:hover,
+.deposit-incoming:pressed {
+    -fx-background-color: -bs-combo-popup-hover;
+    -fx-background-insets: -4 -12 -4 -12;
+    -fx-background-radius: 999;
+}
+
+/* pressing deepens the tint and nudges the pill down for a tactile depress */
+.deposit-incoming:pressed {
+    -fx-background-color: -bs-combo-popup-selected;
+    -fx-translate-y: 1;
+}
+
+/*******************************************************************************
+ *                                                                             *
+ * Textarea                                                                    *
+ *                                                                             *
+ ******************************************************************************/
+.text-area {
+    -fx-border-color: -bs-background-gray;
+}
+
+.text-area.validation-error,
+.text-area.validation-error:focused {
+    -fx-border-color: -bs-rd-error-red;
+}
+
+.window-text-area {
+    -fx-background-radius: 0;
+    -fx-background-insets: 0;
+    -fx-border-radius: 0;
+}
+
+/* read-only text area rendered as a plain label so its text can be selected */
+.selectable-label,
+.selectable-label:focused,
+.selectable-label .scroll-pane,
+.selectable-label .scroll-pane .viewport,
+.selectable-label .content {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+}
+
+.selectable-label .scroll-pane {
+    -fx-hbar-policy: never;
+    -fx-vbar-policy: never;
+}
+
+.text-area-popup {
+    -fx-border-color: -bs-color-background-popup-blur;
+}
+
+.text-area-popup .content {
+    -fx-background-color: -bs-color-background-popup-blur;
+}
+
+/* the message area is focused on show for screen readers; pin one flat background so focus changes nothing visually */
+.text-area-popup, .text-area-popup:focused {
+    -fx-background-color: -bs-color-background-popup-blur;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+}
+
+.notification-popup-bg .text-area-popup, .peer-info-popup-bg .text-area-popup {
+    -fx-border-color: -bs-color-background-popup;
+}
+
+.notification-popup-bg .text-area-popup .content, .peer-info-popup-bg .text-area-popup .content{
+    -fx-background-color: -bs-color-background-popup;
+}
+
+.notification-popup-bg .text-area-popup, .peer-info-popup-bg .text-area-popup,
+.notification-popup-bg .text-area-popup:focused, .peer-info-popup-bg .text-area-popup:focused {
+    -fx-background-color: -bs-color-background-popup;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+}
+
+/*******************************************************************************
+ *                                                                             *
+ * Tab pane                                                                    *
+ *                                                                             *
+ ******************************************************************************/
+.jfx-tab-pane {
+    -fx-padding: 0;
+    -jfx-disable-animation: true;
+}
+
+.jfx-tab-pane .headers-region .tab .tab-container .tab-close-button {
+    -fx-background-color: transparent;
+    -fx-pref-width: 20;
+    -fx-pref-height: 20;
+    -fx-min-width: -fx-pref-width;
+    -fx-max-width: -fx-pref-width;
+    -fx-min-height: -fx-pref-height;
+    -fx-max-height: -fx-pref-height;
+}
+
+.jfx-tab-pane .headers-region .tab .tab-container .tab-close-button .jfx-rippler {
+    -jfx-rippler-fill: none;
+}
+
+.jfx-tab-pane .headers-region .tab .tab-container .tab-close-button > .jfx-svg-glyph {
+    -fx-shape: "M810 274l-238 238 238 238-60 60-238-238-238 238-60-60 238-238-238-238 60-60 238 238 238-238z";
+    -jfx-size: 9;
+    -fx-background-color: -bs-rd-font-light;
+}
+
+.jfx-tab-pane .headers-region .tab .tab-container .tab-close-button {
+    -fx-padding: 0 0 0 0;
+}
+
+.jfx-tab-pane .headers-region .tab:selected .tab-container .tab-close-button > .jfx-svg-glyph {
+    -fx-background-color: -fx-accent;
+}
+
+.jfx-tab-pane .tab-header-background {
+    -fx-background-color: -bs-color-gray-background;
+    -fx-border-width: 0 0 1 0;
+    -fx-border-color: -bs-rd-tab-border;
+}
+
+/* indent tabs to the content's left padding; translate because the skin mis-centers header padding */
+.jfx-tab-pane .headers-region {
+    -fx-translate-x: 15;
+}
+
+.jfx-tab-pane .headers-region .tab-selected-line {
+    -fx-background-color: -fx-accent;
+    -fx-pref-height: 1;
+}
+
+.jfx-tab-pane .headers-region .tab .tab-container .tab-label {
+    -fx-text-fill: -bs-rd-font-light;
+    -fx-padding: 8 14;
+    -fx-font-size: .95em;
+    -fx-font-weight: normal;
+    -fx-cursor: hand;
+}
+
+.jfx-tab-pane .headers-region .unread-trade-chat-tab .tab-container .tab-label {
+    -fx-content-display: right;
+    -fx-graphic-text-gap: 0;
+}
+
+.jfx-tab-pane .depth-container {
+    -fx-effect: none;
+}
+
+.jfx-tab-pane .headers-region .tab:selected .tab-container .tab-label {
+    -fx-text-fill: -fx-accent;
+}
+
+.jfx-tab-pane .headers-region > .tab > .jfx-rippler {
+    -jfx-rippler-fill: none;
+}
+
+/* closable tabs match regular tab height so their label sits on the shared baseline */
+.jfx-tab-pane .headers-region .tab:closable {
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-border-style: none;
+    -fx-border-insets: 0;
+    -fx-padding: 0 9 0 0;
+}
+
+.jfx-tab-pane .headers-region .tab:closable .tab-container .tab-label {
+    -fx-padding: 8 5 8 14;
+}
+
+#form-header-text {
+    -fx-font-weight: bold;
+    -fx-font-size: 1.077em;
+}
+
+#form-title {
+    -fx-font-weight: bold;
+}
+
+/* scroll-pane */
+.scroll-pane {
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.scroll-pane:focused {
+    -fx-background-insets: 0;
+}
+
+.scroll-pane .corner {
+    -fx-background-insets: 0;
+}
+
+/* transparent shell for tables that scroll horizontally on narrow windows */
+.scroll-pane.table-scroll-pane,
+.table-scroll-pane > .viewport,
+.table-scroll-pane > .corner {
+    -fx-background-color: transparent;
+}
+
+/* opaque lane keeps horizontally scrolling cells from showing through the pinned vertical bar */
+.table-scroll-pane .table-view > .virtual-flow > .scroll-bar:vertical {
+    -fx-background-color: -bs-background-color;
+    -fx-background-insets: 0;
+}
+
+/* validation */
+.validation-error {
+    -fx-text-fill: -bs-red;
+}
+
+/* Account */
+#content-pane-top {
+    -fx-background-color: -bs-color-gray-2,
+    linear-gradient(-bs-color-gray-2 0%, -bs-color-gray-3 100%),
+    linear-gradient(-bs-color-gray-2 0%, -bs-background-gray 100%);
+    -fx-background-insets: 0 0 0 0, 0, 1;
+}
+
+#info-icon-label {
+    -fx-font-size: 1.231em;
+    -fx-text-fill: -bs-color-gray-13;
+}
+
+/* OfferPayload book */
+#num-offers {
+    -fx-font-size: 0.923em;
+}
+
+/* Create offer */
+#direction-icon-label {
+    -fx-font-weight: bold;
+    -fx-font-size: 1.231em;
+    -fx-text-fill: -bs-color-gray-6;
+}
+
+#input-description-label {
+    -fx-font-size: 0.846em;
+    -fx-text-fill: -bs-color-gray-6;
+    -fx-alignment: center-left;
+}
+
+#create-offer-calc-label {
+    -fx-font-weight: bold;
+    -fx-font-size: 1.538em;
+    -fx-padding: 15 5 0 5;
+}
+
+#toggle-price-left {
+    -fx-border-radius: 4 0 0 4;
+    -fx-padding: 4 4 4 4;
+    -fx-border-color: -bs-color-gray-4;
+    -fx-border-style: solid none solid solid;
+    -fx-border-insets: 0 -2 0 0;
+    -fx-background-insets: 0 -2 0 0;
+    -fx-background-radius: 4 0 0 4;
+}
+
+#toggle-price-right {
+    -fx-border-radius: 0 4 4 0;
+    -fx-padding: 4 4 4 4;
+    -fx-border-color: -bs-color-gray-4;
+    -fx-border-style: solid solid solid none;
+    -fx-border-insets: 0 0 0 -2;
+    -fx-background-insets: 0 0 0 -2;
+    -fx-background-radius: 0 4 4 0;
+}
+
+#totals-separator {
+    -fx-background: -bs-color-gray-4;
+}
+
+#payment-info {
+    -fx-background-color: -bs-color-gray-fafa;
+}
+
+.toggle-button-active {
+    -fx-background-color: -bs-blue-transparent;
+}
+
+.toggle-button-inactive {
+    -fx-background-color: -bs-color-gray-1;
+}
+
+.toggle-button-no-slider {
+    -fx-background-color: -bs-color-gray-bbb;
+    -fx-background-radius: 999;
+    -fx-border-radius: 999;
+    -fx-background-insets: 0;
+    -fx-text-fill: -bs-rd-font-dark-gray;
+    -fx-padding: 5 14 5 14;
+    -fx-pref-height: 33px;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+    -fx-cursor: hand;
+}
+
+.toggle-button-no-slider .glyph-icon {
+    -fx-fill: -bs-rd-font-dark-gray;
+}
+
+.toggle-button-no-slider:hover, .toggle-button-no-slider:focus-visible {
+    -fx-background-color: derive(-bs-color-gray-2, -10%);
+}
+
+.toggle-button-no-slider:selected {
+    -fx-background-color: -bs-blue-transparent;
+    -fx-text-fill: -bs-hero-primary;
+}
+
+.toggle-button-no-slider:selected .glyph-icon {
+    -fx-fill: -bs-hero-primary;
+}
+
+.toggle-button-no-slider:selected:hover, .toggle-button-no-slider:selected:focus-visible {
+    -fx-background-color: derive(-bs-blue-transparent, -15%);
+}
+
+#trade-fee-textfield {
+    -fx-font-size: 1.077em;
+    -fx-alignment: center-right;
+}
+
+/* Open Offer */
+.offer-disabled .label {
+    -fx-text-fill: -bs-color-table-cell-disabled;
+}
+
+/* OfferBook */
+.table-title {
+    -fx-font-size: 1.077em;
+    -fx-font-family: "IBM Plex Sans Medium";
+    -fx-alignment: center-left;
+}
+
+.combo-box-editor-bold {
+    -fx-font-weight: bold;
+    -fx-padding: 0 !important;
+    -fx-text-fill: -bs-text-color;
+    -fx-font-family: "IBM Plex Sans Medium";
+}
+
+.currency-label-small {
+    -fx-font-size: 0.692em;
+    -fx-text-fill: -bs-rd-font-lighter;
+    -fx-alignment: center;
+    -fx-pref-height: 35px;
+    -fx-pref-width: 45px;
+}
+
+.offer-label-small {
+    -fx-font-size: 0.692em;
+    -fx-alignment: center-right;
+    -fx-text-fill: -bs-text-color;
+}
+
+.currency-label-selected {
+    -fx-text-fill: -bs-text-color;
+    -fx-font-family: "IBM Plex Sans Medium";
+}
+
+.currency-label {
+    -fx-font-size: 1.077em;
+    -fx-text-fill: -bs-rd-font-dark-gray;
+    -fx-alignment: center-left;
+    -fx-pref-height: 35px;
+}
+
+.offer-label {
+    -fx-background-color: rgb(50, 95, 182);
+    -fx-text-fill: white;
+    -fx-font-weight: normal;
+    -fx-background-radius: 999;
+    -fx-border-radius: 999;
+    -fx-padding: 0 8 0 8;
+}
+
+.fiat-currency-badge {
+    -fx-background-color: -bs-color-green-5;
+    -fx-background-radius: 50%;
+}
+
+.fiat-currency-symbol {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+/* Offer */
+.percentage-label {
+    -fx-alignment: center;
+}
+
+.offer-separator {
+    -fx-background: -bs-color-gray-6;
+}
+
+#address-text-field {
+    -fx-cursor: hand;
+    -fx-text-fill: -fx-accent;
+    -fx-prompt-text-fill: -bs-text-color;
+}
+
+#address-text-field:hover {
+    -fx-text-fill: -bs-text-color;
+}
+
+#address-text-field-error {
+    -fx-cursor: hand;
+    -fx-text-fill: -bs-rd-error-red;
+    -fx-prompt-text-fill: -bs-text-color;
+}
+
+/* Account setup */
+#wizard-item-background-deactivated {
+    -fx-body-color: linear-gradient(to bottom, -bs-content-background-gray, -bs-color-gray-aaa);
+    -fx-outer-border: linear-gradient(to bottom, -bs-background-gray, -bs-color-gray-3);
+    -fx-background-color: -fx-shadow-highlight-color,
+    -fx-outer-border,
+    -fx-inner-border,
+    -fx-body-color;
+    -fx-background-insets: 0 0 -1 0, 0, 1, 2;
+    -fx-background-radius: 3px, 3px, 2px, 1px;
+}
+
+#wizard-item-background-active {
+    -fx-body-color: linear-gradient(to bottom, -bs-bg-gray-5, -bs-color-gray-6);
+    -fx-outer-border: linear-gradient(to bottom, -bs-color-blue-1, -bs-color-blue-2);
+    -fx-background-color: -fx-shadow-highlight-color,
+    -fx-outer-border,
+    -fx-inner-border,
+    -fx-body-color;
+    -fx-background-insets: 0 0 -1 0, 0, 1, 2;
+    -fx-background-radius: 3px, 3px, 2px, 1px;
+}
+
+#wizard-item-background-completed {
+    -fx-body-color: linear-gradient(to bottom, -bs-content-background-gray, -bs-color-gray-aaa);
+    -fx-outer-border: linear-gradient(to bottom, -bs-bg-green, -bs-color-green-2);
+    -fx-background-color: -fx-shadow-highlight-color,
+    -fx-outer-border,
+    -fx-inner-border,
+    -fx-body-color;
+    -fx-background-insets: 0 0 -1 0, 0, 1, 2;
+    -fx-background-radius: 3px, 3px, 2px, 1px;
+}
+
+/* Account settings */
+#account-settings-item-background-disabled {
+    -fx-body-color: linear-gradient(to bottom, -bs-content-background-gray, -bs-color-gray-1);
+    -fx-outer-border: linear-gradient(to bottom, -bs-background-gray, -bs-color-gray-3);
+    -fx-background-color: -fx-shadow-highlight-color,
+    -fx-outer-border,
+    -fx-inner-border,
+    -fx-body-color;
+    -fx-background-insets: 0 0 -1 0, 0, 1, 2;
+    -fx-background-radius: 3px, 3px, 2px, 1px;
+}
+
+#account-settings-item-background-active {
+    -fx-body-color: linear-gradient(to bottom, -bs-content-background-gray, -bs-color-gray-1);
+    -fx-outer-border: linear-gradient(to bottom, -bs-background-gray, -bs-color-gray-3);
+    -fx-background-color: -fx-shadow-highlight-color,
+    -fx-outer-border,
+    -fx-inner-border,
+    -fx-body-color;
+    -fx-background-insets: 0 0 -1 0, 0, 1, 2;
+    -fx-background-radius: 3px, 3px, 2px, 1px;
+}
+
+#account-settings-item-background-selected {
+    -fx-body-color: linear-gradient(to bottom, -bs-color-gray-5, -bs-color-gray-1);
+    -fx-outer-border: linear-gradient(to bottom, -bs-color-blue-1, -bs-color-blue-2);
+    -fx-background-color: -fx-shadow-highlight-color,
+    -fx-outer-border,
+    -fx-inner-border,
+    -fx-body-color;
+    -fx-background-insets: 0 0 -1 0, 0, 1, 2;
+    -fx-background-radius: 3px, 3px, 2px, 1px;
+}
+
+/* Pending trades */
+#trade-wizard-item-background-disabled {
+    -fx-text-fill: -bs-rd-font-light;
+}
+
+#trade-wizard-item-background-active {
+    -fx-text-fill: -bs-text-color;
+    -fx-font-family: "IBM Plex Sans Medium";
+}
+
+.trade-step-label {
+    -fx-text-fill: -bs-background-color;
+}
+
+.trade-step-disabled-bg {
+    -fx-fill: -bs-color-gray-ccc;
+}
+
+.trade-step-active-bg {
+    -fx-fill: -bs-color-primary-dark;
+}
+
+.trade-msg-state-undefined {
+    -fx-text-fill: -bs-yellow;
+}
+
+.trade-msg-state-sent {
+    -fx-text-fill: -bs-yellow-light;
+}
+
+.trade-msg-state-arrived {
+    -fx-text-fill: -bs-turquoise;
+}
+
+.trade-msg-state-stored {
+    -fx-text-fill: -bs-color-blue-4;
+}
+
+.trade-msg-state-acknowledged {
+    -fx-text-fill: -bs-color-primary;
+}
+
+.trade-msg-state-failed {
+    -fx-text-fill: -bs-rd-error-red;
+}
+
+#open-support-button {
+    -fx-font-weight: bold;
+    -fx-font-size: 1.077em;
+    -fx-background-color: -bs-warning;
+}
+
+#open-dispute-button {
+    -fx-font-weight: bold;
+    -fx-text-fill: -bs-background-color;
+    -fx-font-size: 1.077em;
+    -fx-background-color: -bs-rd-error-red;
+}
+
+/* TitledGroupBg */
+.titled-group-bg-label, .titled-group-bg-label-active {
+    -fx-font-size: 1.077em;
+    -fx-font-family: "IBM Plex Sans Medium";
+    -fx-text-fill: -bs-text-color;
+    -fx-background-color: transparent;
+}
+
+/* page-level headline of the create/take offer forms */
+.offer-form-headline .titled-group-bg-label,
+.offer-form-headline .titled-group-bg-label-active {
+    -fx-font-size: 1.538em;
+    -fx-translate-y: -2;
+}
+
+/* offer view heading on the tab header: starts at the content's left inset and shares the tabs' bottom and side pad */
+.offer-view-label {
+    -fx-font-size: 1.235em;
+    -fx-padding: 0 14 8 15;
+}
+
+/* FundWalletInfoWindow */
+.fund-info-note {
+    -fx-font-size: 0.923em;
+    -fx-text-fill: -bs-color-gray-6;
+}
+
+.titled-group-bg, .titled-group-bg-active {
+    -fx-body-color: -bs-color-gray-background;
+    -fx-border-color: -bs-rd-separator;
+    -fx-border-width: 0 0 0 0;
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+}
+
+.titled-group-bg.last, .titled-group-bg-active.last {
+    -fx-border-width: 0;
+}
+
+/* TableGroupHeadline */
+#table-group-headline {
+    -fx-background-color: -bs-content-background-gray;
+    -fx-background-insets: 10 0 -1 0, 0, 1, 2;
+    -fx-background-radius: 3px, 3px, 2px, 1px;
+}
+
+/* copied form modena.css text-input */
+#flow-pane-checkboxes-bg {
+    -fx-text-fill: -fx-text-inner-color;
+    -fx-highlight-fill: derive(-fx-control-inner-background, -20%);
+    -fx-highlight-text-fill: -fx-text-inner-color;
+    -fx-prompt-text-fill: derive(-bs-prompt-text, -30%);
+    -fx-background-color: linear-gradient(to bottom, derive(-fx-text-box-border, -10%), -fx-text-box-border),
+    linear-gradient(from 0px 0px to 0px 5px, derive(-fx-control-inner-background, -9%), -fx-control-inner-background);
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 3, 2;
+    -fx-padding: 0.333333em 0.583em 0.333333em 0.583em; /* 4 7 4 7 */
+}
+
+#flow-pane-checkboxes-non-editable-bg {
+    -fx-text-fill: -fx-text-inner-color;
+    -fx-highlight-fill: derive(-fx-control-inner-background, -20%);
+    -fx-highlight-text-fill: -fx-text-inner-color;
+    -fx-prompt-text-fill: derive(-bs-prompt-text, -30%);
+    -fx-background-color: linear-gradient(to bottom, derive(-fx-text-box-border, -10%), -fx-text-box-border),
+    linear-gradient(from 0px 0px to 0px 5px, derive(-fx-control-inner-background, -9%), -bs-color-gray-1);
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 3, 2;
+    -fx-padding: 0.333333em 0.583em 0.333333em 0.583em; /* 4 7 4 7 */
+}
+
+/* message-list-view*/
+#message-list-view .selectable-label,
+#message-list-view .selectable-label .scroll-pane,
+#message-list-view .selectable-label .scroll-pane .viewport,
+#message-list-view .selectable-label .content {
+    -fx-border-width: 0;
+}
+
+#message-list-view.list-view:focused > .virtual-flow > .clipped-container > .sheet > .list-cell:filled:selected {
+    -fx-background-color: transparent;
+}
+
+#message-list-view.list-view > .virtual-flow > .clipped-container > .sheet > .list-cell {
+    -fx-background-color: transparent;
+}
+
+#message-list-view.list-view > .virtual-flow > .clipped-container > .sheet > .list-cell:filled {
+    -fx-background-color: transparent;
+}
+
+#message-list-view.list-view > .virtual-flow > .clipped-container > .sheet > .list-cell:filled:selected {
+    -fx-background-color: transparent;
+}
+
+#message-list-view.list-view:focused > .virtual-flow > .clipped-container > .sheet > .list-cell {
+    -fx-background-color: transparent;
+}
+
+/* float the new messages button above the chat */
+.jfx-button.chat-new-messages-button {
+    -fx-background-color: -bs-rd-message-bubble-other;
+    -fx-padding: 0 15 0 15;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.28), 8, 0, 0, 2);
+}
+
+.jfx-button.chat-new-messages-button:hover, .jfx-button.chat-new-messages-button:focus-visible {
+    -fx-background-color: derive(-bs-rd-message-bubble-other, -6%);
+}
+
+#message-list-view.list-cell {
+    -fx-padding: 0.25em 0.583em 0.25em 0.583em;
+}
+
+
+#message-list-view.list-view:focused {
+    -fx-background-color: -bs-rd-chat-background;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+#message-list-view.list-view:input-visible {
+    -fx-border-color: -bs-rd-separator;
+    -fx-border-width: 0 0 1 0;
+}
+
+#message-list-view .scroll-bar,
+#message-list-view .scroll-bar .track,
+#message-list-view .scroll-bar .track-background {
+    -fx-background-color: -bs-rd-chat-background;
+    -fx-border-color: -bs-rd-chat-background;
+}
+
+/* bubble */
+.chat-bubble-arrow {
+    -fx-min-width: 16;
+    -fx-pref-width: 16;
+    -fx-max-width: 16;
+    -fx-min-height: 22;
+    -fx-pref-height: 22;
+    -fx-max-height: 22;
+    -fx-background-repeat: no-repeat;
+    -fx-scale-shape: false;
+    -fx-position-shape: false;
+}
+
+#message-bubble-green {
+    -fx-background-color: -bs-rd-message-bubble-system;
+    -fx-background-radius: 10 10 10 10;
+    -fx-border-color: -bs-rd-message-bubble-system-border;
+    -fx-border-radius: 10 10 10 10;
+    -fx-border-width: 1;
+}
+
+#message-bubble-blue {
+    -fx-background-color: -bs-rd-message-bubble;
+    -fx-background-radius: 10 10 10 10;
+}
+
+#message-bubble-grey {
+    -fx-background-color: -bs-rd-message-bubble-other;
+    -fx-background-radius: 10 10 10 10;
+}
+
+.attachment-icon {
+    -fx-text-fill: white;
+    -fx-cursor: hand;
+}
+
+.attachment-icon-black {
+    -fx-text-fill: -bs-text-color;
+    -fx-cursor: hand;
+}
+
+/*******************************************************************************
+ *                                                                             *
+ * Grid pane                                                                   *
+ *                                                                             *
+ ******************************************************************************/
+.grid-pane {
+    -fx-background-color: -bs-color-background-popup-blur;
+    -fx-background-insets: 10;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-padding: 35, 40, 30, 40;
+}
+
+.grid-pane-separator {
+    -fx-border-color: -bs-rd-separator;
+    -fx-border-width: 0 0 1 0;
+    -fx-translate-y: -2;
+}
+
+.grid-pane .text-area {
+    -fx-border-width: 1;
+    -fx-border-color: -bs-color-border-form-field;
+    -fx-text-fill: -bs-text-color;
+}
+
+/********************************************************************************************************************
+ *                                                                                                                  *
+ * Market overview                                                                                                  *
+ *                                                                                                                  *
+ ********************************************************************************************************************/
+.chart-pane {
+    -fx-background-color: -bs-background-color;
+}
+
+#charts .chart-legend, #charts-dao .chart-legend {
+    -fx-font-size: 1.077em;
+    -fx-alignment: center;
+}
+
+#charts .axis, #price-chart .axis, #volume-chart .axis, #charts-dao .axis {
+    -fx-tick-label-fill: -bs-rd-font-lighter;
+    -fx-tick-label-font-size: 0.769em;
+    -fx-font-size: 0.880em;
+}
+
+#price-chart  .axis-tick-mark-text-node,
+#volume-chart .axis-tick-mark-text-node,
+#charts-dao   .axis-tick-mark-text-node {
+    -fx-text-alignment: center;
+}
+
+.chart-pane, .chart-plot-background, #charts .chart-plot-background {
+    -fx-background-color: transparent;
+}
+
+.deviation-scale-label {
+    -fx-text-fill: -bs-rd-font-lighter;
+    -fx-font-size: 0.769em;
+    -fx-padding: 0;
+}
+
+.deviation-scale-tick {
+    -fx-stroke: -bs-color-gray-line;
+    -fx-stroke-width: 1;
+}
+
+.deviation-scale-minor-tick {
+    -fx-stroke: -bs-color-gray-line;
+    -fx-stroke-width: 1;
+}
+
+.deviation-scale-zero-line {
+    -fx-stroke: -bs-color-gray-line;
+    -fx-stroke-width: 1;
+    -fx-stroke-dash-array: 2 3;
+    -fx-opacity: 0.5;
+}
+
+.chart-horizontal-grid-line {
+    -fx-stroke: -bs-color-gray-line;
+    -fx-stroke-width: 1;
+    -fx-stroke-dash-array: 2 3;
+    -fx-opacity: 0.55;
+}
+
+.deviation-scale-label:market {
+    -fx-text-fill: -bs-text-color;
+}
+
+/* the pinned scale of an empty book and its volume title hide in place, which keeps the plot where it is */
+.chart-pane:empty #charts .axis {
+    -fx-tick-label-fill: transparent;
+}
+
+.chart-pane:empty #charts .axisy {
+    -fx-border-color: transparent; /* the volume axis line, which the light theme draws */
+}
+
+.chart-pane:empty #charts .axisy .axis-label {
+    -fx-text-fill: transparent;
+}
+
+.chart-pane:empty .axis-tick-mark, .chart-pane:empty .chart-vertical-zero-line, .chart-pane:empty .chart-horizontal-grid-line {
+    -fx-stroke: transparent;
+}
+
+/* Focus on the depth chart: a marker on the offer's step, a guide, chips on both scales and a label.
+   The side sets the color, which stays neutral for a bare price. */
+.chart-focus {
+    -bs-chart-focus: -bs-chart-chip-neutral;
+}
+
+.chart-focus.bid {
+    -bs-chart-focus: -bs-buy;
+}
+
+.chart-focus.ask {
+    -bs-chart-focus: -bs-sell;
+}
+
+.chart-focus-halo {
+    -fx-fill: -bs-chart-focus;
+    -fx-opacity: 0.22;
+}
+
+.chart-focus-dot {
+    -fx-fill: -bs-chart-focus;
+    -fx-stroke: -bs-background-color;
+    -fx-stroke-width: 2;
+}
+
+.chart-focus-guide {
+    -fx-stroke: -bs-chart-focus;
+    -fx-stroke-dash-array: 3 3;
+    -fx-opacity: 0.85;
+}
+
+.chart-focus.gap .chart-focus-guide {
+    -fx-stroke: -bs-rd-font-lighter;
+    -fx-opacity: 0.7;
+}
+
+/* the ring which grows and fades around the dot on a new offer's step corner */
+.chart-new-offer-ring {
+    -fx-fill: transparent;
+    -fx-stroke: -bs-chart-focus;
+    -fx-stroke-width: 2;
+}
+
+.chart-focus-chip {
+    -fx-background-color: -bs-chart-focus;
+    -fx-background-radius: 3;
+    -fx-text-fill: white;
+    -fx-font-size: 10.5px;
+    -fx-padding: 0 7 0 7;
+    -fx-alignment: center;
+}
+
+.chart-focus-label {
+    -fx-background-color: -bs-color-background-pane;
+    -fx-background-radius: 4;
+    -fx-border-color: -bs-offer-card-border;
+    -fx-border-radius: 4;
+    -fx-padding: 6 9 6 9;
+}
+
+.chart-focus-label .label {
+    -fx-text-fill: -bs-rd-font-lighter;
+    -fx-font-size: 11px;
+}
+
+.chart-focus-label .chart-focus-amount {
+    -fx-text-fill: -bs-text-color;
+    -fx-font-size: 12px;
+}
+
+/* the outline in the page color keeps the grid lines off the note's letters */
+.chart-empty-note {
+    -fx-fill: -bs-rd-font-lighter;
+    -fx-font-size: 12.5px;
+    -fx-stroke: -bs-content-background-gray;
+    -fx-stroke-width: 3;
+    -fx-stroke-type: outside;
+}
+
+.chart-empty-book .label {
+    -fx-text-fill: -bs-rd-font-lighter;
+    -fx-font-size: 12px;
+}
+
+.chart-empty-book .chart-empty-title {
+    -fx-text-fill: -bs-text-color;
+    -fx-font-size: 14px;
+    -fx-padding: 0 0 4 0;
+}
+
+.chart-empty-book .hyperlink {
+    -fx-font-size: 12px;
+    -fx-padding: 0;
+}
+
+.chart-empty-book .hyperlink.buy {
+    -fx-text-fill: -bs-buy;
+}
+
+.chart-empty-book .hyperlink.sell {
+    -fx-text-fill: -bs-sell;
+}
+
+#charts-dao .default-color0.chart-area-symbol {
+    -fx-background-color: -bs-sell, -bs-background-color;
+}
+
+#charts .default-color0.chart-series-area-line {
+    -fx-stroke: -bs-buy;
+    -fx-stroke-width: 2px;
+}
+
+#charts .default-color1.chart-series-area-line, #charts-dao .default-color0.chart-series-area-line {
+    -fx-stroke: -bs-sell;
+    -fx-stroke-width: 2px;
+}
+
+/* The .chart-line-symbol rules change the color of the legend symbol */
+#charts-dao .default-color0.chart-series-line { -fx-stroke: -bs-chart-dao-line1; }
+#charts-dao .default-color0.chart-line-symbol { -fx-background-color: -bs-chart-dao-line1, -bs-chart-dao-line1; }
+
+#charts-dao .default-color1.chart-series-line { -fx-stroke: -bs-chart-dao-line2; }
+#charts-dao .default-color1.chart-line-symbol { -fx-background-color: -bs-chart-dao-line2, -bs-chart-dao-line2; }
+
+#charts-dao .default-color2.chart-series-line { -fx-stroke: -bs-chart-dao-line3; }
+#charts-dao .default-color2.chart-line-symbol {
+    -fx-background-color: -bs-chart-dao-line3, -bs-chart-dao-line3;
+}
+
+#charts-dao .default-color3.chart-series-line {
+    -fx-stroke: -bs-chart-dao-line4;
+}
+
+#charts-dao .default-color3.chart-line-symbol {
+    -fx-background-color: -bs-chart-dao-line4, -bs-chart-dao-line4;
+}
+
+#charts-dao .default-color4.chart-series-line {
+    -fx-stroke: -bs-chart-dao-line5;
+}
+
+#charts-dao .default-color4.chart-line-symbol {
+    -fx-background-color: -bs-chart-dao-line5, -bs-chart-dao-line5;
+}
+
+#charts-dao .default-color5.chart-series-line {
+    -fx-stroke: -bs-chart-dao-line6;
+}
+
+#charts-dao .default-color5.chart-line-symbol {
+    -fx-background-color: -bs-chart-dao-line6, -bs-chart-dao-line6;
+}
+
+#charts-dao .default-color6.chart-series-line {
+    -fx-stroke: -bs-chart-dao-line7;
+}
+
+#charts-dao .default-color6.chart-line-symbol {
+    -fx-background-color: -bs-chart-dao-line7, -bs-chart-dao-line7;
+}
+
+#charts-dao .default-color7.chart-series-line {
+    -fx-stroke: -bs-chart-dao-line8;
+}
+
+#charts-dao .default-color7.chart-line-symbol {
+    -fx-background-color: -bs-chart-dao-line8, -bs-chart-dao-line8;
+}
+
+#charts-dao .default-color8.chart-series-line {
+    -fx-stroke: -bs-chart-dao-line9;
+}
+
+#charts-dao .default-color8.chart-line-symbol {
+    -fx-background-color: -bs-chart-dao-line9, -bs-chart-dao-line9;
+}
+
+#charts-dao .default-color9.chart-series-line {
+    -fx-stroke: -bs-chart-dao-line10;
+}
+
+#charts-dao .default-color9.chart-line-symbol {
+    -fx-background-color: -bs-chart-dao-line10, -bs-chart-dao-line10;
+}
+
+
+#charts-dao .default-color10.chart-series-line {
+    -fx-stroke: -bs-chart-dao-line11;
+}
+
+#charts-dao .default-color10.chart-line-symbol {
+    -fx-background-color: -bs-chart-dao-line11, -bs-chart-dao-line11;
+}
+
+#charts-legend-toggle0 {
+    -bs-pill-toggle-color: -bs-chart-dao-line1;
+}
+
+#charts-legend-toggle1 {
+    -bs-pill-toggle-color: -bs-chart-dao-line2;
+}
+
+#charts-legend-toggle2 {
+    -bs-pill-toggle-color: -bs-chart-dao-line3;
+}
+
+#charts-legend-toggle3 {
+    -bs-pill-toggle-color: -bs-chart-dao-line4;
+}
+
+#charts-legend-toggle4 {
+    -bs-pill-toggle-color: -bs-chart-dao-line5;
+}
+
+#charts-legend-toggle5 {
+    -bs-pill-toggle-color: -bs-chart-dao-line6;
+}
+
+#charts-legend-toggle6 {
+    -bs-pill-toggle-color: -bs-chart-dao-line7;
+}
+
+#charts-legend-toggle7 {
+    -bs-pill-toggle-color: -bs-chart-dao-line8;
+}
+
+#charts-legend-toggle8 {
+    -bs-pill-toggle-color: -bs-chart-dao-line9;
+}
+
+#charts-legend-toggle9 {
+    -bs-pill-toggle-color: -bs-chart-dao-line10;
+}
+
+#charts-legend-toggle10 {
+    -bs-pill-toggle-color: -bs-chart-dao-line11;
+}
+
+#charts-dao .chart-series-line {
+    -fx-stroke-width: 2px;
+}
+
+.chart-vertical-grid-lines {
+    -fx-stroke: transparent;
+}
+
+#charts .axis-label {
+    -fx-font-size: 0.769em;
+    -fx-alignment: center-left;
+}
+
+#charts .axisy .axis-label {
+    -fx-alignment: center;
+}
+
+#chart-navigation-label {
+    -fx-text-fill: -bs-rd-font-lighter;
+    -fx-font-size: 0.769em;
+    -fx-alignment: center;
+}
+
+#chart-navigation-center-pane {
+    -fx-background-color: -bs-progress-bar-track;
+}
+
+/********************************************************************************************************************
+ *                                                                                                                  *
+ * Highlight buttons                                                                                                  *
+ *                                                                                                                  *
+ ********************************************************************************************************************/
+/* keep mouse focus from tinting highlight buttons after a popup closes */
+#buy-button-big, #buy-button, #sell-button-big, #sell-button {
+    -jfx-disable-visual-focus: true;
+}
+
+#buy-button-big {
+    -fx-font-size: 1em;
+    -fx-background-color: -bs-buy;
+    -fx-text-fill: -bs-white;
+}
+
+#buy-button {
+    -fx-background-color: -bs-buy;
+    -fx-text-fill: -bs-white;
+}
+
+#buy-button-big:hover, #buy-button:hover,
+#buy-button-big:focus-visible, #buy-button:focus-visible {
+    -fx-background-color: derive(-bs-buy, -10%);
+}
+
+/* single colour coin mark for coloured buttons */
+.vey-mark {
+    -fx-shape: "M12 0C5.365 0 0 5.373 0 12.015c0 1.335.228 2.607.618 3.81h3.577V5.729L12 13.545l7.805-7.815v10.095h3.577c.389-1.203.618-2.475.618-3.81C24 5.375 18.635 0 12 0m-1.788 15.307-3.417-3.421v6.351H1.758C3.87 21.689 7.678 24 12 24s8.162-2.311 10.245-5.764h-5.04v-6.351l-3.386 3.421-1.788 1.79-1.814-1.79z";
+    -fx-background-color: -bs-white;
+    -fx-min-width: 18px;
+    -fx-pref-width: 18px;
+    -fx-max-width: 18px;
+    -fx-min-height: 18px;
+    -fx-pref-height: 18px;
+    -fx-max-height: 18px;
+}
+
+#copy-button-thin {
+    -fx-background-color: -bs-buy;
+    -fx-text-fill: -bs-white;
+    -fx-min-height: 30px;
+    -fx-max-height: 30px;
+    -fx-pref-height: 30px;
+}
+
+#sell-button-big {
+    -fx-background-color: -bs-sell;
+    -fx-text-fill: -bs-white;
+    -fx-font-size: 1em;
+}
+
+#sell-button {
+    -fx-background-color: -bs-sell;
+    -fx-text-fill: -bs-white;
+}
+
+#sell-button-big:hover, #sell-button:hover,
+#sell-button-big:focus-visible, #sell-button:focus-visible {
+    -fx-background-color: derive(-bs-sell, -10%);
+}
+
+#sell-button-big.grey-style, #buy-button-big.grey-style,
+#sell-button.grey-style, #buy-button.grey-style {
+    -fx-background-color: -bs-color-gray-bbb;
+    -fx-text-fill: -bs-rd-font-dark-gray;
+}
+
+.action-button:disabled, #sell-button:disabled, #buy-button:disabled {
+    -fx-background-color: -bs-color-gray-0;
+    -fx-text-fill: -bs-rd-font-dark-gray;
+}
+
+.action-button.busy-button:busy {
+    -fx-background-color: -bs-color-background-form-field;
+    -fx-text-fill: -bs-text-color;
+    -fx-opacity: 1;
+    -fx-cursor: default;
+}
+
+.busy-button .busyanimation,
+.busy-button .label {
+    -fx-opacity: 1;
+}
+
+.busy-button .busyanimation .arc {
+    -fx-stroke: -bs-hero-primary;
+    -fx-stroke-width: 2;
+}
+
+/********************************************************************************************************************
+ *                                                                                                                  *
+ * Popups                                                                                                           *
+ *                                                                                                                  *
+ ********************************************************************************************************************/
+.popup-headline {
+    -fx-font-size: 1.538em;
+    -fx-text-fill: -bs-rd-font-dark;
+}
+
+.popup-headline-information {
+    -fx-font-size: 1.538em;
+    -fx-text-fill: -bs-color-primary;
+}
+
+.popup-headline-warning {
+    -fx-font-size: 1.538em;
+    -fx-text-fill: -bs-rd-error-red;
+}
+
+.popup-icon-information {
+    -fx-text-fill: -bs-color-primary;
+}
+
+.popup-icon-warning {
+    -fx-text-fill: -bs-rd-error-red;
+}
+
+.popup-headline-information.label .glyph-icon,
+.popup-headline-warning.label .glyph-icon,
+.popup-icon-information.label .glyph-icon,
+.popup-icon-warning.label .glyph-icon {
+    -fx-fill: -bs-color-primary;
+}
+
+.popup-bg {
+    -fx-font-size: 1.077em;
+    -fx-background-color: -bs-color-background-popup-blur;
+    -fx-background-insets: 44;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-effect: dropshadow(gaussian, -bs-popup-shadow-light-mode, 28, 0, 0, 2);
+}
+
+.notification-popup-bg, .peer-info-popup-bg {
+    -fx-font-size: 0.846em;
+    -fx-text-fill: -bs-rd-font-dark;
+    -fx-background-color: -bs-color-background-popup;
+    -fx-background-insets: 44;
+    -fx-effect: dropshadow(gaussian, -bs-popup-shadow-light-mode, 28, 0, 0, 2);
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+}
+
+/* trim the notification's top and right shadow margins at the app boundary */
+.notification-popup-bg {
+    -fx-background-insets: 10 10 44 44;
+}
+
+/* an RTL root is mirrored, so the trimmed side is the logical left */
+.notification-popup-bg:dir(rtl) {
+    -fx-background-insets: 10 44 44 10;
+}
+
+.popup-bg-top {
+    -fx-font-size: 1.077em;
+    -fx-text-fill: -bs-rd-font-dark;
+    -fx-background-color: -bs-color-background-popup-blur;
+    -fx-background-insets: 44;
+    -fx-background-radius: 0 0 8 8;
+}
+
+.popup-dropshadow {
+    -fx-effect: dropshadow(gaussian, -bs-popup-shadow, 28, 0, 0, 2);
+}
+
+/* nested prompts keep a visible edge where the dark theme's shadow does not show, drawn as a
+   background layer because a border would add to the content insets */
+.popup-bg.popup-nested {
+    -fx-background-color: -bs-popup-nested-border, -bs-color-background-popup-blur;
+    -fx-background-insets: 44, 45;
+    -fx-background-radius: 8, 7;
+}
+
+/* Scroll shell for popups capped to the default window size (Overlay#constrainToScreen) */
+.scroll-pane.popup-scroll-pane,
+.popup-scroll-pane > .viewport,
+.popup-scroll-pane > .corner {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.popup-scroll-pane > .scroll-bar,
+.popup-scroll-pane > .scroll-bar .track,
+.popup-scroll-pane > .scroll-bar .track-background {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+/* capped popups paint the card on the scroll shell: the bar sits inside it and a slim frame holds the shadow */
+.popup-scroll-shell {
+    -fx-background-color: -bs-color-background-popup-blur;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+    -fx-effect: null;
+}
+
+.popup-scroll-shell.notification-popup-bg {
+    -fx-background-color: -bs-color-background-popup;
+    -fx-effect: dropshadow(gaussian, -bs-popup-shadow-light-mode, 12, 0, 0, 0);
+}
+
+/* the shell paints the card at its edge, so the nested edge follows it there */
+.popup-scroll-shell.popup-nested {
+    -fx-background-insets: 0, 1;
+}
+
+/* keep compact popup shadows inside their narrower transparent margins */
+.grid-pane.popup-dropshadow,
+.popup-scroll-shell.popup-dropshadow {
+    -fx-effect: dropshadow(gaussian, -bs-popup-shadow, 12, 0, 0, 0);
+}
+
+/* inside the capped shell, keep the standard grid-pane inset from the visible card edge (35 padding - 10 bg insets) */
+.popup-scroll-pane .grid-pane {
+    -fx-padding: 25;
+}
+
+/* Bars sit inside the card, inset from its rounded corners */
+.popup-scroll-pane > .scroll-bar:vertical {
+    -fx-padding: 8 0 8 0;
+}
+
+.popup-scroll-pane > .scroll-bar:horizontal {
+    -fx-padding: 0 8 0 8;
+}
+
+.notification-popup-headline, peer-info-popup-headline {
+    -fx-font-size: 1.077em;
+    /*-fx-font-weight: bold;*/
+    -fx-text-fill: -bs-color-primary;
+}
+
+/********************************************************************************************************************
+ *                                                                                                                  *
+ * Hero info windows (welcome, trade feedback, support info)                                                        *
+ *                                                                                                                  *
+ ********************************************************************************************************************/
+.hero-accent-primary {
+    -hero-accent: -bs-hero-primary;
+    -hero-accent-strong: rgba(28, 96, 220, 0.18);
+    -hero-accent-faint: rgba(28, 96, 220, 0.06);
+}
+
+.hero-accent-green {
+    -hero-accent: rgb(62, 163, 74);
+    -hero-accent-strong: rgba(62, 163, 74, 0.18);
+    -hero-accent-faint: rgba(62, 163, 74, 0.06);
+}
+
+.hero-accent-orange {
+    -hero-accent: rgb(242, 104, 34);
+    -hero-accent-strong: rgba(242, 104, 34, 0.18);
+    -hero-accent-faint: rgba(242, 104, 34, 0.06);
+}
+
+.hero-accent-purple {
+    -hero-accent: -bs-hero-purple;
+    -hero-accent-strong: rgba(126, 87, 194, 0.18);
+    -hero-accent-faint: rgba(126, 87, 194, 0.06);
+}
+
+.hero-accent-amber {
+    -hero-accent: rgb(248, 178, 73);
+    -hero-accent-strong: rgba(248, 178, 73, 0.18);
+    -hero-accent-faint: rgba(248, 178, 73, 0.06);
+}
+
+.hero-header-icon-box {
+    -fx-background-color: linear-gradient(to bottom right, -hero-accent-strong, -hero-accent-faint);
+    -fx-background-radius: 25;
+    -fx-min-height: 50;
+    -fx-pref-height: 50;
+    -fx-max-height: 50;
+}
+
+.hero-header-icon {
+    -fx-fill: -hero-accent;
+}
+
+.hero-header-title {
+    -fx-font-size: 1.4em;
+    -fx-font-family: "IBM Plex Sans Medium";
+    -fx-text-fill: -hero-accent;
+}
+
+.hero-header-subtitle {
+    -fx-font-size: 0.92em;
+    -fx-text-fill: -bs-rd-font-dark;
+}
+
+.hero-header-divider {
+    -fx-background-color: -hero-accent;
+    -fx-opacity: 0.55;
+    -fx-min-height: 1;
+    -fx-pref-height: 1;
+    -fx-max-height: 1;
+}
+
+.hero-feature-row {
+    -fx-padding: 8 24 8 24;
+}
+
+.hero-feature-icon-box {
+    -fx-background-color: linear-gradient(to bottom right, -hero-accent-strong, -hero-accent-faint);
+    -fx-background-radius: 22;
+    -fx-min-width: 44;
+    -fx-pref-width: 44;
+    -fx-max-width: 44;
+    -fx-min-height: 44;
+    -fx-pref-height: 44;
+    -fx-max-height: 44;
+}
+
+.hero-feature-icon {
+    -fx-fill: -hero-accent;
+}
+
+.hero-feature-icon-box .chat-icon {
+    -fx-stroke: -hero-accent;
+}
+
+.hero-feature-title {
+    -fx-font-size: 0.98em;
+    -fx-font-family: "IBM Plex Sans Medium";
+    -fx-text-fill: -bs-rd-font-dark;
+}
+
+.hero-feature-body {
+    -fx-font-size: 0.94em;
+    -fx-text-fill: -bs-rd-font-dark;
+}
+
+.hero-separator {
+    -fx-background-color: -bs-rd-separator;
+    -fx-min-height: 1;
+    -fx-pref-height: 1;
+    -fx-max-height: 1;
+}
+
+.welcome-warning-callout {
+    -fx-background-color: rgba(248, 178, 73, 0.10);
+    -fx-background-radius: 4;
+    -fx-border-color: rgba(248, 178, 73, 0.30);
+    -fx-border-radius: 4;
+    -fx-border-width: 1;
+    -fx-padding: 10 14 10 14;
+}
+
+.welcome-warning-icon {
+    -fx-fill: rgb(248, 178, 73);
+}
+
+.welcome-warning-text {
+    -fx-font-size: 0.92em;
+    -fx-font-family: "IBM Plex Sans Medium";
+    -fx-text-fill: -bs-rd-font-dark;
+}
+
+.account-status-title {
+    -fx-font-size: 0.769em;
+    -fx-font-family: "IBM Plex Sans Medium";
+}
+
+.account-status-inactive-info-item {
+    -fx-text-fill: -bs-color-gray-dim;
+    -fx-fill: -bs-color-gray-dim;
+}
+
+.account-status-active-info-item {
+    -fx-text-fill: -fx-accent;
+    -fx-fill: -fx-accent;
+}
+
+#price-feed-combo {
+    -fx-background-color: none;
+}
+
+/* keep the arrow button unpainted too, or the themes' :focused fill shows as a patch around the caret */
+#price-feed-combo > .arrow-button {
+    -fx-background-color: none;
+}
+
+#price-feed-combo > .list-cell {
+    -fx-text-fill: -bs-rd-font-balance;
+    -fx-font-family: "IBM Plex Sans";
+    -fx-font-size: 1.04em;
+}
+
+#invert-market-price {
+    -fx-text-fill: -bs-color-gray-11;
+}
+
+#popup-qr-code-info {
+    -fx-font-size: 0.846em;
+}
+
+#ident-num-label {
+    -fx-font-weight: bold;
+    -fx-alignment: center;
+    -fx-font-size: 0.769em;
+    -fx-text-fill: -bs-background-color;
+}
+
+#toggle-left {
+    -fx-border-color: -bs-rd-separator-dark;
+    -fx-border-radius: 4 0 0 4;
+    -fx-border-style: solid;
+    -fx-border-width: 1 1 1 1;
+    -fx-background-radius: 4 0 0 4;
+    -fx-border-insets: 0;
+    -fx-background-insets: 1 1 1 1;
+    -fx-background-color: -bs-background-color;
+    -fx-effect: dropshadow(gaussian, -bs-text-color-transparent, 4, 0, 0, 0, 2);
+}
+
+#toggle-center {
+    -fx-border-color: -bs-rd-separator-dark;
+    -fx-border-radius: 0;
+    -fx-border-style: solid;
+    -fx-border-width: 1 1 1 0;
+    -fx-border-insets: 0;
+    -fx-background-insets: 1 1 1 0;
+    -fx-background-radius: 0;
+    -fx-background-color: -bs-background-color;
+    -fx-effect: dropshadow(gaussian, -bs-text-color-transparent, 4, 0, 0, 0, 2);
+}
+
+#toggle-right {
+    -fx-border-color: -bs-rd-separator-dark;
+    -fx-border-radius: 0 4 4 0;
+    -fx-border-width: 1 1 1 0;
+    -fx-border-insets: 0;
+    -fx-background-insets: 1 1 1 0;
+    -fx-background-radius: 0 4 4 0;
+    -fx-background-color: -bs-background-color;
+    -fx-effect: dropshadow(gaussian, -bs-text-color-transparent, 4, 0, 0, 0, 2);
+}
+
+#toggle-center:selected, #toggle-left:selected, #toggle-right:selected {
+    -fx-text-fill: white;
+    -fx-background-color: -bs-toggle-selected;
+}
+
+#toggle-left:hover, #toggle-right:hover, #toggle-center:hover {
+    -fx-background-color: -bs-toggle-selected;
+    -fx-cursor: hand;
+}
+
+/********************************************************************************************************************
+ *                                                                                                                  *
+ * Arbitration                                                                                                      *
+ *                                                                                                                  *
+ ********************************************************************************************************************/
+.message {
+    -fx-text-fill: -bs-text-color;
+}
+
+.message.label .glyph-icon {
+    -fx-fill: -bs-text-color;
+}
+
+.my-message {
+    -fx-text-fill: white;
+}
+
+.my-message.label .glyph-icon {
+    -fx-fill: white;
+}
+
+/* invert the selection since the accent matches the bubble */
+.my-message.text-area:focused {
+    -fx-highlight-fill: white;
+    -fx-highlight-text-fill: -bs-rd-message-bubble;
+}
+
+.message.label,
+.my-message.label {
+    -fx-opacity: 0.6;
+}
+
+.message.label:hover,
+.message.label:focused,
+.my-message.label:hover,
+.my-message.label:focused {
+    -fx-opacity: 1;
+}
+
+.message-header {
+    -fx-text-fill: -bs-color-gray-6;
+    -fx-font-size: 0.846em;
+}
+
+/********************************************************************************************************************
+ *                                                                                                                  *
+ * DAO                                                                                                              *
+ *                                                                                                                  *
+ ********************************************************************************************************************/
+.dao-tx-type-trade-fee-icon,
+.dao-tx-type-trade-fee-icon:hover {
+    -fx-text-fill: -bs-color-green-2;
+}
+
+.dao-tx-type-unverified-icon,
+.dao-tx-type-unverified-icon:hover {
+    -fx-text-fill: -bs-yellow;
+}
+
+.dao-tx-type-invalid-icon,
+.dao-tx-type-invalid-icon:hover {
+    -fx-text-fill: -bs-red-soft;
+}
+
+.dao-tx-type-self-icon,
+.dao-tx-type-self-icon:hover {
+    -fx-text-fill: -bs-color-gray-2;
+}
+
+.dao-tx-type-proposal-fee-icon,
+.dao-tx-type-proposal-fee-icon:hover {
+    -fx-text-fill: -bs-color-green-4;
+}
+
+.dao-tx-type-genesis-icon,
+.dao-tx-type-genesis-icon:hover {
+    -fx-text-fill: -fx-accent;
+}
+
+.dao-tx-type-received-funds-icon,
+.dao-tx-type-received-funds-icon:hover {
+    -fx-text-fill: -bs-green-soft;
+}
+
+.dao-tx-type-sent-funds-icon,
+.dao-tx-type-sent-funds-icon:hover {
+    -fx-text-fill: -bs-red-soft;
+}
+
+.dao-tx-type-vote-icon,
+.dao-tx-type-vote-icon:hover {
+    -fx-text-fill: -bs-color-blue-5;
+}
+
+.dao-tx-type-vote-reveal-icon,
+.dao-tx-type-vote-reveal-icon:hover {
+    -fx-text-fill: -bs-color-blue-4;
+}
+
+.dao-tx-type-issuance-icon,
+.dao-tx-type-issuance-icon:hover {
+    -fx-text-fill: -bs-color-green-3;
+}
+
+.dao-tx-type-lockup-icon,
+.dao-tx-type-lockup-icon:hover {
+    -fx-text-fill: -bs-color-blue-5;
+}
+
+.dao-tx-type-unlock-icon,
+.dao-tx-type-unlock-icon:hover {
+    -fx-text-fill: -bs-color-green-3;
+}
+
+.dao-tx-type-bsq-swap-icon,
+.dao-tx-type-bsq-swap-icon:hover {
+    -fx-text-fill: -bs-color-blue-4;
+}
+
+.dao-accepted-icon {
+    -fx-text-fill: -bs-color-primary;
+}
+
+.dao-rejected-icon {
+    -fx-text-fill: -bs-rd-error-red;
+}
+
+.dao-ignored-icon {
+    -fx-text-fill: -bs-color-gray-4;
+}
+
+.compensation-root {
+    -fx-background-insets: 0, 0 0 0 0;
+}
+
+.info-icon {
+    -fx-text-fill: -fx-accent;
+}
+
+.info-icon-button {
+    -fx-cursor: hand;
+    -fx-background-color: transparent;
+}
+
+.price-trend-up {
+    -fx-text-fill: -bs-color-primary;
+    -fx-padding: 2 0 0 0;
+}
+
+.price-trend-down {
+    -fx-text-fill: -bs-red;
+    -fx-padding: 2 0 0 0;
+}
+
+/********************************************************************************************************************
+ *                                                                                                                  *
+ * News                                                                                                             *
+ *                                                                                                                  *
+ ********************************************************************************************************************/
+
+.news-version {
+    -fx-alignment: center-left;
+    -fx-font-size: 1em;
+}
+
+.news-feature-headline {
+    -fx-font-size: 1.077em;
+    -fx-text-fill: -bs-rd-font-dark-gray;
+    -fx-font-family: "IBM Plex Sans Medium";
+}
+
+.news-feature-description {
+    -fx-font-size: 1em;
+    -fx-text-fill: -bs-rd-font-dark-gray;
+}
+
+.news-feature-image {
+    -fx-border-style: solid;
+    -fx-border-width: 1;
+    -fx-border-color: -bs-rd-separator-dark;
+}
+/********************************************************************************************************************
+ *                                                                                                                  *
+ * Notifications                                                                                                    *
+ *                                                                                                                  *
+ ********************************************************************************************************************/
+#notification-erase-button {
+    -fx-background-color: -bs-red-soft;
+    -fx-text-fill: -bs-background-color;
+}
+
+.status-icon {
+    -fx-text-fill: -bs-color-gray-6;
+}
+
+.status-icon.error-text {
+    -fx-text-fill: -bs-rd-error-red;
+}
+
+/********************************************************************************************************************
+ *                                                                                                                  *
+ * Popover                                                                                                          *
+ *                                                                                                                  *
+ ********************************************************************************************************************/
+.popover > .content {
+    -fx-padding: 10;
+    -fx-background-color: -bs-color-background-popup;
+    -fx-border-radius: 3;
+    -fx-background-radius: 3;
+    -fx-background-insets: 1;
+}
+
+.popover > .content .default-text {
+    -fx-text-fill: -bs-text-color;
+}
+
+.popover > .content .text-field {
+    -fx-background-color: -bs-color-background-form-field-readonly !important;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+}
+
+.popover > .border {
+    -fx-stroke: linear-gradient(to bottom, -bs-text-color-transparent, -bs-text-color-dropshadow) !important;
+    -fx-fill: -bs-color-background-popup !important;
+}
+
+/********************************************************************************************************************
+ *                                                                                                                  *
+ * Other                                                                                                          *
+ *                                                                                                                  *
+ ********************************************************************************************************************/
+.input-with-border {
+    -fx-border-width: 1;
+    -fx-border-color: -bs-color-border-form-field;
+    -fx-border-insets: 1 0 1 0;
+    -fx-background-insets: 1 0 1 0;
+}
+
+.table-view.non-interactive-table .column-header .label {
+    -fx-text-fill: -bs-text-color-dim2;
+}
+
+.highlight-text {
+    -fx-text-fill: -fx-dark-text-color !important;
+}
+
+.grid-pane .text-area,
+.flat-text-area-with-border {
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-font-size: 1.077em;
+    -fx-font-family: "IBM Plex Sans";
+    -fx-font-weight: normal;
+    -fx-text-fill: -bs-rd-font-dark-gray !important;
+    -fx-border-width: 1;
+    -fx-border-color: -bs-color-border-form-field !important;
+}
+
+.grid-pane .text-area:readonly,
+.flat-text-area-with-border {
+    -fx-background-color: transparent !important;
+}
+
+.flat-text-area-with-border {
+    -fx-padding: 10 14 10 14;
+}
+
+.grid-pane .text-area {
+    -fx-max-height: 150 !important;
+}
+
+.passphrase-copy-box {
+    -fx-border-width: 1;
+    -fx-border-color: -bs-color-border-form-field;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-padding: 13;
+    -fx-background-insets: 0;
+}
+
+.passphrase-copy-box > .jfx-text-field {
+    -fx-padding: 0;
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+}
+
+.passphrase-copy-box .label {
+    -fx-text-fill: white;
+    -fx-padding: 0;
+}
+
+.passphrase-copy-box .jfx-button {
+    -fx-padding: 5 15 5 15;
+    -fx-background-radius: 999;
+    -fx-border-radius: 999;
+    -fx-min-height: 0;
+    -fx-font-size: 1.077em;
+    -fx-font-family: "IBM Plex Sans";
+    -fx-font-weight: normal;
+}
+
+.popup-with-input {
+    -fx-background-color: -bs-color-background-popup-input;
+}
+
+/* Confirmation and payment instruction popups */
+.review-popup {
+    -fx-font-size: 14px;
+    -review-red: #d73030;
+    -review-green: #3ea34a;
+    -review-amber: #c98a1c;
+    -review-gated-background: #e7eaef;
+    -review-gated-text: #53657f;
+}
+.review-popup.hero-accent-green, .review-popup .hero-accent-green { -hero-accent: -review-green; }
+.review-popup.hero-accent-amber, .review-popup .hero-accent-amber { -hero-accent: -review-amber; }
+.review-popup.hero-accent-red, .review-popup .hero-accent-red {
+    -hero-accent: -review-red;
+    -hero-accent-strong: rgba(215, 48, 48, 0.20);
+    -hero-accent-faint: rgba(215, 48, 48, 0.07);
+}
+.review-popup .confirm-send-icon {
+    -fx-background-color: linear-gradient(to bottom right, -hero-accent-strong, -hero-accent-faint);
+}
+.review-popup .confirm-send-icon .glyph-icon { -fx-fill: -hero-accent; }
+.review-popup .confirm-send-title { -fx-font-size: 16px; }
+.review-popup .confirm-send-fiat { -fx-font-size: 14px; }
+.review-popup .confirm-send-sheet {
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-padding: 14 18;
+    -fx-spacing: 12;
+}
+.review-popup .confirm-send-row-label,
+.review-popup .confirm-send-row-value { -fx-font-size: 13px; }
+.review-popup .confirm-send-row-fiat { -fx-font-size: 12px; }
+.review-popup .confirm-send-address { -fx-font-size: 12.5px; }
+.review-popup .review-mono { -fx-font-family: "IBM Plex Mono"; -fx-font-size: 12.5px; -fx-text-fill: -bs-text-color; }
+.review-popup .review-name { -fx-font-size: 15px; -fx-font-family: "IBM Plex Sans Medium"; -fx-text-fill: -bs-text-color; }
+.review-popup .review-amount-number { -fx-fill: -bs-text-color; -fx-font-family: "IBM Plex Sans Medium"; }
+.review-popup .review-amount-currency { -fx-fill: -bs-color-gray-6; -fx-font-family: "IBM Plex Sans Medium"; }
+.review-popup .review-hero-amount .review-amount-number { -fx-font-size: 28px; }
+.review-popup .review-hero-amount .review-amount-currency { -fx-font-size: 20px; }
+.review-popup .review-strip-amount .review-amount-number { -fx-font-size: 22px; }
+.review-popup .review-strip-amount .review-amount-currency { -fx-font-size: 16px; }
+.review-popup .review-small-amount .review-amount-number { -fx-font-size: 16px; }
+.review-popup .review-small-amount .review-amount-currency { -fx-font-size: 13px; }
+.review-popup .review-footer { -fx-font-size: 12.5px; -fx-text-fill: -bs-color-gray-6; }
+.review-popup .review-footer-icon { -fx-fill: -bs-color-gray-6; }
+.review-popup .action-button { -fx-font-family: "IBM Plex Sans Medium"; -fx-font-size: 14px; -fx-min-height: 40; -fx-padding: 8 28; }
+.review-popup .confirm-send-cancel { -fx-font-size: 13px; -fx-min-height: 36; }
+.review-popup .review-danger { -fx-background-color: -review-red; }
+.review-popup .review-danger:hover { -fx-background-color: derive(-review-red, -10%); }
+.review-popup .action-button-gated:disabled {
+    -fx-opacity: 1;
+    -fx-background-color: -review-gated-background;
+    -fx-text-fill: -review-gated-text;
+}
+.review-popup .review-dont-show { -fx-font-size: 13px; -fx-text-fill: -bs-color-gray-6; }
+.review-popup .review-acknowledgement { -fx-font-size: 13.5px; -fx-text-fill: -bs-text-color; }
+.review-popup .hero-header-title { -fx-font-size: 19.5px; }
+.review-popup .hero-header-subtitle { -fx-font-size: 13px; }
+.review-popup .hero-feature-title { -fx-font-size: 14px; -fx-text-fill: -bs-text-color; }
+.review-popup .hero-feature-body { -fx-font-size: 13.5px; }
+.review-popup .hero-feature-row { -fx-padding: 12 20; }
+.review-popup .review-callout {
+    -fx-background-color: -hero-accent-faint;
+    -fx-border-color: -hero-accent-border;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-padding: 14 16;
+    -fx-spacing: 14;
+}
+.review-popup .review-callout.hero-accent-amber { -hero-accent-border: rgba(248, 178, 73, 0.30); }
+.review-popup .review-callout.hero-accent-purple { -hero-accent-border: rgba(126, 87, 194, 0.30); }
+.review-popup .review-callout .hero-feature-body { -fx-font-size: 13px; }
+.review-popup .review-callout .hero-feature-icon-box,
+.review-popup .review-compact-rows .hero-feature-icon-box {
+    -fx-min-width: 36; -fx-pref-width: 36; -fx-max-width: 36;
+    -fx-min-height: 36; -fx-pref-height: 36; -fx-max-height: 36;
+}
+.review-popup .review-callout .hero-feature-icon,
+.review-popup .review-compact-rows .hero-feature-icon { -fx-font-size: 18px; }
+.review-popup .review-copy-value {
+    -fx-background-color: -bs-confirm-sheet-background;
+    -fx-border-color: -bs-offer-card-border;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-padding: 4 9;
+}
+.review-popup .review-callout .review-copy-value { -fx-background-color: -bs-color-background-popup-blur; -fx-padding: 5 10; }
+.review-popup .review-compact-rows .hero-feature-row { -fx-padding: 12 4; -fx-spacing: 14; }
+.review-popup .review-compact-rows .hero-feature-body { -fx-font-size: 13px; }
+.review-popup .review-restore-sheet { -fx-padding: 6 4; -fx-spacing: 0; }
+.review-popup .review-restore-sheet .hero-feature-row { -fx-padding: 10 14; }
+.review-popup .review-restore-sheet .hero-feature-icon-box {
+    -fx-min-width: 38; -fx-pref-width: 38; -fx-max-width: 38;
+    -fx-min-height: 38; -fx-pref-height: 38; -fx-max-height: 38;
+}
+.review-popup .review-restore-sheet .hero-feature-icon { -fx-font-size: 18px; }
+.review-popup .review-strip,
+.review-popup .review-timeline {
+    -fx-background-color: -bs-confirm-sheet-background;
+    -fx-border-color: -bs-offer-card-border;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-padding: 12 16;
+}
+.review-popup .review-strip-label { -fx-font-size: 12.5px; -fx-text-fill: -bs-color-gray-6; }
+.review-popup .review-pill {
+    -fx-background-color: -hero-accent-faint;
+    -fx-background-radius: 999;
+    -fx-padding: 3 10;
+    -fx-font-size: 12.5px;
+    -fx-font-family: "IBM Plex Sans Medium";
+    -fx-text-fill: -hero-accent;
+}
+.review-popup .review-pill .glyph-icon { -fx-fill: -hero-accent; }
+.review-popup .review-info-buttons .button { -fx-font-size: 13px; -fx-min-height: 36; -fx-padding: 6 28; }
+.review-popup .review-track { -fx-background-color: -bs-offer-card-border; -fx-background-radius: 4; }
+.review-popup .review-track-fill { -fx-background-color: linear-gradient(to right, -hero-accent-strong, -hero-accent); -fx-background-radius: 4; }
+.review-popup .review-track-mid { -fx-background-color: -bs-color-background-popup-blur; }
+.review-popup .review-track-marker {
+    -fx-background-color: -bs-color-background-popup-blur;
+    -fx-background-radius: 7;
+    -fx-border-color: -hero-accent;
+    -fx-border-width: 3;
+    -fx-border-radius: 7;
+}
+.review-popup .review-time-left { -fx-font-size: 20px; -fx-font-family: "IBM Plex Sans Medium"; -fx-text-fill: -bs-text-color; }
+.review-popup .review-timeline-caption { -fx-font-size: 12px; -fx-text-fill: -bs-color-gray-6; }
+.review-popup .review-count { -fx-fill: -bs-text-color; -fx-font-family: "IBM Plex Sans Medium"; }
+.review-popup .review-subtitle-text { -fx-fill: -bs-color-gray-6; -fx-font-size: 14px; }
+.review-popup .review-scroll,
+.review-popup .review-scroll > .viewport { -fx-background-color: transparent; -fx-padding: 0; }
+/* the inner borders are outside the text area's insets, so its auto height would leave the text scrollable by their width */
+.review-popup .selectable-label .scroll-pane,
+.review-popup .selectable-label .content { -fx-border-width: 0; }
+
+.review-popup .jfx-check-box .box {
+    -fx-pref-width: 16;
+    -fx-pref-height: 16;
+    -fx-border-radius: 3;
+    -fx-border-width: 1.5;
+}
+
+.review-popup.hero-accent-amber .review-track-fill { -fx-background-color: linear-gradient(to right, rgba(248, 178, 73, 0.55), -hero-accent); }
+.review-popup.hero-accent-red .review-track-fill { -fx-background-color: linear-gradient(to right, rgba(215, 48, 48, 0.55), -hero-accent); }
+
+.review-popup .review-strong-value { -fx-font-family: "IBM Plex Sans Medium"; }

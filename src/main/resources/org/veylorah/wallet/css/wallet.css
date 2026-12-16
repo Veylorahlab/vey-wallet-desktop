@@ -1,0 +1,271 @@
+/*
+ * VEY Wallet: rules for the wallet's own screens, on top of base.css (Cairnport's stylesheet), theme-dark.css and
+ * theme-vey.css. Colours come only from the tokens in theme-vey.css.
+ */
+
+/* selected top navigation item: mint pill with dark text */
+.nav-button:selected, .nav-primary .nav-button:selected {
+    -fx-background-color: -vey-mint;
+}
+
+.nav-button:selected .text {
+    -fx-fill: -vey-bg;
+}
+
+.nav-button, .nav-secondary-button {
+    -fx-text-fill: -vey-ink;
+}
+
+.nav-primary {
+    -fx-padding: 7 8 7 8;
+    -fx-background-color: transparent;
+}
+
+.wallet-wordmark {
+    -fx-font-family: "IBM Plex Sans";
+    -fx-font-weight: bold;
+    -fx-font-size: 1.25em;
+    -fx-text-fill: -vey-ink;
+}
+
+.wallet-scroll, .wallet-scroll > .viewport {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-border-color: transparent;
+}
+
+/* cards */
+.wallet-card {
+    -fx-background-color: -vey-panel;
+    -fx-background-radius: 10;
+    -fx-border-color: -vey-line;
+    -fx-border-radius: 10;
+}
+
+.wallet-card-title, .wallet-headline {
+    -fx-font-size: 1.3em;
+    -fx-font-weight: bold;
+    -fx-text-fill: -vey-ink;
+}
+
+.wallet-start-title {
+    -fx-font-size: 1.7em;
+    -fx-font-weight: bold;
+    -fx-text-fill: -vey-ink;
+}
+
+.wallet-field-label {
+    -fx-text-fill: -vey-muted;
+    -fx-font-size: 0.92em;
+}
+
+.wallet-hint {
+    -fx-text-fill: -vey-muted;
+    -fx-font-size: 0.92em;
+}
+
+/* inputs */
+.wallet-input, .wallet-input.text-area, .wallet-input.combo-box {
+    -fx-background-color: -vey-line-strong, -vey-bg-2;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 7, 6;
+    -fx-text-fill: -vey-ink;
+    -fx-prompt-text-fill: derive(-vey-muted, -25%);
+    -fx-padding: 8 11 8 11;
+    -fx-highlight-fill: #34503a;
+    -fx-highlight-text-fill: -vey-ink;
+}
+
+.wallet-input:focused {
+    -fx-background-color: -vey-mint, -vey-bg-2;
+}
+
+.wallet-input.text-area {
+    -fx-padding: 3;
+}
+
+.wallet-input.text-area .content {
+    -fx-background-color: -vey-bg-2;
+    -fx-background-radius: 6;
+}
+
+.wallet-input.text-area .scroll-pane, .wallet-input.text-area .scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
+.wallet-input.combo-box {
+    -fx-padding: 3 4 3 4;
+}
+
+.wallet-input.combo-box .list-cell {
+    -fx-text-fill: -vey-ink;
+    -fx-background-color: transparent;
+}
+
+.wallet-input.combo-box .arrow {
+    -fx-background-color: -vey-muted;
+}
+
+.wallet-readonly, .wallet-readonly:focused {
+    -fx-background-color: -vey-line, #061517;
+    -fx-text-fill: -vey-muted;
+}
+
+.wallet-address-input, .wallet-address {
+    -fx-font-family: "IBM Plex Mono";
+}
+
+.wallet-address {
+    -fx-text-fill: -vey-ink;
+    -fx-font-size: 0.95em;
+    -fx-background-color: -vey-bg-2;
+    -fx-background-radius: 6;
+    -fx-padding: 8 10 8 10;
+}
+
+.wallet-check, .wallet-check .text {
+    -fx-text-fill: -vey-ink;
+}
+
+.wallet-check .box, .wallet-check .radio {
+    -fx-background-color: -vey-line-strong, -vey-bg-2;
+    -fx-background-insets: 0, 1;
+}
+
+.wallet-check:selected .mark, .wallet-check:selected .dot {
+    -fx-background-color: -vey-mint;
+}
+
+/* amounts */
+.wallet-amount {
+    -fx-font-family: "IBM Plex Mono";
+    -fx-text-fill: -vey-ink;
+}
+
+.wallet-amount-total {
+    -fx-font-weight: bold;
+    -fx-text-fill: -vey-mint;
+}
+
+.wallet-amount-in {
+    -fx-text-fill: -vey-mint;
+}
+
+.wallet-amount-out {
+    -fx-text-fill: -vey-ink;
+}
+
+/* warnings */
+.wallet-warning-box {
+    -fx-background-color: rgba(237, 206, 128, 0.08);
+    -fx-border-color: -vey-gold;
+    -fx-border-width: 0 0 0 3;
+    -fx-text-fill: -vey-ink;
+    -fx-padding: 10 14 10 14;
+}
+
+.error-text {
+    -fx-text-fill: -vey-error;
+}
+
+/* seed words */
+.wallet-seed-cell {
+    -fx-background-color: -vey-bg-2;
+    -fx-background-radius: 6;
+    -fx-border-color: -vey-line;
+    -fx-border-radius: 6;
+    -fx-padding: 6 9 6 9;
+}
+
+.wallet-seed-number {
+    -fx-text-fill: -vey-muted;
+    -fx-font-size: 0.8em;
+    -fx-min-width: 16;
+}
+
+.wallet-seed-word {
+    -fx-font-family: "IBM Plex Mono";
+    -fx-text-fill: -vey-ink;
+}
+
+/* QR code: always black on white */
+.wallet-qr-frame {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-padding: 8;
+}
+
+/* dialogs */
+.wallet-dim {
+    -fx-background-color: rgba(3, 12, 13, 0.72);
+}
+
+.wallet-dialog {
+    -fx-background-color: -vey-panel;
+    -fx-background-radius: 12;
+    -fx-border-color: -vey-line-strong;
+    -fx-border-radius: 12;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.5), 30, 0, 0, 8);
+}
+
+.wallet-dialog-title {
+    -fx-font-size: 1.35em;
+    -fx-font-weight: bold;
+    -fx-text-fill: -vey-ink;
+}
+
+.wallet-dialog-error {
+    -fx-text-fill: -vey-error;
+}
+
+.wallet-dialog-warning {
+    -fx-text-fill: -vey-gold;
+}
+
+.wallet-dialog-success {
+    -fx-text-fill: -vey-mint;
+}
+
+.wallet-busy-label {
+    -fx-text-fill: -vey-ink;
+    -fx-font-size: 1.1em;
+}
+
+.progress-indicator {
+    -fx-progress-color: -vey-mint;
+}
+
+/* footer */
+.wallet-footer {
+    -fx-background-color: -vey-bg-2;
+    -fx-border-color: -vey-line transparent transparent transparent;
+}
+
+.wallet-footer-text {
+    -fx-text-fill: -vey-muted;
+    -fx-font-size: 0.92em;
+}
+
+.wallet-status-dot {
+    -fx-text-fill: -vey-gold;
+    -fx-font-size: 0.85em;
+}
+
+.wallet-status-ok {
+    -fx-text-fill: -vey-mint;
+}
+
+.wallet-status-off {
+    -fx-text-fill: -vey-error;
+}
+
+/* tables inside cards */
+.wallet-card .table-view {
+    -fx-background-color: transparent;
+    -fx-border-color: -vey-line;
+    -fx-border-radius: 6;
+}
+
+.wallet-card .table-view .placeholder .label {
+    -fx-text-fill: -vey-muted;
+}

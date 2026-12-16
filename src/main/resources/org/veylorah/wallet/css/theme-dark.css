@@ -1,0 +1,754 @@
+.root {
+    -bs-color-primary: rgb(28, 96, 220);
+    -bs-control-accent: #0b65da;
+
+    /* javafx main color palette */
+    -fx-base: #29292a;
+    -fx-background: #29292a;
+    -fx-control-inner-background: #2B2B2B;
+    -fx-dark-text-color: #fcfcfc;
+    -fx-mid-text-color: #dadada;
+    -fx-light-text-color: #cacaca;
+    -fx-text-fill: #dadada;
+
+    /* javafx elements */
+    -fx-accent: -bs-color-primary;
+    -fx-box-border: transparent;
+    -fx-focus-color: #0c59bd;
+    -fx-faint-focus-color: #0c59bd;
+    -fx-selection-bar: #0f87c3;
+    -fx-selection-bar-non-focused: #4181d4;
+    -fx-default-button: derive(-fx-accent, 95%);
+
+    /* inherited base colors */
+    -bs-color-primary-dark: #0c59bd;
+    /* hero window accents, lightened for contrast on dark */
+    -bs-hero-primary: rgb(92, 148, 240);
+    -bs-hero-purple: rgb(155, 124, 216);
+    -bs-text-color: white;
+    -bs-background-color: black;
+    -bs-background-gray: transparent;
+    -bs-content-background-gray: black;
+
+    /* fifty shades of gray */
+    -bs-color-gray-13: #bbb;
+    -bs-color-gray-12: #eaeaea;
+    -bs-color-gray-11: #dadada;
+    -bs-color-gray-10: #cfcecf;
+    -bs-color-gray-6: #afaeb0;
+    -bs-color-gray-5: #424242;
+    -bs-color-gray-4: #929293;
+    -bs-color-gray-3: #656565;
+    -bs-color-gray-2: #504f52;
+    -bs-color-gray-1: #29292a;
+    -bs-color-gray-0: #2B2B2B;
+    -bs-color-hairline: -bs-color-gray-1;
+    -bs-color-gray-dim: #aaaaaa;
+    -bs-color-gray-ddd: #444444;
+    -bs-color-gray-ccc: #7a7a7a;
+    -bs-color-gray-bbb: #5a5a5a;
+    -bs-color-gray-aaa: #29292a;
+    -bs-color-gray-fafa: #0a0a0a;
+    -bs-color-gray-background: black;
+    -bs-color-background-popup: rgb(38, 38, 38);
+    -bs-color-background-popup-blur: rgb(9, 9, 9);
+    -bs-color-background-popup-input: rgb(9, 9, 9);
+    -bs-confirm-sheet-background: rgba(255, 255, 255, 0.04);
+    -bs-color-background-form-field: rgb(26, 26, 26);
+    -bs-color-background-form-field-readonly: rgb(18, 18, 18);
+    -bs-color-border-form-field: rgb(65, 65, 65);
+    -bs-offer-card-border: rgba(255, 255, 255, 0.08);
+    -bs-login-field-border: #4c4c50;
+    -bs-login-field-focus-glow: rgba(56, 128, 255, 0.36);
+    -bs-login-prompt-text: #9a9a9e;
+    -bs-color-background-pane: rgb(15, 15, 15);
+    -bs-color-table-header-background: -bs-color-background-pane;
+    -bs-trade-sidebar-background: rgba(255, 255, 255, 0.018);
+    -bs-color-background-row-even: rgb(19, 19, 19);
+    -bs-color-background-row-odd: rgb(9, 9, 9);
+    -bs-color-background-row-hover: rgb(33, 33, 33);
+    -bs-color-row-sibling-bar: rgba(255, 255, 255, 0.25);
+    -bs-color-row-linked-bar: rgba(255, 255, 255, 0.55);
+    -bs-color-row-new-offer: rgba(255, 255, 255, 0.22);
+    -bs-color-table-cell-dim: -bs-color-gray-ccc;
+    -bs-color-table-cell-disabled: #7a7a7a;
+    -bs-text-color-dim1: rgb(87, 87, 87);
+    -bs-text-color-dim2: rgb(130, 130, 130);
+
+    /* lesser used colors */
+    -bs-color-blue-5: #0a4576;
+    -bs-color-blue-4: #57acc9;
+    -bs-color-blue-3: #9bbdc9;
+    -bs-color-blue-2: #6aa4b6;
+    -bs-color-blue-1: #b5e1ef;
+    -bs-color-blue-0: blue;
+    -bs-color-green-1: #c4d9c5;
+    -bs-color-green-2: #98b999;
+    -bs-color-green-3: #619864;
+    -bs-color-green-4: #15bc1d;
+    -bs-color-green-5: #2a7e2e;
+    -bs-red: #D73030;
+    -bs-turquoise: #2cacaf;
+    -bs-yellow: #ffb60f;
+    -bs-yellow-light: derive(-bs-yellow, 81%);
+    -bs-blue-transparent: #0f87c344;
+    -bs-bg-green: #99ba9c;
+    -bs-rd-green: #25B135;
+    -bs-rd-green-dark: #3EA34A;
+
+    /* other element styling */
+    -bs-rd-nav-border: #535353;
+    -bs-rd-nav-primary-border: rgba(0, 0, 0, 0);
+    -bs-rd-nav-bar-edge: rgba(255, 255, 255, 0.14);
+    -bs-rd-nav-border-color: rgba(255, 255, 255, 0.1);
+    -bs-rd-nav-background: rgb(15, 15, 15);
+    -bs-rd-nav-primary-background: rgb(15, 15, 15);
+    -bs-rd-nav-selected: black;
+    -bs-rd-nav-deselected: rgba(255, 255, 255, 1);
+    -bs-rd-nav-unread-dot-stroke: -bs-rd-nav-primary-background;
+    -bs-rd-nav-badge-neutral: #5a5a5a;
+    -bs-rd-nav-secondary-selected: -fx-accent;
+    -bs-rd-nav-secondary-deselected: -bs-rd-font-light;
+    -bs-rd-nav-button-hover: derive(-bs-rd-nav-background, 10%);
+    -bs-rd-nav-primary-button-hover: derive(-bs-rd-nav-primary-background, 10%);
+    -bs-rd-nav-hover-text: black;
+
+    -bs-content-pane-bg-top: #212121;
+    -bs-rd-tab-border: rgba(255, 255, 255, 0.00);
+    -bs-tab-content-label-hover: rgba(0, 0, 0, 0.03);
+    -bs-combobox-hover: rgba(255, 255, 255, 0.1);
+    -bs-combobox-selected: rgba(21, 188, 29, 0.1);
+    -bs-combo-popup-selected: rgba(56, 128, 255, 0.15);
+    -bs-combo-popup-hover: rgba(255, 255, 255, 0.06);
+    -bs-context-menu-background: #1e1e1f;
+    -bs-context-menu-hover: rgba(92, 148, 240, 0.08);
+    -bs-content-pane-bg-bottom: #29292a;
+    -bs-wizard-backdrop: black;
+    -bs-wizard-card-bg: #1c1c1e;
+    -bs-wizard-card-shadow: rgba(0, 0, 0, 0.55);
+    -bs-scroll-pane-background: transparent;
+    -bs-tab-content-area: transparent;
+    -bs-viewport-background: transparent;
+
+    -bs-footer-pane-background: #29292a;
+    -bs-footer-pane-text: #cfcecf;
+    -bs-footer-pane-line: #29292a;
+
+    -bs-rd-font-balance: white;
+    -bs-rd-font-dark-gray: #d4d4d4;
+    -bs-rd-font-dark: #cccccc;
+    -bs-rd-font-light: #b4b4b4;
+    -bs-rd-font-lighter: #a0a0a0;
+
+    -bs-rd-font-confirmation-label: #504f52;
+    -bs-rd-font-balance-label: #999999;
+
+    -bs-text-color-dropshadow: rgba(45, 45, 49, .75);
+    -bs-popup-shadow: rgba(45, 45, 49, 0.45);
+    -bs-popup-shadow-light-mode: transparent;
+    -bs-popup-nested-border: rgba(255, 255, 255, 0.14);
+    -bs-text-color-transparent: rgba(29, 29, 33, 0.2);
+    -bs-color-gray-line: #504f52;
+
+    -bs-rd-separator: #1F1F1F;
+    -bs-rd-separator-dark: rgb(255, 255, 255, 0.1);
+    -bs-rd-error-red: #d83431;
+    -bs-rd-error-field: #521C1C;
+    -bs-rd-message-bubble: -bs-color-primary;
+    -bs-rd-message-bubble-other: #2c2c2e;
+    -bs-rd-chat-background: #121212;
+    -bs-rd-message-bubble-system: #1c1c1e;
+    -bs-rd-message-bubble-system-border: rgba(255, 255, 255, 0.08);
+    -bs-rd-tooltip-truncated: #afaeb0;
+
+    /*-bs-toggle-selected: rgb(12, 89, 189);*/
+    -bs-toggle-selected: rgb(12, 89, 190);
+    -bs-warning: #db6300;
+    -bs-buy: rgb(80, 180, 90);
+    -bs-buy-focus: derive(-bs-buy, -50%);
+    -bs-buy-hover: derive(-bs-buy, -10%);
+    -bs-sell: rgb(213, 63, 46);
+    -bs-sell-focus: derive(-bs-sell, -50%);
+    -bs-sell-hover: derive(-bs-sell, -10%);
+    -bs-volume-transparent: -bs-buy;
+    -bs-candle-stick-average-line: rgba(21, 188, 29, 0.8);
+    -bs-candle-stick-loss: #ee6563;
+    -bs-candle-stick-won: #15bc1d;
+    -bs-cancel: #1d1d21;
+    -bs-cancel-focus: black;
+    -bs-cancel-hover: #050506;
+    -bs-green-soft: derive(-bs-rd-green, 60%);
+    -bs-red-soft: derive(-bs-rd-error-red, 60%);
+    -bs-progress-bar-track: #272728;
+    -bs-chart-tick: rgba(255, 255, 255, 0.7);
+    -bs-chart-lines: -bs-color-gray-2;
+    -bs-chart-chip-neutral: #4a4a4a;
+    -bs-white: white;
+    -bs-prompt-text: -bs-color-gray-6;
+    -bs-decimals: #db6300;
+    -bs-soft-red: #aa4c3b;
+    -bs-turquoise-light: #11eeee;
+
+    /* dao chart colors */
+    -bs-chart-dao-line1: -bs-color-blue-5;
+    -bs-chart-dao-line2: -bs-color-green-3;
+    -bs-chart-dao-line3: #0195fe;
+    -bs-chart-dao-line4: -bs-soft-red;
+    -bs-chart-dao-line5: -bs-yellow;
+    -bs-chart-dao-line6: -bs-turquoise-light;
+    -bs-chart-dao-line7: #ff6c00;
+    -bs-chart-dao-line8: -bs-turquoise;
+    -bs-chart-dao-line9: #7fad01;
+    -bs-chart-dao-line10: #420080;
+    -bs-chart-dao-line11: #ff3939;
+
+    /* warm accent colour code */
+    -vey-orange: #f26822;
+}
+
+/* table view */
+.table-view, .table-cell:focused, .table-row-cell {
+    -fx-background: transparent;
+    -fx-border-width: 0;
+}
+
+.table-view .column-header {
+    -fx-background-color: -bs-color-background-pane;
+    -fx-border-width: 0;
+}
+
+.table-view {
+    -fx-background-color: derive(-bs-background-color,-30%);
+    -fx-border-width: 0;
+    /* muted selection stays visible while interacting with the selected row's details */
+    -fx-selection-bar: #26374a;
+    -fx-selection-bar-non-focused: -fx-selection-bar;
+}
+
+/** These must be set to override default styles */
+.table-view .table-row-cell:even .table-cell {
+    -fx-background-color: -bs-color-background-row-even;
+    -fx-border-color: -bs-color-background-row-even;
+}
+.table-view .table-row-cell:odd .table-cell {
+    -fx-background-color: -bs-color-background-row-odd;
+    -fx-border-color: -bs-color-background-row-odd;
+}
+.table-view .table-row-cell:filled:hover,
+.table-view.offer-table .table-row-cell:filled:hover {
+    -fx-background-color: -bs-color-background-row-hover;
+}
+.table-view .table-row-cell:filled:hover .table-cell,
+.table-view.offer-table .table-row-cell:filled:hover .table-cell {
+    -fx-background: -bs-color-background-row-hover;
+    -fx-background-color: -bs-color-background-row-hover;
+    -fx-border-color: transparent;
+}
+.table-view .table-row-cell:filled:selected,
+.table-view.offer-table .table-row-cell:filled:selected {
+    -fx-background-color: -fx-selection-bar;
+}
+.table-view .table-row-cell:filled:selected .table-cell,
+.table-view.offer-table .table-row-cell:filled:selected .table-cell {
+    -fx-background: -fx-selection-bar;
+    -fx-background-color: -fx-selection-bar;
+    -fx-border-color: -fx-selection-bar;
+}
+.table-view .table-row-cell:selected .table-cell,
+.table-view .table-row-cell:selected .table-cell .label,
+.table-view .table-row-cell:selected .table-cell .text {
+    -fx-text-fill: -fx-dark-text-color;
+}
+.table-view .table-row-cell:selected .table-cell .hyperlink,
+.table-view .table-row-cell:selected .table-cell .hyperlink .text,
+.table-view .table-row-cell:selected .table-cell .hyperlink-with-icon,
+.table-view .table-row-cell:selected .table-cell .hyperlink-with-icon .text {
+    -fx-fill: -fx-dark-text-color;
+}
+
+.table-row-cell {
+    -fx-border-color: -bs-background-color;
+}
+
+.table-row-cell:empty, .table-row-cell:empty:even, .table-row-cell:empty:odd {
+    -fx-background-color: -bs-background-color;
+    -fx-min-height: 36;
+}
+
+.offer-table .table-row-cell {
+    -fx-background: -fx-accent;
+    -fx-background-color: -bs-color-gray-6;
+}
+
+/* tab pane */
+.jfx-tab-pane .tab-content-area {
+    -fx-background-color: -bs-tab-content-area;
+}
+
+
+.jfx-tab-pane .headers-region .tab:selected .tab-container .tab-label {
+    -fx-text-fill: white;
+}
+
+.nav-secondary-button:selected .text {
+    -fx-fill: white;
+}
+
+.jfx-tab-pane .headers-region > .tab > .jfx-rippler {
+    -jfx-rippler-fill: none;
+}
+
+.jfx-tab-pane .viewport,
+.portfolio-content .viewport,
+.funds-content .viewport,
+.support-content .viewport {
+    -fx-background-color: -bs-viewport-background;
+}
+
+/* text field */
+.jfx-text-field, .jfx-text-area,
+.jfx-combo-box, .jfx-combo-box > .list-cell {
+    -fx-prompt-text-fill: -bs-color-gray-6;
+    -fx-text-fill: -bs-color-gray-12;
+}
+
+.jfx-text-area:readonly,
+.jfx-text-field:readonly,
+.hyperlink-with-icon {
+    -fx-background: -bs-background-color;
+    -fx-background-color: -bs-color-background-form-field-readonly;
+    -fx-prompt-text-fill: -bs-color-gray-2;
+    -fx-text-fill: -bs-color-gray-4;
+}
+
+.popover > .content .text-field {
+    -fx-background-color: -bs-color-background-form-field !important;
+}
+
+.jfx-combo-box > .text,
+.jfx-text-field-top-label, .jfx-text-area-top-label {
+    -fx-text-fill: -bs-color-gray-11;
+}
+
+#address-text-field.jfx-text-field:readonly {
+    -fx-background-color: derive(-bs-background-color, 15%);
+}
+
+.wallet-seed-words {
+    -fx-text-fill: -bs-color-gray-6;
+}
+
+.action-button {
+    -fx-background-color: -bs-color-primary-dark;
+    -fx-text-fill: -fx-dark-text-color;
+}
+
+.axis:top, .axis:right, .axis:bottom, .axis:left {
+    -fx-border-color: transparent transparent transparent transparent;
+}
+#charts .axis, #price-chart .axis, #volume-chart .axis, #charts-dao .axis {
+    -fx-tick-label-fill: -bs-chart-tick;
+}
+.chart-horizontal-grid-lines,
+.chart-horizontal-zero-line, .chart-vertical-zero-line,
+.axis-tick-mark, .axis-minor-tick-mark {
+    -fx-stroke: -bs-chart-lines;
+}
+
+/* scrollbars */
+.scroll-pane {
+    -fx-background-color: -bs-scroll-pane-background;
+}
+.scroll-bar {
+    -fx-background-color: transparent;
+}
+.scroll-bar:horizontal .thumb:hover,
+.scroll-bar:vertical .thumb:hover {
+    -fx-background-color: -bs-color-gray-5;
+}
+
+.scroll-bar:horizontal .thumb:pressed,
+.scroll-bar:vertical .thumb:pressed {
+    -fx-background-color: -bs-color-gray-4;
+}
+
+.scroll-bar:vertical:focused,
+.scroll-bar:horizontal:focused {
+    -fx-background-color: transparent, -bs-color-gray-4, -bs-color-gray-4;
+}
+
+.small-icon-label {
+    -fx-fill: -bs-color-gray-11;
+}
+
+.headline-label {
+    -fx-font-weight: normal;
+    -fx-font-size: 1.892em;
+}
+
+.zero-decimals {
+    -bs-text-color: -bs-color-gray-3;
+}
+
+.confirmation-label {
+    -fx-effect: null;
+}
+
+.jfx-check-box .box,
+.jfx-check-box:indeterminate .box,
+.jfx-check-box:indeterminate:selected .box {
+    -fx-border-radius: 1;
+    -fx-pref-width: 15;
+    -fx-pref-height: 15;
+}
+
+.jfx-check-box .mark,
+.jfx-check-box .indeterminate-mark {
+    -fx-border-radius: 1;
+}
+
+.combo-box-popup > .list-view{
+    -fx-background-color: -bs-color-background-pane;
+    /* no shadow: its effect bounds render as a faint dark rectangle behind the card */
+    -fx-effect: null;
+}
+
+.jfx-combo-box > .arrow-button > .arrow {
+    -fx-border-color: -bs-color-gray-13;
+}
+
+.combo-box-popup > .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell:filled:selected,
+.combo-box-popup > .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell:filled:selected:hover {
+    -fx-background: -bs-combo-popup-selected;
+    -fx-background-color: -bs-combo-popup-selected;
+    -fx-text-fill: -bs-text-color;
+}
+
+.combo-box-popup > .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell:filled:hover {
+    -fx-background: -bs-combo-popup-hover;
+    -fx-background-color: -bs-combo-popup-hover;
+    -fx-text-fill: -bs-text-color;
+}
+
+.list-view .list-cell:odd, .list-view .list-cell:even {
+    -fx-border-width: 0;
+}
+
+.list-view .list-cell:selected,
+.table-view .table-cell:selected {
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+}
+
+/* match the muted table selection */
+.list-view.preferences-currency-list {
+    -fx-selection-bar: #26374a;
+    -fx-selection-bar-non-focused: -fx-selection-bar;
+}
+
+.list-view, .list-view:focused {
+    -fx-border-color: -bs-content-background-gray;
+    -fx-border-width: 1;
+}
+.list-view .list-cell, .list-view .list-cell:focused {
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+}
+
+.jfx-text-field-top-label {
+    -fx-text-fill: -bs-color-gray-dim;
+}
+
+.jfx-combo-box:focused,
+.jfx-combo-box:focused > .arrow-button,
+.jfx-combo-box:focused > .text-input,
+.jfx-text-field:focused{
+    -fx-background-color: derive(-bs-background-color, 15%);
+}
+.jfx-combo-box:error,
+.jfx-text-field:error {
+    -fx-text-fill: -bs-rd-error-red;
+    -fx-background-color: -bs-rd-error-field;
+}
+
+.jfx-combo-box:error:focused,
+.jfx-text-field:error:focused{
+    -fx-background-color: derive(-bs-rd-error-field, -5%);
+}
+
+/* Hide bottom line in all combo boxes and text fields*/
+.jfx-combo-box > .input-line,
+.jfx-text-field > .input-line,
+.jfx-combo-box > .input-focused-line,
+.jfx-text-field > .input-focused-line,
+.jfx-password-field > .input-line,
+.jfx-password-field > .input-focused-line {
+    -fx-translate-x: -0.333333em;
+    -fx-background-color: transparent;
+    -jfx-disable-animation: true;
+}
+
+.jfx-text-area > .input-line {
+    -fx-background-color: transparent;
+}
+
+.jfx-date-picker .jfx-text-field > .input-line {
+    -fx-background-color: transparent;
+}
+
+.content-pane {
+    -fx-background-color: -bs-content-background-gray;
+    -jfx-disable-animation: true;
+}
+
+.nav-price-balance {
+    -fx-effect: null;
+}
+
+.nav-price-balance .jfx-combo-box > .input-line {
+    -fx-background-color: transparent;
+}
+
+.nav-button:selected {
+    -fx-background-color: white;
+    -fx-effect: null;
+}
+
+.nav-primary .nav-button:selected {
+    -fx-background-color: derive(white, -5%);
+}
+.table-view {
+    -fx-border-color: transparent;
+}
+
+.jfx-tab-pane .headers-region .tab .tab-container .tab-label {
+    -fx-cursor: hand;
+    -jfx-disable-animation: true;
+}
+
+.jfx-tab-pane .headers-region .tab .tab-container .tab-label:hover {
+    -fx-background-color: -bs-tab-content-label-hover;
+    -jfx-disable-animation: true;
+}
+
+.jfx-tab-pane {
+    -jfx-disable-animation: true;
+}
+
+#form-header-text {
+    -fx-font-weight: normal;
+    -fx-font-size: 2.077em;
+}
+
+#form-title {
+    -fx-font-weight: normal;
+}
+
+#content-pane-top {
+    -fx-background-color: transparent;
+}
+
+.combo-box-editor-bold {
+    -fx-font-weight: normal;
+}
+
+.titled-group-bg, .titled-group-bg-active {
+    -fx-border-color: -bs-rd-separator-dark;
+}
+
+.tac-agreement-footer-separator {
+    -fx-background-color: -bs-rd-separator-dark;
+}
+
+.action-button:disabled, #sell-button:disabled, #buy-button:disabled {
+    -fx-background-color: derive(-bs-color-gray-0, -20%);
+}
+
+.warning-box {
+    -fx-background-color: -bs-color-primary-dark;
+}
+
+.jfx-date-picker .date-picker-popup {
+    -fx-background-color: -bs-color-gray-background;
+}
+
+.jfx-date-picker .left-button, .jfx-date-picker .right-button {
+    -fx-background-color: derive(-bs-color-gray-0, -10%);
+}
+
+.progress-bar > .secondary-bar {
+    -fx-background-color: -bs-color-gray-0;
+}
+
+.offer-disabled .label {
+    -bs-text-color: -bs-color-gray-bbb;
+}
+
+.markdown-label,
+.markdown-label * {
+    -fx-text-fill: -bs-text-color;
+    -fx-fill: -bs-text-color;
+}
+
+/* neutral gray toggles with white text and glyphs when selected */
+.toggle-button-no-slider {
+    -bs-hero-primary: white;
+    -fx-background-color: -bs-color-background-form-field;
+    -fx-border-color: -bs-color-border-form-field;
+    -fx-border-width: 1px;
+}
+
+.toggle-button-no-slider:selected {
+    -fx-background-color: -bs-color-gray-ccc;
+    -fx-border-color: -bs-color-gray-ccc;
+}
+
+.toggle-button-no-slider:hover, .toggle-button-no-slider:focus-visible {
+    -fx-background-color: -bs-color-gray-ddd;
+    -fx-border-color: -bs-color-gray-ddd;
+}
+
+.toggle-button-no-slider:selected:hover, .toggle-button-no-slider:selected:focus-visible {
+    -fx-background-color: -bs-color-gray-3;
+    -fx-border-color: -bs-color-gray-3;
+}
+
+.toggle-button-no-slider:pressed, .toggle-button-no-slider:selected:hover:pressed {
+    -fx-background-color: -bs-color-gray-bbb;
+}
+
+/* soften the slide toggle accent so it does not read heavy on dark backgrounds */
+.pill-toggle-button {
+    -bs-color-primary: rgb(85, 133, 242);
+}
+
+
+
+
+
+.table-view .placeholder {
+    -fx-background-color: -bs-color-background-pane;
+}
+
+#charts .default-color0.chart-series-area-fill {
+    -fx-fill: linear-gradient(to bottom,
+        rgba(80, 181, 90, 0.55) 0%,
+        rgba(80, 181, 90, 0.0) 100%
+    );
+}
+
+#charts .default-color1.chart-series-area-fill {
+    -fx-fill: linear-gradient(to bottom,
+        rgba(213, 63, 46, 0.55) 0%,
+        rgba(213, 63, 46, 0.0) 100%
+    );
+}
+
+.table-view .table-row-cell .label {
+    -fx-text-fill: -bs-text-color;
+}
+
+.table-view.non-interactive-table .table-cell,
+.table-view.non-interactive-table .table-cell .label,
+.table-view.non-interactive-table .label,
+.table-view.non-interactive-table .text,
+.table-view.non-interactive-table .hyperlink,
+.table-view.non-interactive-table .hyperlink-with-icon,
+.table-view.non-interactive-table .table-row-cell .hyperlink .text {
+    -fx-text-fill: -bs-color-gray-dim;
+}
+
+.table-view.non-interactive-table .hyperlink,
+.table-view.non-interactive-table .hyperlink-with-icon,
+.table-view.non-interactive-table .table-row-cell .hyperlink .text {
+    -fx-fill: -bs-color-gray-dim;
+}
+
+/* The Market offer panels read brighter than the other dim tables, and brightest on the row in focus. */
+.offer-book-card .table-view.offer-table .table-row-cell {
+    -bs-color-gray-dim: -bs-rd-font-dark;
+}
+
+.offer-book-card .table-view.offer-table .table-row-cell:linked .label,
+.offer-book-card .table-view.offer-table .table-row-cell:filled:selected .label {
+    -fx-text-fill: -bs-white;
+}
+
+.table-view.non-interactive-table .table-cell.highlight-text,
+.table-view.non-interactive-table .table-cell.highlight-text .label,
+.table-view.non-interactive-table .table-cell.highlight-text .text,
+.table-view.non-interactive-table .table-cell.highlight-text .hyperlink,
+.table-view.non-interactive-table .table-cell.highlight-text .hyperlink .text {
+    -fx-text-fill: -fx-dark-text-color;
+}
+
+/* Match specificity to override. */
+.table-view.non-interactive-table .table-cell.highlight-text .zero-decimals {
+    -fx-text-fill: -bs-color-gray-3;
+}
+
+.regular-text-color {
+    -fx-text-fill: -bs-text-color;
+}
+
+
+
+/* brighten the withdraw-confirmation badges against the dark popup */
+.confirm-send-icon {
+    -fx-background-color: rgba(28, 96, 220, 0.28);
+}
+
+.confirm-send-icon .glyph-icon {
+    -fx-fill: derive(-bs-color-primary, 45%);
+}
+
+.tx-sent-icon {
+    -fx-background-color: rgba(62, 163, 74, 0.24);
+}
+
+.tx-sent-icon .glyph-icon {
+    -fx-fill: derive(-bs-rd-green-dark, 40%);
+}
+
+/* keep the pending status readable against the dark sheet */
+.tx-status {
+    -fx-text-fill: #e3a23a;
+}
+
+.tx-status .progress-indicator {
+    -fx-progress-color: #e3a23a;
+}
+
+.tx-note-add:hover {
+    -fx-background-color: rgba(91, 141, 239, 0.10);
+}
+
+/* soften the white QR background against the dark theme */
+.qr-code-pane {
+    -fx-opacity: 0.9;
+}
+
+.network-settings {
+    -network-purple: #b29ae4;
+    -network-text: #ececef;
+    -network-dim: #afaeb0;
+    -network-faint: #7d7c80;
+    -network-line: #29292a;
+    -network-blue: #5c94f0;
+    -network-active: rgba(92,148,240,0.08);
+    -network-selected: rgba(92,148,240,0.16);
+    -network-hover: rgba(255,255,255,0.035);
+    -network-green: #82c58d;
+    -network-green-background: rgba(130,197,141,0.14);
+    -network-amber: #eac087;
+    -network-red: #ec7a76;
+    -network-warning-background: rgba(234,192,135,0.07);
+}
+
+.review-popup {
+    -review-red: #e0504d;
+    -review-green: #4cb858;
+    -review-amber: rgb(248, 178, 73);
+    -review-gated-background: #2a2a2c;
+    -review-gated-text: #a0a0a0;
+}
