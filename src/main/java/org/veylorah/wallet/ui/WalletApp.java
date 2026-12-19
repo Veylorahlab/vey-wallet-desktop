@@ -24,9 +24,18 @@ import javafx.application.Platform;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import org.veylorah.wallet.core.AppDirs;
+import org.veylorah.wallet.core.Defaults;
 import org.veylorah.wallet.core.Network;
 import org.veylorah.wallet.core.Settings;
 import org.veylorah.wallet.core.WalletService;
+import org.veylorah.wallet.mining.MinerEngine;
+import org.veylorah.wallet.mining.MiningController;
+import org.veylorah.wallet.mining.NodeManager;
+import org.veylorah.wallet.mining.PoolEngine;
+import org.veylorah.wallet.mining.SoloEngine;
+import org.veylorah.wallet.mining.SystemConditions;
+
+import java.io.IOException;
 
 /** The JavaFX application. {@code --testnet} selects the test network. */
 public final class WalletApp extends Application {
@@ -37,7 +46,20 @@ public final class WalletApp extends Application {
     public void start(Stage stage) {
         Network network = getParameters().getRaw().contains("--testnet") ? Network.TESTNET : Network.MAINNET;
         Settings settings = Settings.load(network);
-        ctx = new AppContext(new WalletService(settings), settings);
+        NodeManager nodes = new NodeManager(NodeManager.Config.forApp(network, settings.localPort()));
+        WalletService wallet = new WalletService(settings, nodes);
+        MinerEngine solo = new SoloEngine(nodes, () -> settings.nodeMode == Settings.NodeMode.LOCAL || settings.usingOwnNodeAsFallback, true);
+        MinerEngine pool = new PoolEngine(network);
+        MiningController mining = new MiningController(settings, mode -> mode == Settings.MiningMode.SOLO ? solo : pool,
+                () -> ctx == null ? null : ctx.miningAddress, MiningController.workerName(), Defaults.POOL_ALGO,
+                SystemConditions.system(), () -> {
+                    try {
+                        settings.save();
+                    } catch (IOException ignored) {
+                        // the choice is used for this run; saving is retried at the next change
+                    }
+                });
+        ctx = new AppContext(wallet, settings, mining, nodes);
         Shell shell = new Shell(ctx);
         Scene scene = shell.createScene(1180, 760);
         stage.setTitle(AppDirs.APP_NAME + (network == Network.MAINNET ? "" : " (" + network.displayName + ")"));

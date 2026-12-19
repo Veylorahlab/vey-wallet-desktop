@@ -48,6 +48,7 @@ public final class UnitTests {
 
     private static void run() {
         System.out.println("Unit tests");
+        MiningTests.run();
 
         test("amounts: parse", () -> {
             equal(new BigInteger("1500000000000"), Amounts.parse("1.5"));

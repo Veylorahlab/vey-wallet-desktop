@@ -19,6 +19,7 @@
 
 package org.veylorah.wallet.ui;
 
+import javafx.application.Platform;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
@@ -35,6 +36,8 @@ import javafx.scene.shape.Rectangle;
 import org.veylorah.wallet.Launcher;
 import org.veylorah.wallet.core.Amounts;
 import org.veylorah.wallet.core.WalletBackend;
+import org.veylorah.wallet.mining.Format;
+import org.veylorah.wallet.mining.MiningSnapshot;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -46,7 +49,7 @@ import java.util.function.Supplier;
  */
 public final class MainView {
 
-    public enum Section { RECEIVE, SEND, HISTORY, CONTACTS, SETTINGS }
+    public enum Section { RECEIVE, SEND, HISTORY, MINING, CONTACTS, SETTINGS }
 
     private final Shell shell;
     private final AppContext ctx;
@@ -59,6 +62,8 @@ public final class MainView {
     private final Label total = Ui.label("…", "nav-balance-display");
     private final Label statusDot = new Label("●");
     private final Label statusText = Ui.label("Connecting…", "wallet-footer-text");
+    private final Label miningText = Ui.label("", "wallet-footer-text", "mining-footer-text");
+    private final java.util.function.Consumer<MiningSnapshot> miningListener = s -> Platform.runLater(() -> showMining(s));
     private SendView sendView;
 
     MainView(Shell shell) {
@@ -94,6 +99,7 @@ public final class MainView {
                 navButton(Section.RECEIVE, "Receive", "nav-button"),
                 navButton(Section.SEND, "Send", "nav-button"),
                 navButton(Section.HISTORY, "History", "nav-button"),
+                navButton(Section.MINING, "Mining", "nav-button"),
                 navButton(Section.CONTACTS, "Address book", "nav-button"));
         primary.getStyleClass().add("nav-primary");
         primary.setAlignment(Pos.CENTER_LEFT);
@@ -148,12 +154,32 @@ public final class MainView {
         statusDot.getStyleClass().add("wallet-status-dot");
         Label version = Ui.label("VEY Wallet " + Launcher.version() + " · " + ctx.settings.network().displayName
                 + " · " + ctx.wallet.walletName(), "wallet-footer-text");
-        HBox box = new HBox(8, statusDot, statusText, Ui.spacer(), version);
+        HBox box = new HBox(8, statusDot, statusText, Ui.spacer(), miningText, version);
+        miningText.setPadding(new Insets(0, 14, 0, 0));
+        if (ctx.mining != null) {
+            ctx.mining.addListener(miningListener);
+            showMining(ctx.mining.snapshot());
+        }
         box.setId("footer-pane");
         box.setAlignment(Pos.CENTER_LEFT);
         box.setPadding(new Insets(6, 16, 6, 16));
         box.getStyleClass().add("wallet-footer");
         return box;
+    }
+
+    private void showMining(MiningSnapshot s) {
+        miningText.setText(switch (s.state()) {
+            case RUNNING -> "Mining " + Format.hashrate(s.hashrate());
+            case STARTING, SYNCING -> "Mining: starting";
+            case PAUSED -> "Mining paused";
+            case ERROR -> "Mining problem";
+            default -> "";
+        });
+    }
+
+    /** Called when the wallet is locked or closed. */
+    void detach() {
+        if (ctx.mining != null) ctx.mining.removeListener(miningListener);
     }
 
     private void showStatus(WalletBackend.Status status) {
@@ -180,6 +206,7 @@ public final class MainView {
                 return sendView.node();
             };
             case HISTORY -> () -> new HistoryView(ctx).node();
+            case MINING -> () -> new MiningView(ctx).node();
             case CONTACTS -> () -> new ContactsView(ctx, this).node();
             case SETTINGS -> () -> new SettingsView(shell).node();
         };

@@ -40,6 +40,23 @@ public final class Settings {
     public int lockMinutes = 10;
     public String lastWallet = "";
 
+    public enum MiningMode { POOL, SOLO }
+
+    public MiningMode miningMode = MiningMode.POOL;
+    /** CPU threads used for mining; 0 means "not chosen yet", which is half of the logical cores. */
+    public int miningThreads;
+    public String poolHost = Defaults.POOL_HOST;
+    public int poolPort = Defaults.POOL_PORT;
+    public boolean poolTls;
+    /** Mine only while the computer has not been used for a while. */
+    public boolean mineOnlyWhenIdle;
+    /** Mine only while the computer is on mains power. Gentle default for laptops. */
+    public boolean mineOnlyOnPower = true;
+    /** False until the first-run mining step has been shown or skipped. */
+    public boolean miningWizardDone;
+    /** Set while the remote node could not be reached and the app's own node is used instead (not saved). */
+    public transient boolean usingOwnNodeAsFallback;
+
     private final Path file;
     private final Network network;
 
@@ -66,6 +83,19 @@ public final class Settings {
             s.torPort = intValue(p, "tor.port", 9050);
             s.lockMinutes = Math.max(0, intValue(p, "lock.minutes", 10));
             s.lastWallet = p.getProperty("wallet.last", "");
+            s.miningMode = "solo".equals(p.getProperty("mining.mode")) ? MiningMode.SOLO : MiningMode.POOL;
+            s.miningThreads = Math.max(0, intValue(p, "mining.threads", 0));
+            s.poolHost = p.getProperty("mining.pool.host", Defaults.POOL_HOST).trim();
+            s.poolPort = intValue(p, "mining.pool.port", Defaults.POOL_PORT);
+            s.poolTls = Boolean.parseBoolean(p.getProperty("mining.pool.tls", "false"));
+            s.mineOnlyWhenIdle = Boolean.parseBoolean(p.getProperty("mining.idle.only", "false"));
+            s.mineOnlyOnPower = Boolean.parseBoolean(p.getProperty("mining.power.only", "true"));
+            s.miningWizardDone = Boolean.parseBoolean(p.getProperty("mining.wizard.done", "false"));
+        } else if (network == Network.MAINNET) {
+            // first run: the public node, with the app's own node as the fallback
+            s.nodeMode = NodeMode.REMOTE;
+            s.remoteHost = Defaults.REMOTE_NODE_HOST;
+            s.remotePort = Defaults.REMOTE_NODE_PORT;
         }
         return s;
     }
@@ -80,6 +110,14 @@ public final class Settings {
         p.setProperty("tor.port", Integer.toString(torPort));
         p.setProperty("lock.minutes", Integer.toString(lockMinutes));
         p.setProperty("wallet.last", lastWallet);
+        p.setProperty("mining.mode", miningMode == MiningMode.SOLO ? "solo" : "pool");
+        p.setProperty("mining.threads", Integer.toString(miningThreads));
+        p.setProperty("mining.pool.host", poolHost);
+        p.setProperty("mining.pool.port", Integer.toString(poolPort));
+        p.setProperty("mining.pool.tls", Boolean.toString(poolTls));
+        p.setProperty("mining.idle.only", Boolean.toString(mineOnlyWhenIdle));
+        p.setProperty("mining.power.only", Boolean.toString(mineOnlyOnPower));
+        p.setProperty("mining.wizard.done", Boolean.toString(miningWizardDone));
         AppDirs.createPrivateDir(file.getParent());
         try (OutputStream out = Files.newOutputStream(file)) {
             p.store(out, "VEY Wallet settings");
@@ -92,6 +130,7 @@ public final class Settings {
 
     /** host:port of the node the wallet service connects to. */
     public String nodeAddress() {
+        if (usingOwnNodeAsFallback) return "127.0.0.1:" + localPort();
         if (nodeMode == NodeMode.REMOTE && !remoteHost.isBlank()) return remoteHost + ":" + remotePort;
         return "127.0.0.1:" + localPort();
     }
@@ -102,7 +141,7 @@ public final class Settings {
     }
 
     public boolean nodeIsLocal() {
-        return nodeMode == NodeMode.LOCAL || remoteHost.isBlank() || isLoopback(remoteHost);
+        return usingOwnNodeAsFallback || nodeMode == NodeMode.LOCAL || remoteHost.isBlank() || isLoopback(remoteHost);
     }
 
     /** The SOCKS proxy for the node connection, or null. A node on this computer is never reached through Tor. */
@@ -122,8 +161,26 @@ public final class Settings {
             if (!isLoopback(torHost)) return "The Tor SOCKS address must be on this computer (127.0.0.1).";
             if (torPort < 1 || torPort > 65535) return "The Tor SOCKS port must be between 1 and 65535.";
         }
+        if (poolHost.isBlank() || !poolHost.matches("[A-Za-z0-9.\\-]{1,253}")) return "The pool address must be a host name or IP address, without stratum+tcp:// or a port.";
+        if (poolPort < 1 || poolPort > 65535) return "The pool port must be between 1 and 65535.";
         if (lockMinutes < 0 || lockMinutes > 1440) return "The lock time must be between 0 and 1440 minutes.";
         return null;
+    }
+
+    /** Logical processors on this computer: the most mining threads that make sense. */
+    public static int logicalCores() {
+        return Math.max(1, Runtime.getRuntime().availableProcessors());
+    }
+
+    /** Half of the logical cores (at least 1): fast enough to matter, gentle enough to keep the PC cool and usable. */
+    public static int defaultThreads() {
+        return Math.max(1, logicalCores() / 2);
+    }
+
+    /** The thread count to use: the saved choice, or the default, never above the number of logical cores. */
+    public int effectiveThreads() {
+        int n = miningThreads > 0 ? miningThreads : defaultThreads();
+        return Math.min(Math.max(1, n), logicalCores());
     }
 
     public static boolean isLoopback(String host) {

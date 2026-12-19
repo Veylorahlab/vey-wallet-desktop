@@ -30,8 +30,11 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextInputControl;
 import javafx.scene.image.WritableImage;
 import javafx.stage.Stage;
+import org.veylorah.wallet.core.Defaults;
 import org.veylorah.wallet.core.Network;
 import org.veylorah.wallet.core.Settings;
+import org.veylorah.wallet.mining.MiningController;
+import org.veylorah.wallet.mining.MiningState;
 import org.veylorah.wallet.ui.AppContext;
 import org.veylorah.wallet.ui.MainView;
 import org.veylorah.wallet.ui.Shell;
@@ -61,6 +64,9 @@ public final class UiTest {
     private static Scene scene;
     private static Shell shell;
     private static Path shots;
+    private static AppContext demoContext;
+    private static final DemoMiner soloDemo = new DemoMiner(true);
+    private static final DemoMiner poolDemo = new DemoMiner(false);
 
     public static void main(String[] args) {
         shots = Paths.get(args.length > 0 ? args[0] : "docs/screens");
@@ -74,7 +80,11 @@ public final class UiTest {
             started.get(60, TimeUnit.SECONDS);
             onFx(() -> {
                 Settings settings = Settings.load(Network.MAINNET);
-                AppContext ctx = new AppContext(new DemoBackend(), settings);
+                MiningController mining = new MiningController(settings,
+                        mode -> mode == Settings.MiningMode.SOLO ? soloDemo : poolDemo, () -> demoContext.miningAddress,
+                        "office-pc", Defaults.POOL_ALGO, new MiningTests.FakeConditions(), () -> { }, 40, 100, 3_600_000);
+                AppContext ctx = new AppContext(new DemoBackend(), settings, mining, null);
+                demoContext = ctx;
                 ctx.synchronous = true;
                 shell = new Shell(ctx);
                 scene = shell.createScene(1180, 760);
@@ -124,10 +134,21 @@ public final class UiTest {
             });
         });
 
+        test("first run: the mining step is offered once, with the thread choice", () -> {
+            onFx(() -> {
+                isTrue(has("Start mining?") && has("Mine now") && has("Mine solo with my own node"), "mining step");
+                isTrue(has("Threads: 4 of 8"), "default is half of the cores: " + texts());
+                isTrue(has("hotter, louder and slower computer"), "hint about heat and speed");
+                isTrue(has("does not estimate earnings"), "no earnings claims");
+            });
+            shot("15-mining-first-run");
+            onFx(() -> click("Not now"));
+        });
+
         test("main screen shows the balance and the receive tab", () -> {
             onFx(() -> {
                 isTrue(has("1272.00 VEY") && has("12.50 VEY") && has("1284.50 VEY"), "available, pending, total");
-                isTrue(has("Synchronised to block 24310 · node on this computer"), "status line");
+                isTrue(has("Synchronised to block 24310 · " + Defaults.REMOTE_NODE_HOST + ":" + Defaults.REMOTE_NODE_PORT), "status line");
                 equal(3, table().getItems().size());
                 isTrue(allFields().stream().anyMatch(i -> i.getText().startsWith("veylorah:VEYexamp1e")), "payment link");
                 inputs().stream().filter(i -> "Amount (optional)".equals(i.getPromptText())).findFirst().orElseThrow().setText("19.99");
@@ -205,6 +226,89 @@ public final class UiTest {
             onFx(() -> click("Close"));
         });
 
+        test("mining: stopped screen offers both ways and the thread choice", () -> {
+            onFx(() -> {
+                shell.mainView().show(MainView.Section.MINING);
+                isTrue(has("START") && has("Not mining. Press the button to start."), "stopped: " + texts());
+                isTrue(has("Pool mining") && has("Solo, my own node"), "both ways");
+                isTrue(has("Threads: 4 of 8"), "thread choice shown");
+                isTrue(has("Only mine when I am not using the computer") && has("Only mine on mains power"), "idle and power options");
+                isTrue(has("Use the VEY pool"), "pool can be reset to the VEY pool");
+            });
+            tallShot("16-mining-stopped");
+        });
+
+        test("mining: one click starts pool mining and shows hash rate, shares and the chart", () -> {
+            onFx(() -> click("START\nMINING"));
+            waitFor(() -> demoContext.mining.state() == MiningState.RUNNING && demoContext.mining.history().size() > 70);
+            onFx(() -> { });
+            Thread.sleep(400);
+            onFx(() -> {
+                isTrue(has("Mining on the VEY pool"), "status: " + texts());
+                isTrue(has("H/s") && has("Shares accepted") && has("rejected"), "numbers");
+                isTrue(has("Time mining") && has("Threads in use"), "tiles");
+                isTrue(has("Mining 1") || has("Mining 2") || has("Mining 4"), "footer shows the rate: " + texts());
+            });
+            tallShot("17-mining-pool-running");
+        });
+
+        test("mining: the thread count can be changed while mining and is remembered", () -> {
+            onFx(() -> demoContext.mining.setThreads(6));
+            waitFor(() -> demoContext.mining.state() == MiningState.RUNNING && demoContext.mining.snapshot().threads() == 6
+                    && poolDemo.log().snapshot().stream().anyMatch(l -> l.contains("restarted with 6 threads")));
+            Thread.sleep(600);
+            onFx(() -> {
+                isTrue(has("Threads: 6 of 8") && has("6 of 8"), "shown: " + texts());
+                equal(6, demoContext.settings.miningThreads);
+            });
+            tallShot("18-mining-threads");
+            onFx(() -> click("STOP"));
+            waitFor(() -> demoContext.mining.state() == MiningState.STOPPED);
+            onFx(() -> isTrue(has("Not mining"), "stopped again"));
+        });
+
+        test("mining: solo shows the node's sync progress first, then mining with an honest wait", () -> {
+            onFx(() -> {
+                demoContext.mining.setMode(Settings.MiningMode.SOLO);
+                shell.mainView().show(MainView.Section.MINING);
+                isTrue(has("Needs a fully synced node") || has("Run your own node"), "solo explained");
+                click("START\nMINING");
+            });
+            waitFor(() -> demoContext.mining.state() == MiningState.SYNCING);
+            Thread.sleep(500);
+            onFx(() -> isTrue(has("Syncing your node: block 18214 of 40131"), "sync progress: " + texts()));
+            tallShot("19-mining-solo-syncing");
+            soloDemo.released = true;
+            waitFor(() -> demoContext.mining.state() == MiningState.RUNNING && demoContext.mining.history().size() > 70);
+            Thread.sleep(500);
+            onFx(() -> {
+                isTrue(has("Blocks found") && has("Mining on your own node"), "solo numbers: " + texts());
+                isTrue(has("Finding blocks is luck"), "the wait is described as luck");
+                isTrue(texts().stream().noneMatch(t -> t.toLowerCase().contains("earn") && !t.contains("does not estimate") && !t.contains("no earnings")
+                        && !t.contains("never guaranteed")), "no earnings claims");
+            });
+            tallShot("20-mining-solo-running");
+            onFx(() -> click("STOP"));
+            waitFor(() -> demoContext.mining.state() == MiningState.STOPPED);
+            onFx(() -> demoContext.mining.setMode(Settings.MiningMode.POOL));
+        });
+
+        test("mining: the wizard's Start button starts mining and opens the Mining screen", () -> {
+            onFx(() -> {
+                demoContext.settings.miningWizardDone = false;
+                shell.showMainOrMiningStep();
+                isTrue(has("Start mining?"), "wizard again");
+                click("Start mining");
+            });
+            waitFor(() -> demoContext.mining.state() == MiningState.RUNNING);
+            onFx(() -> {
+                isTrue(has("Mining on the VEY pool"), "mining screen: " + texts());
+                isTrue(demoContext.settings.miningWizardDone, "wizard not shown again");
+                click("STOP");
+            });
+            waitFor(() -> demoContext.mining.state() == MiningState.STOPPED);
+        });
+
         test("address book: add, send to, delete", () -> {
             onFx(() -> {
                 shell.mainView().show(MainView.Section.CONTACTS);
@@ -234,6 +338,8 @@ public final class UiTest {
             onFx(() -> {
                 shell.mainView().show(MainView.Section.SETTINGS);
                 click("A remote node");
+                isTrue(input("Host name, IP address or .onion address").getText().equals(Defaults.REMOTE_NODE_HOST), "the default remote node is filled in");
+                input("Host name, IP address or .onion address").setText("");
                 click("Save settings");
                 isTrue(has("Enter the address of the node."), "remote node needs an address");
                 input("Host name, IP address or .onion address").setText("examplenodeaddress.onion");
@@ -271,7 +377,7 @@ public final class UiTest {
             onFx(() -> {
                 inputs().get(0).setText(PASSWORD);
                 click("Unlock");
-                isTrue(has("Synchronised to block 24310 · examplenodeaddress.onion:58081 through Tor"), "open again: " + texts());
+                isTrue(has("Synchronised to block 24310 · examplenodeaddress.onion:" + Defaults.REMOTE_NODE_PORT + " through Tor"), "open again: " + texts());
                 click("Lock");
                 isTrue(has("Enter your password to open the wallet."), "locked by the Lock button");
             });
@@ -323,6 +429,24 @@ public final class UiTest {
             if (e.getCause() instanceof Error) throw (Error) e.getCause();
             throw (Exception) e.getCause();
         }
+    }
+
+    private static void waitFor(java.util.function.Supplier<Boolean> condition) throws Exception {
+        long end = System.currentTimeMillis() + 15_000;
+        while (System.currentTimeMillis() < end && !condition.get()) Thread.sleep(40);
+        isTrue(condition.get(), "timed out waiting");
+    }
+
+    /** A screenshot of a long screen: the window is made tall for a moment so that all of it shows. */
+    private static void tallShot(String name) throws Exception {
+        onFx(() -> {
+            stage.setHeight(1560);
+            if (stage.getHeight() < 1000) stage.setHeight(stage.getHeight());
+        });
+        Thread.sleep(300);
+        shot(name);
+        onFx(() -> stage.setHeight(760));
+        Thread.sleep(200);
     }
 
     private static void shot(String name) throws Exception {

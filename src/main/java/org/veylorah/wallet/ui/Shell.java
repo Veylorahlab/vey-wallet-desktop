@@ -67,6 +67,7 @@ public final class Shell {
 
     public void showStart() {
         stopPolling();
+        if (mainView != null) mainView.detach();
         mainView = null;
         show(new StartView(this).node());
     }
@@ -84,8 +85,19 @@ public final class Shell {
         show(SeedView.afterCreate(this, seed));
     }
 
+    /** After creating or restoring the first wallet: the one-time "start mining?" step, then the wallet. */
+    public void showMainOrMiningStep() {
+        if (ctx.mining != null && !ctx.settings.miningWizardDone) {
+            ctx.rememberMiningAddress();
+            show(new MiningWizard(this).node());
+        } else {
+            showMain();
+        }
+    }
+
     public void showMain() {
         mainView = new MainView(this);
+        ctx.rememberMiningAddress();
         show(mainView.node());
         ctx.refreshStatus();
         startPolling();

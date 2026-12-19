@@ -66,7 +66,7 @@ final class SeedView {
         CheckBox done = new CheckBox("I have written the seed words down and checked them.");
         done.getStyleClass().add("wallet-check");
         Button copy = Ui.smallButton("Copy (cleared after 60 s)", () -> Ui.copySecret(seed));
-        Button next = Ui.primaryButton("Open my wallet", shell::showMain);
+        Button next = Ui.primaryButton("Open my wallet", shell::showMainOrMiningStep);
         next.disableProperty().bind(done.selectedProperty().not());
         HBox buttons = new HBox(10, copy, Ui.spacer(), next);
         buttons.setAlignment(Pos.CENTER_LEFT);

@@ -232,7 +232,7 @@ final class StartView {
                 return true;
             }, ok -> {
                 seed.clear();
-                shell.showMain();
+                shell.showMainOrMiningStep();
             });
         });
         HBox buttons = new HBox(10, back, Ui.spacer(), restore);
