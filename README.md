@@ -13,8 +13,8 @@ options to mine only when idle or on mains power. The first run offers it right 
 
 ![Mining screen](docs/screens/17-mining-pool-running.png)
 
-Works with the FCMP++ release v0.19.0.0-fcmp24000 (SHA-256 of the Linux archive
-`4be19e4e5fc9a5f88cae1250e51f84af766d6f3b78ab2e033c909445f93c63ad`). Mainnet switches at block 24,000.
+Bundles Veylorah v0.20.0.0 (node and wallet service for Linux, Windows and macOS), required from mainnet
+block 32,410 when post-quantum payments switch on. Release: https://github.com/Veylorahlab/veylorah/releases/tag/v0.20.0.0
 
 ## Install
 

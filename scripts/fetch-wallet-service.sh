@@ -1,6 +1,6 @@
 #!/bin/sh
 # Downloads the Veylorah release and checks it. Usage: scripts/fetch-wallet-service.sh <asset-url> <sha256> <outdir>
-# Release: https://github.com/Veylorahlab/veylorah/releases/tag/v0.19.0.0-fcmp24000
+# Release: https://github.com/Veylorahlab/veylorah/releases/tag/v0.20.0.0
 set -eu
 url=$1; sum=$2; out=$3
 mkdir -p "$out"; f="$out/asset.bin"
